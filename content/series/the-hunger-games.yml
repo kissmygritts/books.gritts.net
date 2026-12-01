@@ -1,0 +1,14 @@
+# The Hunger Games, in publication order: the trilogy, then the two
+# prequels.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01. No `hardcover` id: missing from Hardcover's series.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Hunger Games (series)
+author: [Suzanne Collins]
+volumes:
+  - { position: 1, title: The Hunger Games, year: 2008, hardcover: 88639 }
+  - { position: 2, title: Catching Fire, year: 2009, hardcover: 175780 }
+  - { position: 3, title: Mockingjay, year: 2010, hardcover: 463683 }
+  - { position: 4, title: The Ballad of Songbirds and Snakes, year: 2020 }
+  - { position: 5, title: Sunrise on the Reaping, year: 2025, hardcover: 1389888 }

@@ -1,0 +1,13 @@
+# Planetfall, the four novels in series order. The short story collection
+# Before, After, Alone (2023) isn't listed.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# (Emma Newman) on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Planetfall (series)
+author: [Emma Newman]
+volumes:
+  - { position: 1, title: Planetfall, year: 2015, hardcover: 436902 }
+  - { position: 2, title: After Atlas, year: 2016, hardcover: 442789 }
+  - { position: 3, title: Before Mars, year: 2018, hardcover: 474156 }
+  - { position: 4, title: Atlas Alone, year: 2019, hardcover: 596806 }

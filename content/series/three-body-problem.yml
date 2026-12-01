@@ -1,0 +1,12 @@
+# Remembrance of Earth's Past (the Three-Body trilogy), in order, years of
+# first publication in Chinese. Ball Lightning and The Redemption of Time
+# aren't listed.
+# From Wikipedia on 2026-12-01: Hardcover has no series by this name.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Three Body Problem
+author: [Cixin Liu]
+volumes:
+  - { position: 1, title: The Three-Body Problem, year: 2008 }
+  - { position: 2, title: The Dark Forest, year: 2008 }
+  - { position: 3, title: Death's End, year: 2010 }

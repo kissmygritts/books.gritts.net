@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A bar list where every book is a dot: one labelled row per group.
 import type { Book } from '@/lib/book'
-import { isStarted } from '@/lib/authors'
+import { isStarted } from '@/lib/tracked'
 import { byFinishAsc } from '@/lib/derive'
 import { plural } from '@/lib/format'
 

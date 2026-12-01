@@ -1,0 +1,19 @@
+# The Culture, in publication order: nine novels and The State of the Art
+# (a 1989 novella, collected with two stories in 1991), as the vault keeps it.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Culture
+author: [Iain M. Banks]
+volumes:
+  - { position: 1, title: Consider Phlebas, year: 1987, hardcover: 148332 }
+  - { position: 2, title: The Player of Games, year: 1988, hardcover: 20256 }
+  - { position: 3, title: Use of Weapons, year: 1990, hardcover: 282097 }
+  - { position: 4, title: The State of the Art, year: 1991, hardcover: 61069 }
+  - { position: 5, title: Excession, year: 1996, hardcover: 2931 }
+  - { position: 6, title: Inversions, year: 1998, hardcover: 446323 }
+  - { position: 7, title: Look to Windward, year: 2000, hardcover: 222307 }
+  - { position: 8, title: Matter, year: 2008, hardcover: 446312 }
+  - { position: 9, title: Surface Detail, year: 2010, hardcover: 191980 }
+  - { position: 10, title: The Hydrogen Sonata, year: 2012, hardcover: 446282 }

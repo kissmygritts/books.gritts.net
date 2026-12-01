@@ -1,0 +1,12 @@
+# Children of Time, the four novels in series order.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# (Adrian Tchaikovsky) on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Children of Time (series)
+author: [Adrian Tchaikovsky]
+volumes:
+  - { position: 1, title: Children of Time, year: 2015, hardcover: 427553 }
+  - { position: 2, title: Children of Ruin, year: 2019, hardcover: 427910 }
+  - { position: 3, title: Children of Memory, year: 2022, hardcover: 584791 }
+  - { position: 4, title: Children of Strife, year: 2026, hardcover: 1974594 }

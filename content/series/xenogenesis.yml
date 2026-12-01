@@ -1,0 +1,11 @@
+# Xenogenesis (Lilith's Brood), in order.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Xenogenesis
+author: [Octavia Butler]
+volumes:
+  - { position: 1, title: Dawn, year: 1987, hardcover: 104531 }
+  - { position: 2, title: Adulthood Rites, year: 1988, hardcover: 171233 }
+  - { position: 3, title: Imago, year: 1989, hardcover: 386162 }

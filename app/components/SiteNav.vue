@@ -1,14 +1,15 @@
 <script setup lang="ts">
 // Page links, upper right: plain words, the current page medium weight,
 // then the palette button. Ink is currentColor, so it works on either surface.
-// Fixed on the sparse field of `/`; at the top of the page elsewhere, where
-// rows would scroll under it.
+// At the top of every page, scrolling away with it: fixed, it covered
+// content on small screens.
 import { Palette } from '@lucide/vue'
 
 const LINKS = [
 	{ to: '/', label: 'Home' },
 	{ to: '/books', label: 'Books' },
 	{ to: '/authors', label: 'Authors' },
+	{ to: '/series', label: 'Series' },
 ]
 const route = useRoute()
 const { label, next } = usePalette()
@@ -17,8 +18,7 @@ const { label, next } = usePalette()
 <template>
   <nav
     aria-label="Site"
-    :class="route.path === '/' ? 'fixed' : 'absolute'"
-    class="top-4 right-4 z-50 flex items-center gap-5 text-sm sm:top-6 sm:right-8 lg:right-14"
+    class="absolute top-4 right-4 z-50 flex items-center gap-5 text-sm sm:top-6 sm:right-8 lg:right-14"
   >
     <NuxtLink
       v-for="l in LINKS"

@@ -1,0 +1,15 @@
+# Frank Herbert's six Dune novels, in order. The prequels and sequels by
+# Brian Herbert and Kevin J. Anderson aren't listed.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Dune (series)
+author: [Frank Herbert]
+volumes:
+  - { position: 1, title: Dune, year: 1965, hardcover: 312460 }
+  - { position: 2, title: Dune Messiah, year: 1969, hardcover: 427393 }
+  - { position: 3, title: Children of Dune, year: 1976, hardcover: 427314 }
+  - { position: 4, title: God Emperor of Dune, year: 1981, hardcover: 427363 }
+  - { position: 5, title: Heretics of Dune, year: 1984, hardcover: 235277 }
+  - { position: 6, title: "Chapterhouse: Dune", year: 1985, hardcover: 439821 }

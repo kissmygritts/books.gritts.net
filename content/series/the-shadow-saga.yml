@@ -1,0 +1,15 @@
+# The Shadow Saga, in series order. Shadows in Flight (a novella) counts,
+# as the vault numbers it 5; The Last Shadow closes this and the Ender books.
+# Drafted from Hardcover (scripts/series.ts, --id=1051) and checked against
+# Wikipedia on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Shadow Saga
+author: [Orson Scott Card]
+volumes:
+  - { position: 1, title: Ender's Shadow, year: 1999, hardcover: 264175 }
+  - { position: 2, title: Shadow of the Hegemon, year: 2001, hardcover: 123427 }
+  - { position: 3, title: Shadow Puppets, year: 2002, hardcover: 427351 }
+  - { position: 4, title: Shadow of the Giant, year: 2005, hardcover: 329688 }
+  - { position: 5, title: Shadows in Flight, year: 2012, hardcover: 434290 }
+  - { position: 6, title: The Last Shadow, year: 2021, hardcover: 434225 }

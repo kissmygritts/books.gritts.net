@@ -1,0 +1,16 @@
+# The Ender Saga as the vault groups it: the Ender Quintet, in series order.
+# The Shadow books (Ender's Shadow to The Last Shadow) and the Formic Wars
+# aren't listed. The novella A War of Gifts is commented out.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Ender Saga
+author: [Orson Scott Card]
+volumes:
+  - { position: 1, title: Ender's Game, year: 1985, hardcover: 158268 }
+  # - { position: 1.5, title: A War of Gifts, year: 2007, hardcover: 310748 }
+  - { position: 2, title: Speaker for the Dead, year: 1986, hardcover: 50772 }
+  - { position: 3, title: Xenocide, year: 1991, hardcover: 9743 }
+  - { position: 4, title: Children of the Mind, year: 1996, hardcover: 136580 }
+  - { position: 5, title: Ender in Exile, year: 2008, hardcover: 312 }

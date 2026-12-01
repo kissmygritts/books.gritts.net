@@ -48,6 +48,8 @@ const FIELDS = [
 	'debut',
 	'awards',
 	'challenged',
+	'series',
+	'series_number',
 ] as const
 
 async function fetchBooks(): Promise<Book[]> {

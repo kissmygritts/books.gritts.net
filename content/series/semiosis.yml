@@ -1,0 +1,11 @@
+# The Semiosis trilogy, in order.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# (Sue Burke) on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Semiosis (series)
+author: [Sue Burke]
+volumes:
+  - { position: 1, title: Semiosis, year: 2018, hardcover: 440082 }
+  - { position: 2, title: Interference, year: 2019, hardcover: 536370 }
+  - { position: 3, title: Usurpation, year: 2024, hardcover: 1089347 }

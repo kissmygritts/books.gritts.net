@@ -1,0 +1,27 @@
+# The Expanse, the nine novels in series order. Novellas and short stories
+# are commented out, in Wikipedia's reading order; uncomment one to count it.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01. No `hardcover` id: not on Hardcover in English.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Expanse
+author: [James S.A. Corey]
+volumes:
+  # - { position: 0.1, title: Drive, year: 2012, hardcover: 460727 }
+  # - { position: 0.5, title: The Churn, year: 2014, hardcover: 431008 }
+  # - { position: 0.7, title: The Butcher of Anderson Station, year: 2011, hardcover: 431000 }
+  - { position: 1, title: Leviathan Wakes, year: 2011, hardcover: 427621 }
+  # - { position: 1.5, title: The Last Flight of the Cassandra, year: 2019, hardcover: 584772 }
+  - { position: 2, title: Caliban's War, year: 2012, hardcover: 434434 }
+  # - { position: 2.5, title: Gods of Risk, year: 2012 }
+  - { position: 3, title: Abaddon's Gate, year: 2013, hardcover: 430976 }
+  # - { position: 3.5, title: The Vital Abyss, year: 2015, hardcover: 431012 }
+  - { position: 4, title: Cibola Burn, year: 2014, hardcover: 431006 }
+  - { position: 5, title: Nemesis Games, year: 2015, hardcover: 431010 }
+  - { position: 6, title: Babylon's Ashes, year: 2016, hardcover: 430940 }
+  # - { position: 6.5, title: Strange Dogs, year: 2017, hardcover: 431017 }
+  - { position: 7, title: Persepolis Rising, year: 2017, hardcover: 430938 }
+  # - { position: 7.5, title: Auberon, year: 2019, hardcover: 430999 }
+  - { position: 8, title: Tiamat's Wrath, year: 2019, hardcover: 430977 }
+  - { position: 9, title: Leviathan Falls, year: 2021, hardcover: 463439 }
+  # - { position: 9.5, title: The Sins of Our Fathers, year: 2022, hardcover: 499024 }

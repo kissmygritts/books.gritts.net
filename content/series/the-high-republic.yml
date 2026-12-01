@@ -1,0 +1,25 @@
+# Star Wars: The High Republic, the adult and young adult novels in
+# publication order, Phases I to III. Middle-grade and children's books,
+# comics, manga and audio dramas aren't listed.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01. Authors as the vault spells them.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The High Republic
+volumes:
+  - { position: 1, title: Light of the Jedi, year: 2021, author: [Charles Soule], slug: star-wars-the-light-of-the-jedi, hardcover: 445730 }
+  - { position: 2, title: Into the Dark, year: 2021, author: [Claudia Gray], hardcover: 808322 }
+  - { position: 3, title: The Rising Storm, year: 2021, author: [Cavan Scott], slug: star-wars-the-rising-storm, hardcover: 485210 }
+  - { position: 4, title: Out of the Shadows, year: 2021, author: [Justina Ireland], hardcover: 552107 }
+  - { position: 5, title: The Fallen Star, year: 2022, author: [Claudia Gray], hardcover: 485166 }
+  - { position: 6, title: Midnight Horizon, year: 2022, author: [Daniel Jose Older], hardcover: 734423 }
+  - { position: 7, title: Path of Deceit, year: 2022, author: [Tess Gratton, Justina Ireland], hardcover: 594412 }
+  - { position: 8, title: Convergence, year: 2022, author: [Zoraida Córdova], hardcover: 594404 }
+  - { position: 9, title: Cataclysm, year: 2023, author: [Lydia Kang], hardcover: 594411 }
+  - { position: 10, title: Path of Vengeance, year: 2023, author: [Cavan Scott], hardcover: 768350 }
+  - { position: 11, title: The Eye of Darkness, year: 2023, author: [George Mann], hardcover: 815905 }
+  - { position: 12, title: Defy the Storm, year: 2024, author: [Tess Gratton, Justina Ireland], hardcover: 815902 }
+  - { position: 13, title: Temptation of the Force, year: 2024, author: [Tess Gratton], hardcover: 1357997 }
+  - { position: 14, title: Tears of the Nameless, year: 2024, author: [George Mann], hardcover: 1358000 }
+  - { position: 15, title: Into the Light, year: 2025, author: [Claudia Gray], hardcover: 1824696 }
+  - { position: 16, title: Trials of the Jedi, year: 2025, author: [Charles Soule], hardcover: 1824699 }

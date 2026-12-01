@@ -25,13 +25,14 @@ first.
 - Re-sync the data, run from the vault root:
   `bun .claude/skills/book/scripts/sync-site.ts ~/dev/sandbox/web/books.gritts.net/content/books`
 
-## State (as of 2026-11-24)
+## State (as of 2026-12-01)
 
 Phases 1 to 3 are done, and the redesign approved as
 `prototypes/11-dots.html` is in: a flat field (forest by default; the prototype was blue), white ink, every book a
-dot. Two pages, `/` and `/books`, linked from `<SiteNav>` (upper right:
-"Home", "Books", the current one medium weight, then the palette button;
-fixed on `/`, at the top of `/books`).
+dot. Four pages, `/`, `/books`, `/authors` and `/series`, linked from
+`<SiteNav>` (upper right: "Home", "Books", "Authors", "Series", the current
+one medium weight, then the palette button; at the top of every page,
+not fixed, since fixed it covered content on small screens).
 The dashboard is the rest of `/`, below the grid (merged 2026-11-24 so
 visitors find it); `/dashboard` redirects to `/#numbers` (`routeRules`).
 The year filter on `/` and on `/books` opens on the current year
@@ -71,6 +72,14 @@ The year filter on `/` and on `/books` opens on the current year
 - `/books`: the table of books by status (Finished, Reading, Up next,
   Abandoned). Finished follows the year filter and sorts; Up next carries
   the goal projection.
+- `/series` (2026-12-01): one `<DotRows>` row per series, grouped under
+  Finished (tracked, every volume read), Reading (tracked, not all read)
+  and Not fully tracked; most read first in each. All 28 are tracked
+  (2026-12-01): 20 finished; reading: The High Republic, The Shadow Saga,
+  The Murderbot Diaries, The Culture, Hannibal Lecter, The Hunger Games,
+  Dune, Holt CO (Plainsong, Eventide, Benediction only). A series that
+  reaches 2 read books shows under Not fully tracked until it gets a list
+  (the `series` skill).
 
 The redesign dropped the "Every year" panel and the Author / Format switch
 on the month chart, and later the audiobook share and "Where it was set".
@@ -100,6 +109,30 @@ no finish date. The home grid and charts leave those out.
   `npm run bibliography -- "<name>" [--write]` drafts one from Hardcover
   (`HARDCOVER_TOKEN` in `.env`, 2 requests a run, 60 an hour allowed). The
   draft is noisy (anthologies, wrong years, YA tags): check it by hand.
+- `app/lib/tracked.ts`: `fillTracked()`, the matcher both tracked lists
+  share. An entry takes the vault book with its `slug:` (any book), else a
+  candidate with the same title ignoring case, punctuation and a leading
+  "The", else one with the same title before a subtitle, only if exactly
+  one candidate has it (so "Star Wars: …" titles don't collide). Unmatched
+  candidates go last.
+- `app/pages/series.vue`, `app/lib/series.ts`: `/series`, every series with
+  `SERIES_MIN_BOOKS` (2) read books or more, plus every tracked one. Rows
+  order books by `series_number`, then publication year, then finish
+  (many High Republic books have no number). Labels drop the vault's
+  " (series)" suffix (`seriesLabel`). A tracked series has a hand-kept
+  `content/series/<slug>.yml` (the `series` collection: `name` exactly as
+  the vault's `series:` spells it, optional `author`, `volumes` with
+  `position`, `title`, `year`, optional per-volume `author`, `slug`,
+  `hardcover`). Only whole positions are listed. Novellas at fractional
+  positions are kept as comments, and uncommenting one counts it.
+  `npm run series -- "<vault name>" [--as="<Hardcover name>"]... [--id=<n>] [--write]`
+  drafts one (2 requests a run). The `series` skill
+  (`.claude/skills/series/SKILL.md`) cleans the draft against Wikipedia
+  and shows it before writing. Hardcover is unreliable here: Red Rising
+  is only the first trilogy, and The High Republic mixes in comics and
+  middle-grade books.
+- `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
+  `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.
   These aren't in the private ledger, so there's nothing to check them against.
 - `app/composables/useLedger.ts`: fetches the books and restores null

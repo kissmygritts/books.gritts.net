@@ -55,6 +55,7 @@ export default defineNuxtConfig({
 				'/dashboard',
 				'/books',
 				'/authors',
+				'/series',
 				'/styleguide',
 				'/llms.txt',
 				'/books.csv',

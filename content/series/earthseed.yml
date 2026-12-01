@@ -1,0 +1,11 @@
+# Earthseed, the two Parables. Butler stopped work on Parable of the
+# Trickster; it was never published.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Earthseed
+author: [Octavia Butler]
+volumes:
+  - { position: 1, title: Parable of the Sower, year: 1993, hardcover: 748661 }
+  - { position: 2, title: Parable of the Talents, year: 1998, hardcover: 150915 }

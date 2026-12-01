@@ -1,0 +1,16 @@
+# Red Rising, the novels in series order: the Red Rising trilogy, then the
+# Iron Gold books. Red God (announced, no date) isn't listed yet.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# (Pierce Brown) on 2026-12-01. Hardcover only has the first trilogy as a
+# series, so books 4 to 6 have no `hardcover` id.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Red Rising (series)
+author: [Pierce Brown]
+volumes:
+  - { position: 1, title: Red Rising, year: 2014, hardcover: 427473 }
+  - { position: 2, title: Golden Son, year: 2015, hardcover: 378044 }
+  - { position: 3, title: Morning Star, year: 2016, hardcover: 427456 }
+  - { position: 4, title: Iron Gold, year: 2018 }
+  - { position: 5, title: Dark Age, year: 2019 }
+  - { position: 6, title: Light Bringer, year: 2023 }

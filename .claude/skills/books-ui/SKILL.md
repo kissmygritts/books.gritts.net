@@ -105,7 +105,7 @@ titles and author names exactly as the vault spells them.
 
 | Need | Use |
 |---|---|
-| Page links | `<SiteNav>` (in the layout; Home, Books, palette) |
+| Page links | `<SiteNav>` (in the layout; Home, Books, Authors, Series, palette) |
 | A book as a mark | `<BookDot :value="white_male_author" size>` (`grid`, `md`, `sm`), or `:tag` from a lens |
 | The home grid | `<DotGrid :books>` |
 | The dot key + lens picker | `<DotLegend>` (home legend; `<DashPage legend>` puts the picker beside the year filter, the key below) |
@@ -113,7 +113,7 @@ titles and author names exactly as the vault spells them.
 | A dashboard page | `<DashPage id title caption :years v-model:year legend?>`; one chart in the slot |
 | Section dots | `<ScrollDots>` (once, on `/`; finds the grid's section and every `<DashPage>` itself; up / down chevrons step a section) |
 | Dot columns | `<DotColumns :columns :per-row>` |
-| Dot rows | `<DotRows :rows>` |
+| Dot rows | `<DotRows :rows>` (`ordered` keeps the given order and rings unread books: a bibliography or series) |
 | A map of where books were set | `<PlaceMap :books :view>` (`us`, `world`) |
 | A map region's books | `<PlaceCard>` in `<PlaceCardPopover>` (`<PlaceMap>` does this itself) |
 | A hovered book in words | `<BookCaption :book>` (a `DashPage` caption does this itself) |

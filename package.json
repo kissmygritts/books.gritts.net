@@ -11,6 +11,7 @@
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
 		"bibliography": "node --env-file=.env scripts/bibliography.ts",
+		"series": "node --env-file=.env scripts/series.ts",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write .",

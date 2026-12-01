@@ -1,0 +1,16 @@
+# Harry Potter, the seven novels in series order (UK first publication).
+# The play (The Cursed Child) and companion books aren't listed.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Harry Potter
+author: [J.K. Rowling]
+volumes:
+  - { position: 1, title: "Harry Potter and the Philosopher's Stone", year: 1997, hardcover: 328491 }
+  - { position: 2, title: Harry Potter and the Chamber of Secrets, year: 1998, hardcover: 429306 }
+  - { position: 3, title: Harry Potter and the Prisoner of Azkaban, year: 1999, hardcover: 376219 }
+  - { position: 4, title: Harry Potter and the Goblet of Fire, year: 2000, hardcover: 383236 }
+  - { position: 5, title: Harry Potter and the Order of the Phoenix, year: 2003, hardcover: 428465 }
+  - { position: 6, title: Harry Potter and the Half-Blood Prince, year: 2005, hardcover: 428506 }
+  - { position: 7, title: Harry Potter and the Deathly Hallows, year: 2007, hardcover: 382143 }

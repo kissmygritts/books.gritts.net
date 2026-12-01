@@ -1,0 +1,15 @@
+# Bobiverse, the novels in series order. A seventh is announced, untitled.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# (Dennis E. Taylor) on 2026-12-01. The Infinite Extent: audiobook 2026,
+# print to follow.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Bobiverse
+author: [Dennis E. Taylor]
+volumes:
+  - { position: 1, title: We Are Legion (We Are Bob), year: 2016, hardcover: 427983 }
+  - { position: 2, title: For We Are Many, year: 2017, hardcover: 427993 }
+  - { position: 3, title: All These Worlds, year: 2017, hardcover: 427990 }
+  - { position: 4, title: Heaven's River, year: 2020, hardcover: 428002 }
+  - { position: 5, title: Not Till We Are Lost, year: 2024, hardcover: 1432670 }
+  - { position: 6, title: The Infinite Extent, year: 2026, hardcover: 2638880 }

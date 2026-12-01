@@ -3,6 +3,7 @@
 import type { Book } from '@/lib/book'
 import type { DerivedBook } from '@/lib/derive'
 import { avgRating } from '@/lib/ledger'
+import { fillTracked } from '@/lib/tracked'
 
 /** The fewest books read for an author to get a row on `/authors`. */
 export const AUTHOR_MIN_BOOKS = 3
@@ -30,43 +31,24 @@ export interface AuthorGroup {
 }
 
 const isRead = (b: Book) => b.status === 'read'
-/** Done or under way: anything else in a bibliography shows as unread. */
-export const isStarted = (b: Book) =>
-	b.status === 'read' || b.status === 'reading'
-
-// Title before any subtitle ("Shadow Tag: A Novel"), so a draft's short
-// title matches the vault's.
-const norm = (t: string) =>
-	t
-		.split(/:\s/)[0]
-		.toLowerCase()
-		.replace(/^the\s+/, '')
-		.replace(/[^a-z0-9]/g, '')
 
 /** Merge a bibliography with the vault's books by that author, any status. */
 export function fillBibliography(
 	bib: Bibliography,
 	books: readonly Book[],
 ): Book[] {
-	const mine = books.filter((b) => b.author?.includes(bib.name))
-	const used = new Set<string>()
-	const out = bib.books.map((e): Book => {
-		const hit = mine.find((b) =>
-			e.slug ? b.slug === e.slug : norm(b.title) === norm(e.title),
-		)
-		if (hit) {
-			used.add(hit.slug)
-			return hit
-		}
-		return {
+	return fillTracked(
+		bib.books,
+		books.filter((b) => b.author?.includes(bib.name)),
+		books,
+		(e) => ({
 			title: e.title,
 			slug: `unread:${bib.name}:${e.title}`,
 			status: 'to-read',
 			author: [bib.name],
 			publication_year: e.year,
-		}
-	})
-	return [...out, ...mine.filter((b) => !used.has(b.slug))]
+		}),
+	)
 }
 
 /**

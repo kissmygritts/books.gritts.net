@@ -28,6 +28,30 @@ export default defineContentConfig({
 				),
 			}),
 		}),
+		// Hand-kept volume lists for series tracked to completion on /series.
+		// One <series-slug>.yml each; not from the vault.
+		series: defineCollection({
+			type: 'data',
+			source: 'series/*.yml',
+			schema: z.object({
+				/** The series exactly as the vault's `series` spells it. */
+				name: z.string(),
+				/** The authors of every volume, unless a volume says otherwise. */
+				author: list,
+				volumes: z.array(
+					z.object({
+						position: z.number(),
+						title: z.string(),
+						year: z.number().int(),
+						author: list,
+						/** The vault book's slug, when the titles don't match. */
+						slug: z.string().nullish(),
+						/** Hardcover book id, from scripts/series.ts. */
+						hardcover: z.number().int().nullish(),
+					}),
+				),
+			}),
+		}),
 		books: defineCollection({
 			type: 'data',
 			source: 'books/*.md',

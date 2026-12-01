@@ -1,0 +1,20 @@
+# The Murderbot Diaries, the eight books in series order. Short stories are
+# commented out; uncomment one to count it.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Murderbot Diaries
+author: [Martha Wells]
+volumes:
+  # - { position: 0.5, title: Compulsory, year: 2018, hardcover: 1082982 }
+  - { position: 1, title: All Systems Red, year: 2017, hardcover: 427971 }
+  - { position: 2, title: Artificial Condition, year: 2018, hardcover: 427537 }
+  # - { position: 2.5, title: Rapport, year: 2025, hardcover: 1957419 }
+  - { position: 3, title: Rogue Protocol, year: 2018, hardcover: 427560 }
+  - { position: 4, title: Exit Strategy, year: 2018, hardcover: 432448 }
+  # - { position: 4.5, title: Home, year: 2021, hardcover: 439935 }
+  - { position: 5, title: Network Effect, year: 2020, hardcover: 440171 }
+  - { position: 6, title: Fugitive Telemetry, year: 2021, hardcover: 435167 }
+  - { position: 7, title: System Collapse, year: 2023, hardcover: 462038 }
+  - { position: 8, title: Platform Decay, year: 2026, hardcover: 1989398 }

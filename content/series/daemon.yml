@@ -1,0 +1,10 @@
+# Daniel Suarez's Daemon and its sequel, in order.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Daemon (series)
+author: [Daniel Suarez]
+volumes:
+  - { position: 1, title: Daemon, year: 2006, hardcover: 377567 }
+  - { position: 2, title: Freedom™, year: 2010, slug: freedom-tm, hardcover: 258738 }

@@ -1,0 +1,15 @@
+# A Song of Ice and Fire, the novels in series order. The Winds of Winter
+# and A Dream of Spring aren't published. Tales of Dunk and Egg is its own
+# series in the vault.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: A Song of Ice and Fire
+author: [George R.R. Martin]
+volumes:
+  - { position: 1, title: A Game of Thrones, year: 1996, hardcover: 644 }
+  - { position: 2, title: A Clash of Kings, year: 1998, hardcover: 427374 }
+  - { position: 3, title: A Storm of Swords, year: 2000, hardcover: 236 }
+  - { position: 4, title: A Feast for Crows, year: 2005, hardcover: 377011 }
+  - { position: 5, title: A Dance with Dragons, year: 2011, hardcover: 144636 }

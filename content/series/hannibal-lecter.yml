@@ -1,0 +1,12 @@
+# The Hannibal Lecter novels, in publication order.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# (Thomas Harris) on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Hannibal Lecter
+author: [Thomas Harris]
+volumes:
+  - { position: 1, title: Red Dragon, year: 1981, hardcover: 382992 }
+  - { position: 2, title: The Silence of the Lambs, year: 1988, hardcover: 137651 }
+  - { position: 3, title: Hannibal, year: 1999, hardcover: 379436 }
+  - { position: 4, title: Hannibal Rising, year: 2006, hardcover: 373229 }

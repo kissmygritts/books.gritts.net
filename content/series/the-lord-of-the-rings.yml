@@ -1,0 +1,11 @@
+# The Lord of the Rings, the three volumes in order (UK first publication).
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# on 2026-12-01. No `hardcover` id: not in Hardcover's series.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Lord of the Rings
+author: [J.R.R. Tolkien]
+volumes:
+  - { position: 1, title: The Fellowship of the Ring, year: 1954, hardcover: 139773 }
+  - { position: 2, title: The Two Towers, year: 1954 }
+  - { position: 3, title: The Return of the King, year: 1955, hardcover: 374541 }

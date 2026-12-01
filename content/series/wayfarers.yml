@@ -1,0 +1,12 @@
+# Wayfarers, the four novels in series order; the series is finished.
+# Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
+# (Becky Chambers) on 2026-12-01.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Wayfarers
+author: [Becky Chambers]
+volumes:
+  - { position: 1, title: "The Long Way to a Small, Angry Planet", year: 2014, hardcover: 748620 }
+  - { position: 2, title: A Closed and Common Orbit, year: 2016, hardcover: 325996 }
+  - { position: 3, title: Record of a Spaceborn Few, year: 2018, hardcover: 263418 }
+  - { position: 4, title: "The Galaxy, and the Ground Within", year: 2021, hardcover: 435198 }

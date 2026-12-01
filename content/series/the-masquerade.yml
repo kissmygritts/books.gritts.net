@@ -1,0 +1,12 @@
+# The Masquerade, in series order. A fourth novel is announced, with no
+# title or date.
+# Drafted from Hardcover (scripts/series.ts, --id=2756) and checked against
+# Wikipedia on 2026-12-01. No `hardcover` id: not in Hardcover's series.
+# Each title is matched to a vault book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: The Masquerade
+author: [Seth Dickinson]
+volumes:
+  - { position: 1, title: The Traitor Baru Cormorant, year: 2015 }
+  - { position: 2, title: The Monster Baru Cormorant, year: 2018, hardcover: 118479 }
+  - { position: 3, title: The Tyrant Baru Cormorant, year: 2020, hardcover: 440878 }
