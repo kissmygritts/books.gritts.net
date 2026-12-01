@@ -1,0 +1,19 @@
+# Annie Proulx's books, in publication order: fiction, memoir and
+# nonfiction. Her early how-to books (cider, gardening, fences) aren't listed.
+# Drafted from Hardcover (scripts/bibliography.ts) and checked against
+# Wikipedia on 2026-12-01.
+# Each title is matched to a vault book by this author, ignoring case,
+# punctuation, a subtitle and a leading "The"; add `slug:` when they differ.
+name: Annie Proulx
+books:
+  - { title: Heart Songs and Other Stories, year: 1988, hardcover: 664314 }
+  - { title: Postcards, year: 1992, hardcover: 551618 }
+  - { title: The Shipping News, year: 1993, hardcover: 148073 }
+  - { title: Accordion Crimes, year: 1996, hardcover: 508673 }
+  - { title: Close Range, year: 1999, hardcover: 184317 }
+  - { title: That Old Ace in the Hole, year: 2002, hardcover: 658948 }
+  - { title: Bad Dirt, year: 2004, hardcover: 224889 }
+  - { title: Fine Just the Way It Is, year: 2008, hardcover: 888 }
+  - { title: Bird Cloud, year: 2011, hardcover: 370563 }
+  - { title: Barkskins, year: 2016, hardcover: 277861 }
+  - { title: "Fen, Bog and Swamp", year: 2022, hardcover: 661077 }

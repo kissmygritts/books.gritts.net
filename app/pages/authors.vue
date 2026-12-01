@@ -38,7 +38,7 @@ const rows = computed(() =>
 )
 const summary = computed(
 	() =>
-		`${plural(rows.value.length, 'author')} with ${AUTHOR_MIN_BOOKS} or more books read, most read first.`,
+		`${plural(rows.value.length, 'author')}: everyone I've read ${AUTHOR_MIN_BOOKS} or more times, and those I'm reading through. Most read first.`,
 )
 </script>
 
