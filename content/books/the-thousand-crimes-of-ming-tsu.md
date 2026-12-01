@@ -12,10 +12,10 @@ genre: ["fiction","historical fiction","western"]
 pages: 275
 publication_year: 2021
 isbn: 9780316542159
-status: "reading"
+status: "read"
 started_at: "2026-11-24"
-finished_at: null
-rating: null
+finished_at: "2026-11-30"
+rating: 5
 wikipedia: "none"
 hardcover_id: null
 storygraph_id: null
