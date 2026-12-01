@@ -1,0 +1,34 @@
+# Louise Erdrich's books for adults, in publication order. Children's books
+# (The Birchbark House series, picture books) aren't listed.
+# Drafted from memory, checked against Hardcover (scripts/bibliography.ts)
+# and Wikipedia on 2026-12-01. No `hardcover` id: not on Hardcover in English.
+# Each title is matched to a vault book by this author, ignoring case,
+# punctuation, a subtitle and a leading "The"; add `slug:` when they differ.
+name: Louise Erdrich
+books:
+  - { title: Love Medicine, year: 1984, hardcover: 435804 }
+  - { title: Jacklight, year: 1984 }
+  - { title: The Beet Queen, year: 1986, hardcover: 534838 }
+  - { title: Tracks, year: 1988, hardcover: 251035 }
+  - { title: Baptism of Desire, year: 1989 }
+  - { title: The Crown of Columbus, year: 1991, hardcover: 1153462 }
+  - { title: The Bingo Palace, year: 1994, hardcover: 661802 }
+  - { title: The Blue Jay's Dance, year: 1995, hardcover: 654157 }
+  - { title: Tales of Burning Love, year: 1997, hardcover: 552768 }
+  - { title: The Antelope Wife, year: 1998, hardcover: 12674 }
+  - { title: The Last Report on the Miracles at Little No Horse, year: 2001 }
+  - { title: The Master Butchers Singing Club, year: 2003, hardcover: 212114 }
+  - { title: Original Fire, year: 2003, hardcover: 139402 }
+  - { title: Books and Islands in Ojibwe Country, year: 2003, hardcover: 354750 }
+  - { title: Four Souls, year: 2004, hardcover: 350250 }
+  - { title: The Painted Drum, year: 2005, hardcover: 385898 }
+  - { title: The Plague of Doves, year: 2008, hardcover: 266503 }
+  - { title: The Red Convertible, year: 2009, hardcover: 1439231 }
+  - { title: Shadow Tag, year: 2010, hardcover: 566711 }
+  - { title: The Round House, year: 2012, hardcover: 235600 }
+  - { title: LaRose, year: 2016, hardcover: 116836 }
+  - { title: Future Home of the Living God, year: 2017, hardcover: 372756 }
+  - { title: The Night Watchman, year: 2020, hardcover: 432398 }
+  - { title: The Sentence, year: 2021, hardcover: 450843 }
+  - { title: The Mighty Red, year: 2024, hardcover: 1494224 }
+  - { title: Python's Kiss, year: 2026, hardcover: 2191135 }

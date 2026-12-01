@@ -3,6 +3,7 @@
 // the current lens. On home it's one row; on a dashboard page the year
 // filter comes in through the slot, sits beside the switch, and the key
 // drops to its own row below the controls.
+defineProps<{ /** Add the unread mark (/authors). */ unread?: boolean }>()
 const { id, lens } = useLens()
 const slots = defineSlots<{ default?: () => unknown }>()
 </script>
@@ -21,6 +22,7 @@ const slots = defineSlots<{ default?: () => unknown }>()
       <li class="flex items-center gap-2"><BookDot tag="other" size="sm" />{{ lens.label.other }}</li>
       <li class="flex items-center gap-2"><BookDot tag="wm" size="sm" />{{ lens.label.wm }}</li>
       <li class="flex items-center gap-2"><BookDot tag="untagged" size="sm" />{{ lens.label.untagged }}</li>
+      <li v-if="unread" class="flex items-center gap-2"><BookDot unread size="sm" />Not read yet</li>
     </ul>
   </div>
 </template>

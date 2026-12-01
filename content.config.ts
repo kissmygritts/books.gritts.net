@@ -9,6 +9,25 @@ const list = z.array(z.string()).nullish()
 
 export default defineContentConfig({
 	collections: {
+		// Hand-kept bibliographies for authors tracked to completion on /authors.
+		// One <author-slug>.yml each; not from the vault.
+		authors: defineCollection({
+			type: 'data',
+			source: 'authors/*.yml',
+			schema: z.object({
+				name: z.string(),
+				books: z.array(
+					z.object({
+						title: z.string(),
+						year: z.number().int(),
+						/** The vault book's slug, when the titles don't match. */
+						slug: z.string().nullish(),
+						/** Hardcover book id, from scripts/bibliography.ts. */
+						hardcover: z.number().int().nullish(),
+					}),
+				),
+			}),
+		}),
 		books: defineCollection({
 			type: 'data',
 			source: 'books/*.md',

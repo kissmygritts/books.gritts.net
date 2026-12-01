@@ -14,6 +14,15 @@ const props = defineProps<{ book: Book }>()
 // ("Essentialism: The Disciplined Pursuit of Less" → "Essentialism"), then
 // truncated. The full title is on hover and in the popover's aria-label.
 const short = computed(() => props.book.title.split(/:\s/)[0])
+const when = computed(() => {
+	const b = props.book
+	if (b.finished_at) return longDate(b.finished_at)
+	if (b.status === 'read') return 'No finish date'
+	if (b.status === 'reading') return 'Reading now'
+	return b.publication_year
+		? `Not read yet, ${b.publication_year}`
+		: 'Not read yet'
+})
 </script>
 
 <template>
@@ -24,7 +33,7 @@ const short = computed(() => props.book.title.split(/:\s/)[0])
       <p class="truncate text-meta text-field-foreground/75">{{ authorList(book.author) }}</p>
       <p class="mt-2.5 flex items-center gap-3 text-meta text-field-foreground/75 tabular-nums">
         <RatingBadge :rating="book.rating" bare />
-        <span>{{ book.finished_at ? longDate(book.finished_at) : 'No finish date' }}</span>
+        <span>{{ when }}</span>
       </p>
     </div>
   </div>

@@ -91,6 +91,15 @@ no finish date. The home grid and charts leave those out.
 - `app/lib/ledger.ts`: the panel math, ported from the ledger's JS
   (`template.html`). Keep it in step if the ledger changes.
 - `app/lib/derive.ts`: ledger.py's derived fields.
+- `app/pages/authors.vue`, `app/lib/authors.ts`: `/authors`, one `<DotRows>` row per author
+  read `AUTHOR_MIN_BOOKS` (3) times or more, every year, undated reads
+  included. Change the minimum there. An author with a hand-kept
+  `content/authors/*.yml` bibliography (the `authors` collection) shows all
+  of it in publication order, unread as dotted rings; titles match vault
+  books ignoring case, punctuation and a leading "The", or by `slug:`.
+  `npm run bibliography -- "<name>" [--write]` drafts one from Hardcover
+  (`HARDCOVER_TOKEN` in `.env`, 2 requests a run, 60 an hour allowed). The
+  draft is noisy (anthologies, wrong years, YA tags): check it by hand.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.
   These aren't in the private ledger, so there's nothing to check them against.
 - `app/composables/useLedger.ts`: fetches the books and restores null

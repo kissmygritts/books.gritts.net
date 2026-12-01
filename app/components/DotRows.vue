@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // A bar list where every book is a dot: one labelled row per group.
 import type { Book } from '@/lib/book'
+import { isStarted } from '@/lib/authors'
 import { byFinishAsc } from '@/lib/derive'
 import { plural } from '@/lib/format'
 
@@ -10,6 +11,8 @@ export interface DotRow {
 	/** A second line under the label: "12 books", "avg 6.0/8". */
 	sub?: string
 	books: Book[]
+	/** Keep `books` in the order given (a bibliography) instead of by finish. */
+	ordered?: boolean
 }
 
 defineProps<{ rows: DotRow[] }>()
@@ -26,13 +29,14 @@ const card = useBookCard()
       </span>
       <span
         role="img"
-        :aria-label="`${r.label}: ${plural(r.books.length, 'book')}`"
+        :aria-label="`${r.label}: ${r.ordered && r.sub ? r.sub : plural(r.books.length, 'book')}`"
         class="flex min-w-0 flex-1 flex-wrap gap-1.5"
       >
         <BookDot
-          v-for="b in [...r.books].sort(byFinishAsc)"
+          v-for="b in r.ordered ? r.books : [...r.books].sort(byFinishAsc)"
           :key="b.slug"
           :tag="lens.tag(b)"
+          :unread="r.ordered && !isStarted(b)"
           class="hover:outline-2 hover:outline-current hover:outline-offset-2"
           v-on="card.on(b)"
         />

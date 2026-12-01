@@ -198,6 +198,7 @@ const columns = computed(() =>
         <span class="flex items-center gap-2.5"><BookDot tag="other" />Everyone else</span>
         <span class="flex items-center gap-2.5"><BookDot tag="wm" />White man</span>
         <span class="flex items-center gap-2.5"><BookDot tag="untagged" />Untagged</span>
+        <span class="flex items-center gap-2.5"><BookDot unread />Not read yet (/authors)</span>
       </div>
       <div class="flex items-center gap-4 text-meta">
         <div class="dot-grid w-30">

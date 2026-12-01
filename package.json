@@ -10,6 +10,7 @@
 		"dev": "nuxt dev",
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
+		"bibliography": "node --env-file=.env scripts/bibliography.ts",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write .",

@@ -8,6 +8,7 @@ import { Palette } from '@lucide/vue'
 const LINKS = [
 	{ to: '/', label: 'Home' },
 	{ to: '/books', label: 'Books' },
+	{ to: '/authors', label: 'Authors' },
 ]
 const route = useRoute()
 const { label, next } = usePalette()
