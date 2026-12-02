@@ -7,7 +7,12 @@ import { type Book, type BookStatus, bookForm, FORM_LABEL } from '@/lib/book'
 import { byFinishDesc } from '@/lib/derive'
 import { authorList, longDate, plural } from '@/lib/format'
 
-const props = defineProps<{ books: Book[]; status: BookStatus }>()
+const props = defineProps<{
+	books: Book[]
+	status: BookStatus
+	/** The empty message's title; its text is the `empty` slot. */
+	emptyTitle?: string
+}>()
 
 type Key = 'finished' | 'rating' | 'pages'
 const SORTS: { value: Key; label: string }[] = [
@@ -130,8 +135,8 @@ function dateOf(b: Book): string {
         </span>
       </li>
     </ul>
-    <EmptyState v-if="!books.length" title="No books here">
-      Pick another year or list above.
+    <EmptyState v-if="!books.length" :title="emptyTitle ?? 'No books here'">
+      <slot name="empty">Pick another year or list above.</slot>
     </EmptyState>
   </div>
 </template>

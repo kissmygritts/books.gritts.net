@@ -71,6 +71,21 @@ usePageMeta({
 	path: '/books',
 })
 
+// An empty list while searching: say so, and where the matches are.
+const emptyTitle = computed(() =>
+	search.active.value ? `No books match “${search.query.value.trim()}” here.` : undefined,
+)
+const elsewhere = computed(() => {
+	if (!search.active.value) return ''
+	const tabs = options.value.filter((o) => o.value !== status.value && o.count)
+	const names = tabs.map((o) => o.label)
+	const allYears =
+		status.value === 'read' && year.value !== 'all' && found(ofStatus('read')).length
+	if (allYears) names.unshift('Finished under “All”')
+	if (!names.length) return 'Try fewer words.'
+	return `Some in ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]}.`
+})
+
 const summary = computed(() => {
 	const n = list.value.length
 	const pages = plural(sumPages(list.value), 'page')
@@ -110,6 +125,8 @@ const summary = computed(() => {
     </div>
     <SegmentedControl v-model="status" :options="options" label="List" class="mt-8" />
     <p class="mt-3.5 min-h-6 text-sm tabular-nums">{{ summary }}</p>
-    <BookTable :books="list" :status="status" class="mt-7" />
+    <BookTable :books="list" :status="status" :empty-title="emptyTitle" class="mt-7">
+      <template v-if="elsewhere" #empty>{{ elsewhere }}</template>
+    </BookTable>
   </div>
 </template>
