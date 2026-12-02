@@ -1,5 +1,5 @@
 // The ledger's data for `/`: every book in the ledger's order, the finished
-// ones, their years, and the build date that stands in for "today".
+// ones, the ones being read, their years, and the build date that stands in for "today".
 import { type Book, NULLABLE_BOOLEANS } from '@/lib/book'
 import { finishedBooks, ledgerBooks, ledgerYears } from '@/lib/ledger'
 
@@ -9,10 +9,14 @@ export async function useLedger() {
 	const { data } = await useAsyncData('books', fetchBooks)
 	const all = computed(() => ledgerBooks((data.value ?? []) as Book[]))
 	const finished = computed(() => finishedBooks(all.value))
+	// Being read now, newest start first: only the home grid shows them.
+	const reading = computed(() =>
+		all.value.filter((b) => b.status === 'reading' && !b.finished_at),
+	)
 	const years = computed(() => ledgerYears(finished.value))
 	const currentYear = +generatedAt.slice(0, 4)
 	const currentMonth = +generatedAt.slice(5, 7) - 1
-	return { all, finished, years, generatedAt, currentYear, currentMonth }
+	return { all, finished, reading, years, generatedAt, currentYear, currentMonth }
 }
 
 // Nuxt Content decodes BOOLEAN columns with Boolean(value), so a null or

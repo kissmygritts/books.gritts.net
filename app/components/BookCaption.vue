@@ -8,9 +8,17 @@ const props = defineProps<{ book: Book }>()
 const rest = computed(() => {
 	const b = props.book
 	return [
-		b.finished_at ? `Finished ${longDate(b.finished_at)}` : 'No finish date',
+		b.finished_at
+			? `Finished ${longDate(b.finished_at)}`
+			: b.status === 'reading'
+				? b.started_at
+					? `Reading since ${longDate(b.started_at)}`
+					: 'Reading now'
+				: 'No finish date',
 		[
-			b.rating ? `${b.rating}/${RATING_MAX}` : 'Unrated',
+			...(b.status === 'reading'
+				? []
+				: [b.rating ? `${b.rating}/${RATING_MAX}` : 'Unrated']),
 			AUTHOR_TAG_SINGLE[authorTag(b.white_male_author)].toLowerCase(),
 			...(b.audible ? ['audiobook'] : []),
 		].join(', '),

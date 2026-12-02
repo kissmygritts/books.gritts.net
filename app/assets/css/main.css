@@ -167,11 +167,19 @@
   --container-ledger: 70rem; /* 1120px column */
 
   --animate-dot-in: dot-in 0.5s both;
+  /* A book being read: the entrance, then a slow pulse. Home grid only. */
+  --animate-reading: dot-in 0.5s both, reading 3s ease-in-out 0.5s infinite;
 
   @keyframes dot-in {
     from {
       opacity: 0;
       transform: scale(0.3);
+    }
+  }
+
+  @keyframes reading {
+    50% {
+      opacity: 0.4;
     }
   }
 }

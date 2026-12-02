@@ -71,7 +71,8 @@ exceptions. **Never `dark:`**: tokens carry both themes.
 Custom utilities (in `main.css`): `border-dot` (a dot's 1.5px outline),
 `--dot` / `--dot-gap` (the one dot size, on `:root`), `w-dot-grid` + `dot-grid` (the home grid), `w-stack` (a dot
 column, `--per-row` wide), `dot-delay` + `animate-dot-in` (the home
-entrance), `grid-cols-book` (a book row, columns from a 56rem
+entrance), `animate-reading` (the entrance, then a 3s opacity pulse, for a
+book being read on the home grid; always `motion-safe:`), `grid-cols-book` (a book row, columns from a 56rem
 container),
 `filter-dither` (covers). A new color or size is **promoted in `main.css`
 first** (`:root`, both dark blocks, `@theme inline`), added to
@@ -159,8 +160,10 @@ live in the aria-label. No other tooltips.
   book card and table stay on `white_male_author`. A new lens is
   one entry in `LENSES`, nothing else.
 - **The home grid.** Every finished book, newest first, about 3:1, reflowing
-  on a phone. One entrance animation (`motion-safe:` only), nothing else
-  moves.
+  on a phone, after the books being read (`status: reading`), which keep
+  their lens fill and pulse slowly. The title's count is finished books
+  only. One entrance animation and that pulse (`motion-safe:` only),
+  nothing else moves; the book card says "Reading since …".
 - **Dithered covers.** Two inks, the page's foreground and background
   (`filter-dither`, following the palette), or white over the card color
   on the field (`ink="field"`).

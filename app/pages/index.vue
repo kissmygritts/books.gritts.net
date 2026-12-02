@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Home: every finished book as one dot, then the dashboard below it, one
+// Home: every finished book as one dot (the books being read first, pulsing), then the dashboard below it, one
 // chart per full-height section. The grid covers every year; the year
 // filter starts with the charts and is shared with /books.
 import { ArrowDown } from '@lucide/vue'
@@ -12,7 +12,7 @@ useHead({
 	bodyAttrs: { class: 'bg-field text-field-foreground' },
 })
 
-const { finished, years, generatedAt, currentYear, currentMonth } =
+const { finished, reading, years, generatedAt, currentYear, currentMonth } =
 	await useLedger()
 
 const all = computed(() => [...finished.value].sort(byFinishDesc))
@@ -56,7 +56,7 @@ function toNumbers() {
 <template>
   <ScrollDots />
   <section id="books" class="snap-start snap-always">
-    <DotGrid :books="all" :until="currentYear">
+    <DotGrid :books="all" :reading="reading" :until="currentYear">
       <a
         href="#numbers"
         class="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"

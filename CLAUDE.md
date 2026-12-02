@@ -39,7 +39,11 @@ The year filter on `/` and on `/books` opens on the current year
 (`useLedgerYear`); the choice isn't saved.
 
 - `/`, first section (`#books`): every finished book as one dot, every
-  year, newest first, about 3:1. Under the title "One dot for every book
+  year, newest first, about 3:1. The books being read (`status: reading`,
+  `reading` from `useLedger`, newest start first) come first, lens fill
+  plus a slow opacity pulse (`animate-reading`, `motion-safe:` only); they
+  aren't in the "N Books" count, the span, the year filter or any chart,
+  and their card reads "Reading since <started_at>". Under the title "One dot for every book
   I've read, newest first, 2026–2011." (to the build year), and under the grid, after the legend and
   only from `sm` up, a link to the first chart reading "2026 by the numbers" (follows the year filter;
   `<DotGrid>`'s slot). Centered

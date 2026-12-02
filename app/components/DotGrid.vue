@@ -1,30 +1,37 @@
 <script setup lang="ts">
 // The home grid: every finished book as one dot, left to right and top to
-// bottom by finish date, and an optional line after the legend, from `sm` up (the slot). Pointing at a dot,
+// bottom by finish date, after the books being read (first, pulsing; not in
+// the title's count), and an optional line after the legend, from `sm` up (the slot). Pointing at a dot,
 // clicking it, or stepping with the arrow keys opens its book card; a
 // screen reader hears the book through a hidden live caption.
 import type { Book } from '@/lib/book'
 
 const props = defineProps<{
 	books: Book[]
+	/** Books being read now, shown first with a slow pulse. */
+	reading?: Book[]
 	/** The span's last year; the latest finish when unset. */
 	until?: number
 }>()
 
 // How the dots are filled; the legend's button cycles it.
 const { lens } = useLens()
-const tags = computed(() => props.books.map(lens.value.tag))
+const dots = computed(() => [...(props.reading ?? []), ...props.books])
+const nReading = computed(() => props.reading?.length ?? 0)
+const tags = computed(() => dots.value.map(lens.value.tag))
 const ariaLabel = computed(() => {
 	const l = lens.value.label
-	return `Every finished book, one dot each, in the order finished. Solid: ${l.other}. Ring: ${l.wm}. Small dot: ${l.untagged}. Use the arrow keys to step through them.`
+	const r = nReading.value
+	const now = r ? ` The first ${r === 1 ? 'dot pulses: a book' : `${r} pulse: books`} being read now.` : ''
+	return `Every finished book, one dot each, in the order finished.${now} Solid: ${l.other}. Ring: ${l.wm}. Small dot: ${l.untagged}. Use the arrow keys to step through them.`
 })
 
 // About 3:1 when there is room; narrower screens reflow to fewer columns.
-const cols = computed(() => Math.ceil(Math.sqrt(props.books.length * 3)))
+const cols = computed(() => Math.ceil(Math.sqrt(dots.value.length * 3)))
 const active = ref(-1)
 const focused = ref(false)
 const grid = ref<HTMLElement>()
-const book = computed(() => props.books[active.value] ?? null)
+const book = computed(() => dots.value[active.value] ?? null)
 const card = useBookCard()
 
 // Years spanned by recorded finishes, newest first like the dots, e.g. "2026–2011".
@@ -49,7 +56,7 @@ function renderedCols(): number {
 
 function onFocus() {
 	focused.value = true
-	if (active.value < 0) active.value = props.books.length - 1
+	if (active.value < 0) active.value = dots.value.length - 1
 }
 function onBlur() {
 	focused.value = false
@@ -60,7 +67,7 @@ function onLeave() {
 }
 
 function onKey(e: KeyboardEvent) {
-	const last = props.books.length - 1
+	const last = dots.value.length - 1
 	const from = Math.max(0, active.value)
 	const step: Record<string, number> = {
 		ArrowRight: 1,
@@ -76,7 +83,7 @@ function onKey(e: KeyboardEvent) {
 	e.preventDefault()
 	active.value = Math.min(last, Math.max(0, next))
 	const el = grid.value?.children[active.value]
-	const b = props.books[active.value]
+	const b = dots.value[active.value]
 	if (el && b) card.show(b, el as HTMLElement, 0)
 }
 </script>
@@ -104,12 +111,13 @@ function onKey(e: KeyboardEvent) {
         @mouseleave="onLeave"
       >
         <BookDot
-          v-for="(b, i) in books"
+          v-for="(b, i) in dots"
           :key="b.slug"
           size="grid"
           :tag="tags[i]"
           :class="[
-            'dot-delay motion-safe:animate-dot-in hover:outline-2 hover:outline-current hover:outline-offset-3',
+            'dot-delay hover:outline-2 hover:outline-current hover:outline-offset-3',
+            i < nReading ? 'motion-safe:animate-reading' : 'motion-safe:animate-dot-in',
             i === active && 'outline-2 outline-current outline-offset-3',
           ]"
           :style="{ '--i': i }"

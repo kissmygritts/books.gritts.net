@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // A book in brief: dithered cover, title, author, finish date, rating. The
 // body of <BookCardPopover>. A pill, so its ends are concentric with the
-// round cover; sized to its content. No border: the surface contrast is the
+// round cover; sized to its content. A book being read shows its start
+// date instead, and no rating. No border: the surface contrast is the
 // edge. On the field palette: the field's other shade (`field-card`), white
 // text and cover ink. Hierarchy by color and weight, not size:
 // title in ink, everything else muted. Data only: the rating as circles,
@@ -18,7 +19,10 @@ const when = computed(() => {
 	const b = props.book
 	if (b.finished_at) return longDate(b.finished_at)
 	if (b.status === 'read') return 'No finish date'
-	if (b.status === 'reading') return 'Reading now'
+	if (b.status === 'reading')
+		return b.started_at
+			? `Reading since ${longDate(b.started_at)}`
+			: 'Reading now'
 	return b.publication_year
 		? `Not read yet, ${b.publication_year}`
 		: 'Not read yet'
@@ -32,7 +36,7 @@ const when = computed(() => {
       <p class="truncate font-normal text-heading" :title="book.title">{{ short }}</p>
       <p class="truncate text-meta text-field-foreground/75">{{ authorList(book.author) }}</p>
       <p class="mt-2.5 flex items-center gap-3 text-meta text-field-foreground/75 tabular-nums">
-        <RatingBadge :rating="book.rating" bare />
+        <RatingBadge v-if="book.status !== 'reading'" :rating="book.rating" bare />
         <span>{{ when }}</span>
       </p>
     </div>
