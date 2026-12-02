@@ -6,6 +6,7 @@ import { type AuthorTag, authorTag, type Book } from '@/lib/book'
 
 export type LensId = 'wm' | 'gender' | 'poc' | 'translated'
 	| 'american'
+	| 'audible'
 	| 'indigenous'
 	| 'lgbtq'
 	| 'debut'
@@ -53,6 +54,12 @@ export const LENSES: Lens[] = [
 		tag: (b) =>
 			yes(b.author_country?.length ? !b.author_country.includes('United States') : null),
 		label: { other: 'Not American', wm: 'American', untagged: 'Not recorded' },
+	},
+	{
+		id: 'audible',
+		name: 'Audiobook',
+		tag: (b) => yes(b.audible),
+		label: { other: 'Audiobook', wm: 'Print or ebook', untagged: 'Not recorded' },
 	},
 	{
 		id: 'indigenous',

@@ -47,8 +47,8 @@ The year filter on `/` and on `/books` opens on the current year
   (`<BookCard>`); a click pins it (hover no longer moves or closes it)
   until Escape or a click outside. The legend (`<DotLegend>`) picks what the dots read from a dropdown
   styled like the year filter, listed alphabetically
-  (White men, Gender, Authors of color, Translated, American, Indigenous,
-  LGBTQ+, Debut, Award winner, Challenged; `app/lib/lens.ts`,
+  (White men, Gender, Authors of color, Translated, American, Audiobook,
+  Indigenous, LGBTQ+, Debut, Award winner, Challenged; `app/lib/lens.ts`,
   shared through `useLens()`, kept as `books-lens`). Nothing else in the
   section. The same legend sits with the year filter (picker beside it, key below) on each dashboard dot
   chart (`<DashPage legend>`), the goal included: its rows follow the
