@@ -162,6 +162,15 @@ no finish date. The home grid and charts leave those out.
   nuxt.config `app.head`. `/books.csv` and `/llms.txt` sit beside it, all
   reading books through `allBooks()` (`server/utils/books.ts`, with the
   null-boolean fix).
+- `app/composables/usePageMeta.ts`: link previews (`useSeoMeta`: og: and
+  `twitter:card`, absolute on `https://books.gritts.net`). Every public page
+  calls it with its title, its summary line as the description, and its
+  path; `/audit` doesn't. All share one image, `/og.png`
+  (`server/routes/og.png.ts`, prerendered, so every `npm run generate`
+  redraws it): the home grid at 1200×630, the default field read from the
+  first `--field-light` in `main.css` (oklch converted to sRGB hex), white
+  dots by the White men lens, drawn as SVG and rasterised with
+  `@resvg/resvg-js`. No text in it, so no fonts.
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
   `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.

@@ -17,6 +17,17 @@ const { finished, years, generatedAt, currentYear, currentMonth } =
 
 const all = computed(() => [...finished.value].sort(byFinishDesc))
 
+// The grid's title and line, as the link preview.
+usePageMeta({
+	title: () => `${all.value.length} Books`,
+	description: () => {
+		const first = years.value.at(-1)
+		const span = first && first !== currentYear ? `${currentYear}–${first}` : first
+		return `One dot for every book I've read, newest first${span ? `, ${span}` : ''}.`
+	},
+	path: '/',
+})
+
 const year = useLedgerYear(years, currentYear)
 const isCurrent = computed(() => year.value === currentYear)
 const books = computed(() =>

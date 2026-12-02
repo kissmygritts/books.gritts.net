@@ -40,6 +40,7 @@ const summary = computed(
 	() =>
 		`${plural(rows.value.length, 'author')}: everyone I've read ${AUTHOR_MIN_BOOKS} or more times, and those I'm reading through. Most read first.`,
 )
+usePageMeta({ title: 'Authors', description: summary, path: '/authors' })
 </script>
 
 <template>

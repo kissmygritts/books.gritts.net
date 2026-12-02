@@ -46,6 +46,24 @@ const options = computed(() => [
 	},
 ])
 
+// The preview counts every status, whatever the tab.
+usePageMeta({
+	title: 'Books',
+	description: () => {
+		const rest = {
+			reading: 'reading',
+			'to-read': 'up next',
+			abandoned: 'abandoned',
+		}
+		const parts = Object.entries(rest)
+			.map(([s, label]) => [ofStatus(s as BookStatus).length, label] as const)
+			.filter(([n]) => n)
+			.map(([n, label]) => `, ${n} ${label}`)
+		return `${plural(ofStatus('read').length, 'book')} finished${parts.join('')}.`
+	},
+	path: '/books',
+})
+
 const summary = computed(() => {
 	const n = list.value.length
 	const pages = plural(sumPages(list.value), 'page')

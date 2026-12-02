@@ -38,6 +38,7 @@ const summary = computed(
 	() =>
 		`${plural(bought.value, 'book')} bought from ${plural(groups.value.length, 'independent bookstore')}. Most recent visit first, books in the order bought.`,
 )
+usePageMeta({ title: 'Stores', description: summary, path: '/stores' })
 </script>
 
 <template>

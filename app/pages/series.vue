@@ -73,6 +73,7 @@ const summary = computed(
 	() =>
 		`${plural(groups.value.length, 'series', 'series')}: every series I've read ${SERIES_MIN_BOOKS} or more books of, and those I'm reading through. Most read first.`,
 )
+usePageMeta({ title: 'Series', description: summary, path: '/series' })
 </script>
 
 <template>

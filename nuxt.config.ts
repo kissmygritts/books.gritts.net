@@ -67,6 +67,7 @@ export default defineNuxtConfig({
 				'/llms.txt',
 				'/books.csv',
 				'/feed.xml',
+				'/og.png',
 			],
 		},
 	},
