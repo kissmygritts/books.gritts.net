@@ -107,6 +107,20 @@ The year filter on `/` and on `/books` opens on the current year
 - `/stores` (2026-12-01, work in progress, not in `<SiteNav>`): independent bookstores only, one `<DotRows>` row
   per store, books in the order bought, unread as dotted rings; most recent
   visit first. Price isn't tracked.
+- `/[year]` (2026-12-02, unlinked like `/stores`): the year in review,
+  `/2011` to `/2026`, on the page surface. Any year with a finished book;
+  anything else (not four digits, or no finished book) is a 404. Every dot
+  on it reads the year's goal lens (White men when the year has none, and
+  the goal section says so). Sections: Top rated (every book at the year's
+  highest rating), Longest and Fastest finish (`REVIEW_TOP`, 5; fastest
+  needs both dates, a tie goes to the longer book), the goal split (solid
+  minus ring), New authors (no read book by them finished in an earlier
+  year, nor one read with no finish date), Series finished (tracked series
+  only, every volume read and the last finish in that year; untracked
+  series never count). Rows are `<ReviewBooks>` (dot opens the book card)
+  or `<DotRows>`. Nothing links to it, so `nuxt.config.ts`
+  (`reviewRoutes()`) adds one prerender route per year with a finished book,
+  read from `content/books/` at build time.
 - `/audit` (2026-12-02, hidden like `/stores`: not in `<SiteNav>`,
   `noindex`): read books with a gap, one section per gap with its count:
   no rating, missing diversity tags (each book's missing ones as badges),
@@ -200,6 +214,8 @@ no finish date. The home grid and charts leave those out.
   first `--field-light` in `main.css` (oklch converted to sRGB hex), white
   dots by the White men lens, drawn as SVG and rasterised with
   `@resvg/resvg-js`. No text in it, so no fonts.
+- `app/pages/[year].vue`, `app/lib/review.ts`, `app/components/ReviewBooks.vue`:
+  the year in review. The rules for each section are in `review.ts`.
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
   `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.

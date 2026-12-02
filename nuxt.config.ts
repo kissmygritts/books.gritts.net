@@ -1,5 +1,22 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
 import { PALETTE_BOOT } from './app/lib/palette'
+
+// The year in review (/[year]) is linked from nowhere, so the crawler won't
+// find it: prerender one page per year with a finished book, read from the
+// synced frontmatter at build time.
+function reviewRoutes(): string[] {
+	const dir = new URL('./content/books/', import.meta.url)
+	const years = new Set<string>()
+	for (const f of readdirSync(dir)) {
+		if (!f.endsWith('.md')) continue
+		const m = readFileSync(new URL(f, dir), 'utf8').match(
+			/^finished_at: "(\d{4})-/m,
+		)
+		if (m?.[1]) years.add(m[1])
+	}
+	return [...years].sort().map((y) => `/${y}`)
+}
 
 export default defineNuxtConfig({
 	modules: ['@nuxt/content', 'shadcn-nuxt'],
@@ -68,6 +85,7 @@ export default defineNuxtConfig({
 				'/books.csv',
 				'/feed.xml',
 				'/og.png',
+				...reviewRoutes(),
 			],
 		},
 	},
