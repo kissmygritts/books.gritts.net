@@ -1,0 +1,14 @@
+# See verbatim-books.yml for the format.
+name: The Book Catapult
+url: https://thebookcatapult.com/
+city: San Diego, CA
+address: 3010-B Juniper St, San Diego, CA 92104
+lat: 32.72979
+lng: -117.12941
+trips:
+  - date: 2026-11-21
+    books:
+      - { title: Dandelion Wine, author: [Ray Bradbury] }
+      - { title: Enshittification, author: [Cory Doctorow] }
+      - { title: On the Calculation of Volume II, author: [Solvej Balle] }
+      - { title: The End of Everything, author: [Katie Mack] }

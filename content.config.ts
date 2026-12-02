@@ -52,6 +52,34 @@ export default defineContentConfig({
 				),
 			}),
 		}),
+		// Independent bookstores and what I bought at each, on /stores.
+		// One <store-slug>.yml each; hand-kept, not from the vault.
+		stores: defineCollection({
+			type: 'data',
+			source: 'stores/*.yml',
+			schema: z.object({
+				name: z.string(),
+				url: z.string().nullish(),
+				city: z.string().nullish(),
+				address: z.string().nullish(),
+				/** WGS84 degrees, for a map of stores. */
+				lat: z.number().nullish(),
+				lng: z.number().nullish(),
+				trips: z.array(
+					z.object({
+						date: z.string(), // ISO yyyy-mm-dd
+						books: z.array(
+							z.object({
+								title: z.string(),
+								author: list,
+								/** The vault book's slug, when the titles don't match. */
+								slug: z.string().nullish(),
+							}),
+						),
+					}),
+				),
+			}),
+		}),
 		books: defineCollection({
 			type: 'data',
 			source: 'books/*.md',

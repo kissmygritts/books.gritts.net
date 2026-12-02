@@ -6,10 +6,13 @@
 import type { Book } from '@/lib/book'
 import { byFinishDesc } from '@/lib/derive'
 import { authorList, plural } from '@/lib/format'
+import { isStarted } from '@/lib/tracked'
 
 export interface Place {
 	name: string
 	books: Book[]
+	/** Ring books not read or under way, as a tracked list does (a store's). */
+	unread?: boolean
 }
 
 const props = defineProps<{ place: Place }>()
@@ -24,7 +27,7 @@ const books = computed(() => [...props.place.books].sort(byFinishDesc))
     </p>
     <ul class="grid max-h-96 gap-2.5 overflow-y-auto">
       <li v-for="b in books" :key="b.slug" class="flex items-center gap-3">
-        <BookDot :value="b.white_male_author" size="sm" />
+        <BookDot :value="b.white_male_author" :unread="place.unread && !isStarted(b)" size="sm" />
         <span class="grid min-w-0">
           <span class="truncate" :title="b.title">{{ b.title.split(/:\s/)[0] }}</span>
           <span class="truncate text-meta text-field-foreground/75">{{ authorList(b.author) }}</span>

@@ -130,8 +130,9 @@ titles and author names exactly as the vault spells them.
 A dashboard chart is a `components/ledger/*` component that renders a
 `<DashPage>` and passes `v-model:year` through. Each `<DashPage>` is a
 snap point and gets a dot in `<ScrollDots>` from its `id` and title, so a
-new page needs nothing else. The section dots are the one non-book dot:
-solid, shown current by opacity and size, never a ring or pip. Dots inside `<DotColumns>` /
+new page needs nothing else. The section dots and `<StoreMap>`'s store and city dots are the only
+non-book dots: solid, never a ring or pip (section dots show current by
+opacity and size; a store dot opens a `<PlaceCard>` of its books). Dots inside `<DotColumns>` /
 `<DotRows>` set the page's hovered book via `useHoverBook()`;
 the caption shows it, and the chart's `role="img"` aria-label states the
 count. A shaded region on `<PlaceMap>` opens a `<PlaceCard>` (its books,

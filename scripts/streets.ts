@@ -1,0 +1,114 @@
+// Fetch every street around a city's stores from OpenStreetMap, for the
+// city view of <StoreMap>.
+//
+//   npm run streets -- "San Diego, CA"   write public/geo/streets/<slug>.json
+//
+// The city is spelled as the stores' `city:` in content/stores/*.yml. The
+// box is those stores' extent padded by PAD_KM, widened to the map's 8:5;
+// rerun after adding a store that falls outside it. One Overpass request a
+// run. Streets are drivable roads, motorway to living street: no service
+// roads, paths or tracks. Three weights: freeways (motorway, trunk), main
+// roads (primary, secondary) and the rest, ramps included. Coordinates are
+// rounded to 5 decimals (about 1 m).
+// Data © OpenStreetMap contributors, ODbL.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { slugify } from './hardcover.ts'
+
+const PAD_KM = 1.5
+/** The city view's width over height, as <StoreMap>'s viewBox. */
+const ASPECT = 960 / 600
+const FREEWAY = /^(motorway|trunk)$/
+const MAJOR = /^(primary|secondary)$/
+const ROADS =
+	'^(motorway|trunk|primary|secondary|tertiary)(_link)?$|^(unclassified|residential|living_street)$'
+
+const city = process.argv[2]
+if (!city) {
+	console.error('Usage: npm run streets -- "<city as the stores spell it>"')
+	process.exit(1)
+}
+
+// The stores' top-level scalars, without a YAML parser: one per line.
+const field = (yml: string, k: string) =>
+	yml.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm'))?.[1]
+const dir = 'content/stores'
+const points = readdirSync(dir)
+	.filter((f) => f.endsWith('.yml'))
+	.map((f) => readFileSync(`${dir}/${f}`, 'utf8'))
+	.filter((y) => field(y, 'city') === city)
+	.map((y) => [Number(field(y, 'lng')), Number(field(y, 'lat'))])
+	.filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y))
+if (!points.length) {
+	console.error(`No store with city: ${city} and lat / lng.`)
+	process.exit(1)
+}
+
+// Pad in km, then widen the short side to ASPECT (km either way, so the
+// box is ASPECT on a Mercator map at this latitude).
+const lat0 = points.reduce((s, p) => s + p[1], 0) / points.length
+const kmLat = 110.574
+const kmLng = 111.32 * Math.cos((lat0 * Math.PI) / 180)
+let w = Math.min(...points.map((p) => p[0])) - PAD_KM / kmLng
+let e = Math.max(...points.map((p) => p[0])) + PAD_KM / kmLng
+let s = Math.min(...points.map((p) => p[1])) - PAD_KM / kmLat
+let n = Math.max(...points.map((p) => p[1])) + PAD_KM / kmLat
+const wide = (e - w) * kmLng
+const tall = (n - s) * kmLat
+if (wide / tall < ASPECT) {
+	const grow = (tall * ASPECT - wide) / 2 / kmLng
+	w -= grow
+	e += grow
+} else {
+	const grow = (wide / ASPECT - tall) / 2 / kmLat
+	s -= grow
+	n += grow
+}
+const r5 = (v: number) => Math.round(v * 1e5) / 1e5
+
+const query = `[out:json][timeout:90];way["highway"~"${ROADS}"](${s},${w},${n},${e});out geom;`
+const res = await fetch('https://overpass-api.de/api/interpreter', {
+	method: 'POST',
+	headers: {
+		'Content-Type': 'application/x-www-form-urlencoded',
+		'User-Agent': 'books-site-streets/1.0',
+	},
+	body: new URLSearchParams({ data: query }),
+})
+if (!res.ok) {
+	console.error(`Overpass: ${res.status} ${await res.text()}`)
+	process.exit(1)
+}
+const { elements } = (await res.json()) as {
+	elements: {
+		tags: { highway: string }
+		geometry: { lat: number; lon: number }[]
+	}[]
+}
+
+const freeway: number[][][] = []
+const major: number[][][] = []
+const minor: number[][][] = []
+for (const el of elements) {
+	const line = el.geometry.map((p) => [r5(p.lon), r5(p.lat)])
+	const h = el.tags.highway
+	;(FREEWAY.test(h) ? freeway : MAJOR.test(h) ? major : minor).push(line)
+}
+
+const out = 'public/geo/streets'
+mkdirSync(out, { recursive: true })
+const file = `${out}/${slugify(city)}.json`
+writeFileSync(
+	file,
+	JSON.stringify({
+		city,
+		attribution: '© OpenStreetMap contributors, ODbL',
+		/** [west, south, east, north]: the city view shows exactly this. */
+		bbox: [w, s, e, n].map(r5),
+		freeway,
+		major,
+		minor,
+	}),
+)
+console.log(
+	`${file}: ${freeway.length} freeway, ${major.length} major, ${minor.length} minor streets, ${Math.round(readFileSync(file).length / 1024)} KB`,
+)

@@ -80,6 +80,9 @@ The year filter on `/` and on `/books` opens on the current year
   Dune, Holt CO (Plainsong, Eventide, Benediction only). A series that
   reaches 2 read books shows under Not fully tracked until it gets a list
   (the `series` skill).
+- `/stores` (2026-12-01, work in progress, not in `<SiteNav>`): independent bookstores only, one `<DotRows>` row
+  per store, books in the order bought, unread as dotted rings; most recent
+  visit first. Price isn't tracked.
 
 The redesign dropped the "Every year" panel and the Author / Format switch
 on the month chart, and later the audiobook share and "Where it was set".
@@ -131,6 +134,17 @@ no finish date. The home grid and charts leave those out.
   and shows it before writing. Hardcover is unreliable here: Red Rising
   is only the first trilogy, and The High Republic mixes in comics and
   middle-grade books.
+- `app/pages/stores.vue`, `app/lib/stores.ts`: `/stores`. One hand-kept
+  `content/stores/<slug>.yml` per store (the `stores` collection: `name`,
+  `url`, `city`, `address`, `lat` / `lng` (WGS84, from Nominatim), `trips` of `date` and `books` with `title`, `author`,
+  optional `slug`). Books match vault books through `fillTracked()`; a
+  book not in the vault is an unread placeholder.
+  `<StoreMap>` shows them in two fixed views: US states, each city a
+  cluster of its books (click to open), then every street of that city
+  with a cluster per store. `npm run streets -- "<city>"` writes
+  `public/geo/streets/<slug>.json` from OpenStreetMap (Overpass, one
+  request): the stores' extent padded 1.5 km, 8:5. Rerun when a new store
+  falls outside the box.
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
   `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.

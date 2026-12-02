@@ -15,7 +15,8 @@
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write .",
-		"postinstall": "nuxt prepare"
+		"postinstall": "nuxt prepare",
+		"streets": "node scripts/streets.ts"
 	},
 	"dependencies": {
 		"@lucide/vue": "^1.77.0",

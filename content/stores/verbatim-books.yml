@@ -1,0 +1,15 @@
+# Independent bookstores I buy from, one <store-slug>.yml each, newest trip
+# last. Hand-kept; not from the vault. Each title is matched to a vault book
+# ignoring case, punctuation and a leading "The"; add `slug:` when they
+# differ. A book not in the vault shows as unread.
+name: Verbatim Books
+url: https://verbatimbooks.com/
+city: San Diego, CA
+address: 3793 30th St, San Diego, CA 92104
+# WGS84, from OpenStreetMap (Nominatim), for a map of stores.
+lat: 32.74719
+lng: -117.12977
+trips:
+  - date: 2026-11-11
+    books:
+      - { title: On the Calculation of Volume I, author: [Solvej Balle] }
