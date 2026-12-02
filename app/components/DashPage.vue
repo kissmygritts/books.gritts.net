@@ -1,9 +1,18 @@
 <script setup lang="ts">
 // One dashboard page: a full-height stretch of the field holding one chart,
 // its title, the year filter, and a static caption. `legend` puts the lens picker beside the year filter and the dot key below them.
+// `legend-labels` fixes the key and drops the picker (the goal chart).
+import type { AuthorTag } from '@/lib/book'
 import type { LedgerYear } from '@/lib/ledger'
 
-defineProps<{ id: string; title: string; caption?: string; years: number[]; legend?: boolean }>()
+defineProps<{
+	id: string
+	title: string
+	caption?: string
+	years: number[]
+	legend?: boolean
+	legendLabels?: Record<AuthorTag, string>
+}>()
 const year = defineModel<LedgerYear>('year', { required: true })
 </script>
 
@@ -14,7 +23,7 @@ const year = defineModel<LedgerYear>('year', { required: true })
     >
       <div class="grid justify-items-start gap-4">
         <h2 :id="`${id}-h`" class="font-extralight text-title tracking-display">{{ title }}</h2>
-        <DotLegend v-if="legend">
+        <DotLegend v-if="legend" :labels="legendLabels">
           <YearFilter v-model="year" :years="years" />
         </DotLegend>
         <YearFilter v-else v-model="year" :years="years" />

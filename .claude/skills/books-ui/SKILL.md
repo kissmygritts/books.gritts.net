@@ -155,9 +155,11 @@ live in the aria-label. No other tooltips.
   (`author_country` includes United States). Solid is always the side away
   from the default (everyone else, woman or nonbinary, person of color, translated, not
   American); a missing field is the pip, labelled "Not recorded". The
-  legend and the grid's aria-label follow the lens. The goal page follows the lens
-  too: its rows are the lens's three groups, and its caption ends with
-  solid minus ring (`+14 books`, `−3 books`); it has no verdict line. The
+  legend and the grid's aria-label follow the lens. The goal page doesn't:
+  it reads each year's own goal lens (`content/goals.yml`, no picker,
+  `<DashPage :legend-labels>`), its rows are that lens's three groups, and
+  its caption ends with solid minus ring (`+14 books`, `−3 books`); it has
+  no verdict line. Under "All" it is one row per year with a goal. The
   book card and table stay on `white_male_author`. A new lens is
   one entry in `LENSES`, nothing else.
 - **The home grid.** Every finished book, newest first, about 3:1, reflowing

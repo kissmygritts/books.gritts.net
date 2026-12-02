@@ -64,14 +64,22 @@ The year filter on `/` and on `/books` opens on the current year
   until Escape or a click outside. The legend (`<DotLegend>`) picks what the dots read from a dropdown
   styled like the year filter, listed alphabetically
   (White men, Gender, Authors of color, Translated, American, Audiobook,
-  Indigenous, LGBTQ+, Debut, Award winner, Challenged; `app/lib/lens.ts`,
+  Indigenous, LGBTQ+, Debut, Award winner, Challenged, Before 1989
+  (`publication_year` < 1989 solid); `app/lib/lens.ts`,
   shared through `useLens()`, kept as `books-lens`). Nothing else in the
   section. The same legend sits with the year filter (picker beside it, key below) on each dashboard dot
-  chart (`<DashPage legend>`), the goal included: its rows follow the
-  lens and its caption ends with solid minus ring (labels go mid-sentence
-  through `midSentence()`, which keeps "American", "Indigenous", "LGBTQ+").
-  Award winner has no unknown: no `awards` means none. The goal's verdict
-  line is gone for now (`verdict()` in `ledger.ts` is unused).
+  chart (`<DashPage legend>`). Award winner has no unknown: no `awards` means none.
+  The annual goal (2026-12-02) is the exception: each year names its goal
+  as a lens in `content/goals.yml`, and the chart has no picker. A year
+  with a goal shows that lens's three rows, its key, and a caption ending
+  with solid minus ring (labels go mid-sentence through `midSentence()`,
+  which keeps "American", "Indigenous", "LGBTQ+", "1989 or later"). A year
+  without one (before 2025) shows no dots, only "No goal in 2024." Under
+  "All", one `<DotRows>` row per year with a goal and books, newest first,
+  each filled by its own lens, solid minus ring at the row's end, and a
+  generic key (Toward the goal, Against it, Neither); the caption counts
+  the years left out. The goal is met when solid outnumbers ring; there is
+  no verdict line (`verdict()` in `ledger.ts` is unused).
 - `/`, the rest: one chart per full-height section, all on the field, in this
   order: by the numbers (one sentence: books, pages, pages a day, average rating, median days to finish), annual
   goal, by month (by year under "All"), by rating, by length (pages), by
@@ -132,6 +140,11 @@ no finish date. The home grid and charts leave those out.
   `npm run bibliography -- "<name>" [--write]` drafts one from Hardcover
   (`HARDCOVER_TOKEN` in `.env`, 2 requests a run, 60 an hour allowed). The
   draft is noisy (anthologies, wrong years, YA tags): check it by hand.
+- `content/goals.yml`, `app/lib/goals.ts`, `useGoals()`: the yearly goal,
+  `<year>: <lens id>` (2025 and 2026 `wm`, 2027 `before-1989`). The
+  `goals` collection has an empty schema, so the years land in `meta`;
+  `parseGoals()` throws on a lens id not in `LENSES`, failing the build.
+  2027 shows once it has finished books.
 - `app/lib/tracked.ts`: `fillTracked()`, the matcher both tracked lists
   share. An entry takes the vault book with its `slug:` (any book), else a
   candidate with the same title ignoring case, punctuation and a leading

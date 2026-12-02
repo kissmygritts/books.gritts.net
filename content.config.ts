@@ -80,6 +80,14 @@ export default defineContentConfig({
 				),
 			}),
 		}),
+		// The yearly goal: `<year>: <lens id>`, one file, hand-kept, not from
+		// the vault. The years land in `meta`; app/lib/goals.ts checks them
+		// against LENSES. A year not listed had no goal.
+		goals: defineCollection({
+			type: 'data',
+			source: 'goals.yml',
+			schema: z.object({}),
+		}),
 		books: defineCollection({
 			type: 'data',
 			source: 'books/*.md',

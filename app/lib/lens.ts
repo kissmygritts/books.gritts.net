@@ -4,7 +4,11 @@
 // and tables stay on `white_male_author`.
 import { type AuthorTag, authorTag, type Book } from '@/lib/book'
 
-export type LensId = 'wm' | 'gender' | 'poc' | 'translated'
+export type LensId =
+	| 'wm'
+	| 'gender'
+	| 'poc'
+	| 'translated'
 	| 'american'
 	| 'audible'
 	| 'indigenous'
@@ -12,6 +16,7 @@ export type LensId = 'wm' | 'gender' | 'poc' | 'translated'
 	| 'debut'
 	| 'awards'
 	| 'challenged'
+	| 'before-1989'
 
 export interface Lens {
 	id: LensId
@@ -21,7 +26,8 @@ export interface Lens {
 	label: Record<AuthorTag, string>
 }
 
-const yes = (v: boolean | null | undefined): AuthorTag => (v == null ? 'untagged' : v ? 'other' : 'wm')
+const yes = (v: boolean | null | undefined): AuthorTag =>
+	v == null ? 'untagged' : v ? 'other' : 'wm'
 
 export const LENSES: Lens[] = [
 	{
@@ -33,7 +39,12 @@ export const LENSES: Lens[] = [
 	{
 		id: 'gender',
 		name: 'Gender',
-		tag: (b) => yes(b.author_gender?.length ? b.author_gender.some((g) => g !== 'man') : null),
+		tag: (b) =>
+			yes(
+				b.author_gender?.length
+					? b.author_gender.some((g) => g !== 'man')
+					: null,
+			),
 		label: { other: 'Woman or nonbinary', wm: 'Man', untagged: 'Not recorded' },
 	},
 	{
@@ -45,33 +56,54 @@ export const LENSES: Lens[] = [
 	{
 		id: 'translated',
 		name: 'Translated',
-		tag: (b) => yes(b.original_language ? b.original_language !== 'English' : null),
-		label: { other: 'Translated', wm: 'Written in English', untagged: 'Not recorded' },
+		tag: (b) =>
+			yes(b.original_language ? b.original_language !== 'English' : null),
+		label: {
+			other: 'Translated',
+			wm: 'Written in English',
+			untagged: 'Not recorded',
+		},
 	},
 	{
 		id: 'american',
 		name: 'American',
 		tag: (b) =>
-			yes(b.author_country?.length ? !b.author_country.includes('United States') : null),
+			yes(
+				b.author_country?.length
+					? !b.author_country.includes('United States')
+					: null,
+			),
 		label: { other: 'Not American', wm: 'American', untagged: 'Not recorded' },
 	},
 	{
 		id: 'audible',
 		name: 'Audiobook',
 		tag: (b) => yes(b.audible),
-		label: { other: 'Audiobook', wm: 'Print or ebook', untagged: 'Not recorded' },
+		label: {
+			other: 'Audiobook',
+			wm: 'Print or ebook',
+			untagged: 'Not recorded',
+		},
 	},
 	{
 		id: 'indigenous',
 		name: 'Indigenous',
 		tag: (b) => yes(b.author_indigenous),
-		label: { other: 'Indigenous author', wm: 'Not Indigenous', untagged: 'Not recorded' },
+		label: {
+			other: 'Indigenous author',
+			wm: 'Not Indigenous',
+			untagged: 'Not recorded',
+		},
 	},
 	{
 		id: 'lgbtq',
 		name: 'LGBTQ+',
 		tag: (b) => yes(b.author_lgbtq),
-		label: { other: 'LGBTQ+ author', wm: 'Not LGBTQ+', untagged: 'Not recorded' },
+		label: {
+			other: 'LGBTQ+ author',
+			wm: 'Not LGBTQ+',
+			untagged: 'Not recorded',
+		},
 	},
 	{
 		id: 'debut',
@@ -90,7 +122,22 @@ export const LENSES: Lens[] = [
 		id: 'challenged',
 		name: 'Challenged',
 		tag: (b) => yes(b.challenged),
-		label: { other: 'Challenged', wm: 'Not challenged', untagged: 'Not recorded' },
+		label: {
+			other: 'Challenged',
+			wm: 'Not challenged',
+			untagged: 'Not recorded',
+		},
+	},
+	{
+		id: 'before-1989',
+		name: 'Before 1989',
+		tag: (b) =>
+			yes(b.publication_year == null ? null : b.publication_year < 1989),
+		label: {
+			other: 'Before 1989',
+			wm: '1989 or later',
+			untagged: 'Not recorded',
+		},
 	},
 ]
 
