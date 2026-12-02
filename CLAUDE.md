@@ -83,6 +83,10 @@ The year filter on `/` and on `/books` opens on the current year
 - `/stores` (2026-12-01, work in progress, not in `<SiteNav>`): independent bookstores only, one `<DotRows>` row
   per store, books in the order bought, unread as dotted rings; most recent
   visit first. Price isn't tracked.
+- `/audit` (2026-12-02, hidden like `/stores`: not in `<SiteNav>`,
+  `noindex`): read books with a gap, one section per gap with its count:
+  no rating, missing diversity tags (each book's missing ones as badges),
+  no finish date. On 2026-12-02 only 6 books lacked a tag (`author_lgbtq`).
 
 The redesign dropped the "Every year" panel and the Author / Format switch
 on the month chart, and later the audiobook share and "Where it was set".
@@ -147,6 +151,10 @@ no finish date. The home grid and charts leave those out.
   `app/lib/mercator.ts` and delta-encoded in quarter pixels
   (`scripts/quantize.ts`), drawn as relative SVG paths. Rerun when a new
   store falls outside the box.
+- `app/pages/audit.vue`, `app/lib/audit.ts`: `/audit`. `DIVERSITY_TAGS`
+  is the author fields the lenses read (`white_male_author`,
+  `author_gender`, `author_poc`, `author_indigenous`, `author_lgbtq`,
+  `author_country`, `original_language`); null or an empty list is missing.
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
   `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.
