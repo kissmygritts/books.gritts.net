@@ -1,0 +1,12 @@
+# See verbatim-books.yml for the format.
+name: Grassroots Books
+url: https://grassrootsbooks.com/
+city: Reno, NV
+address: 660 E Grove St, Reno, NV 89502
+lat: 39.5003
+lng: -119.78685
+# Bought the day I started it.
+trips:
+  - date: 2026-10-08
+    books:
+      - { title: Barkskins, author: [Annie Proulx] }

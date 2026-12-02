@@ -1,0 +1,21 @@
+# See verbatim-books.yml for the format.
+name: Mysterious Galaxy
+url: https://mystgalaxy.com/
+city: San Diego, CA
+address: 3555 Rosecrans St, Suite 107, San Diego, CA 92110
+lat: 32.74984
+lng: -117.20482
+# Each bought the day I started it.
+trips:
+  - date: 2022-11-25
+    books:
+      - { title: All Systems Red, author: [Martha Wells] }
+  - date: 2022-12-12
+    books:
+      - { title: Artificial Condition, author: [Martha Wells] }
+  - date: 2022-12-20
+    books:
+      - { title: Rogue Protocol, author: [Martha Wells] }
+  - date: 2023-01-06
+    books:
+      - { title: Exit Strategy, author: [Martha Wells] }
