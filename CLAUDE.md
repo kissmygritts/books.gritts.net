@@ -31,8 +31,20 @@ Phases 1 to 3 are done, and the redesign approved as
 `prototypes/11-dots.html` is in: a flat field (forest by default; the prototype was blue), white ink, every book a
 dot. Four pages, `/`, `/books`, `/authors` and `/series`, linked from
 `<SiteNav>` (upper right: "Home", "Books", "Authors", "Series", the current
-one medium weight, then the palette button; at the top of every page,
-not fixed, since fixed it covered content on small screens).
+one medium weight, then the search button on `/` and `/books` only, then
+the palette button; at the top of every page, not fixed, since fixed it
+covered content on small screens).
+Search (2026-12-02): the nav's search button or the `/` key (when not
+typing in a field) opens `<SiteSearch>` under the nav; Escape closes it
+and clears everything. It matches title, author and series, every word,
+ignoring case, accents and curly apostrophes (`app/lib/search.ts`). On
+`/` it is a reka-ui combobox: non-matching grid dots fade (`faded`,
+`--faded` 20%), the count line ("N books match", live) says so, and the
+list shows the first 8 matches, being read first, then newest finish;
+choosing one (arrows + Enter, or a click) pins that book's card on its
+dot, scrolling the grid into view if needed. On `/books` it filters every
+tab's list and count; Finished still follows the year filter, and the
+summary line says so.
 The dashboard is the rest of `/`, below the grid (merged 2026-11-24 so
 visitors find it); `/dashboard` redirects to `/#numbers` (`routeRules`).
 The year filter on `/` and on `/books` opens on the current year
@@ -190,6 +202,12 @@ no finish date. The home grid and charts leave those out.
   registration.
 - `app/components/Dot*.vue`, `BookDot.vue`: the dot grid and dot charts.
   `PlaceMap.vue` draws the map with d3-geo + topojson-client.
+- `app/composables/useSearch.ts`, `app/components/SiteSearch.vue`,
+  `app/lib/search.ts`: search. Shared state (`open`, `query`, `picked`);
+  `<DotGrid>` fades and pins from it, `books.vue` filters from it.
+  `SEARCH_PATHS` lists the pages that show the button. `<SiteSearch>`
+  reads the books with `useLedgerBooks()` (the page's `useLedger` data,
+  no await).
 - `app/composables/useBookCard.ts`: the popup behavior (hover delay, click
   to pin, swap while open) as `usePopupCard<T>()`; `useBookCard()` is it for
   a `Book`. `<BookCardPopover>` and `<PlaceCardPopover>` render it.

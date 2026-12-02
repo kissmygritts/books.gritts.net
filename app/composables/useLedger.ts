@@ -7,16 +7,27 @@ export async function useLedger() {
 	// Read before the await: composables lose the Nuxt instance after it.
 	const generatedAt = useRuntimeConfig().public.generatedAt as string
 	const { data } = await useAsyncData('books', fetchBooks)
+	const { all, finished, reading } = ledgerFrom(data)
+	const years = computed(() => ledgerYears(finished.value))
+	const currentYear = +generatedAt.slice(0, 4)
+	const currentMonth = +generatedAt.slice(5, 7) - 1
+	return { all, finished, reading, years, generatedAt, currentYear, currentMonth }
+}
+
+/** The books `useLedger` fetched, without the await: for a component outside
+ * the page (the nav's search), once the page has loaded them. */
+export function useLedgerBooks() {
+	return ledgerFrom(useNuxtData<Book[]>('books').data)
+}
+
+function ledgerFrom(data: Ref<Book[] | null | undefined>) {
 	const all = computed(() => ledgerBooks((data.value ?? []) as Book[]))
 	const finished = computed(() => finishedBooks(all.value))
 	// Being read now, newest start first: only the home grid shows them.
 	const reading = computed(() =>
 		all.value.filter((b) => b.status === 'reading' && !b.finished_at),
 	)
-	const years = computed(() => ledgerYears(finished.value))
-	const currentYear = +generatedAt.slice(0, 4)
-	const currentMonth = +generatedAt.slice(5, 7) - 1
-	return { all, finished, reading, years, generatedAt, currentYear, currentMonth }
+	return { all, finished, reading }
 }
 
 // Nuxt Content decodes BOOLEAN columns with Boolean(value), so a null or

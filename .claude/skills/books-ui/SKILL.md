@@ -71,7 +71,7 @@ exceptions. **Never `dark:`**: tokens carry both themes.
 Custom utilities (in `main.css`): `border-dot` (a dot's 1.5px outline),
 `--dot` / `--dot-gap` (the one dot size, on `:root`), `w-dot-grid` + `dot-grid` (the home grid), `w-stack` (a dot
 column, `--per-row` wide), `dot-delay` + `animate-dot-in` (the home
-entrance), `animate-reading` (the entrance, then a 3s opacity pulse, for a
+entrance), `faded` (a home dot search leaves out, `--faded` 20%), `animate-reading` (the entrance, then a 3s opacity pulse, for a
 book being read on the home grid; always `motion-safe:`), `grid-cols-book` (a book row, columns from a 56rem
 container),
 `filter-dither` (covers). A new color or size is **promoted in `main.css`
@@ -106,7 +106,8 @@ titles and author names exactly as the vault spells them.
 
 | Need | Use |
 |---|---|
-| Page links | `<SiteNav>` (in the layout; Home, Books, Authors, Series, palette) |
+| Page links | `<SiteNav>` (in the layout; Home, Books, Authors, Series, search on `/` and `/books`, palette) |
+| Search | `<SiteSearch>` (opened by `<SiteNav>` or `/`; state in `useSearch()`; non-matching home dots get `faded`) |
 | A book as a mark | `<BookDot :value="white_male_author" size>` (`grid`, `md`, `sm`), or `:tag` from a lens |
 | The home grid | `<DotGrid :books>` |
 | The dot key + lens picker | `<DotLegend>` (home legend; `<DashPage legend>` puts the picker beside the year filter, the key below) |
@@ -167,7 +168,8 @@ live in the aria-label. No other tooltips.
 - **Dithered covers.** Two inks, the page's foreground and background
   (`filter-dither`, following the palette), or white over the card color
   on the field (`ink="field"`).
-- **Plain header links**, no arrows or icons; the current page is medium weight.
+- **Plain header links**, no arrows or icons; the current page is medium
+  weight. The only icons are the search and palette buttons after them.
 
 ## Charts
 

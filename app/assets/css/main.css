@@ -232,6 +232,18 @@
   }
 }
 
+/* A dot search leaves out: the home grid's non-matching dots while the
+   nav's search has a query. One value for both themes (white ink on the
+   field either way). A filter, not `opacity`, so it holds over the
+   reading pulse, which animates opacity. */
+:root {
+  --faded: 0.2;
+}
+
+@utility faded {
+  filter: opacity(var(--faded));
+}
+
 /* A book row on /books: cover, title, then date, pages, rating and genre
    as columns once its container (`@container` on <BookTable>) is 56rem
    wide (`@4xl`); below that the meta wraps under the title. */

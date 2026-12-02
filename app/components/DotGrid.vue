@@ -3,7 +3,9 @@
 // bottom by finish date, after the books being read (first, pulsing; not in
 // the title's count), and an optional line after the legend, from `sm` up (the slot). Pointing at a dot,
 // clicking it, or stepping with the arrow keys opens its book card; a
-// screen reader hears the book through a hidden live caption.
+// screen reader hears the book through a hidden live caption. While the
+// nav's search has a query, dots that don't match fade (`faded`; the search
+// says how many match), and a book chosen there gets its card pinned.
 import type { Book } from '@/lib/book'
 
 const props = defineProps<{
@@ -33,6 +35,31 @@ const focused = ref(false)
 const grid = ref<HTMLElement>()
 const book = computed(() => dots.value[active.value] ?? null)
 const card = useBookCard()
+
+const search = useSearch()
+const faded = computed(() =>
+	search.active.value ? dots.value.map((b) => !search.matches.value(b)) : [],
+)
+watch(search.picked, (p) => {
+	if (!p) {
+		active.value = -1
+		return card.close()
+	}
+	const i = dots.value.findIndex((b) => b.slug === p.slug)
+	const el = grid.value?.children[i] as HTMLElement | undefined
+	const b = dots.value[i]
+	if (!el || !b) return
+	const r = el.getBoundingClientRect()
+	if (r.top < 0 || r.bottom > innerHeight) {
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+		;(el.closest('section') ?? el).scrollIntoView({
+			behavior: reduce ? 'auto' : 'smooth',
+			block: 'start',
+		})
+	}
+	active.value = i
+	card.show(b, el, 0, true)
+})
 
 // Years spanned by recorded finishes, newest first like the dots, e.g. "2026–2011".
 const span = computed(() => {
@@ -119,6 +146,7 @@ function onKey(e: KeyboardEvent) {
             'dot-delay hover:outline-2 hover:outline-current hover:outline-offset-3',
             i < nReading ? 'motion-safe:animate-reading' : 'motion-safe:animate-dot-in',
             i === active && 'outline-2 outline-current outline-offset-3',
+            faded[i] && 'faded',
           ]"
           :style="{ '--i': i }"
           @mouseenter="active = i"
