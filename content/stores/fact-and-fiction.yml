@@ -1,0 +1,11 @@
+# See verbatim-books.yml for the format.
+name: Fact & Fiction
+url: https://factandfictionbooks.com/
+city: Missoula, MT
+address: 220 N Higgins Ave, Missoula, MT 59802
+lat: 46.87138
+lng: -113.9944
+trips:
+  - date: 2026-10-15
+    books:
+      - { title: "The Reverse Centaur's Guide to Life After AI", author: [Cory Doctorow] }

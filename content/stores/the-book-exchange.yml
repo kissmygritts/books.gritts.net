@@ -1,0 +1,12 @@
+# See verbatim-books.yml for the format.
+name: The Book Exchange
+url: https://www.booksmontana.com/
+city: Missoula, MT
+address: 2335 Brooks St, Missoula, MT 59801
+lat: 46.84961
+lng: -114.01784
+trips:
+  - date: 2026-10-25
+    books:
+      - { title: Little Rivers, author: [Margot Page] }
+      - { title: Winter in the Blood, author: [James Welch] }
