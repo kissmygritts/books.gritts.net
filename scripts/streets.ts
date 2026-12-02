@@ -1,22 +1,23 @@
 // Fetch every street around a city's stores from OpenStreetMap, for the
 // city view of <StoreMap>.
 //
-//   npm run streets -- "San Diego, CA"   write public/geo/streets/<slug>.json
+//   npm run streets -- "San Diego, CA"   write public/geo/streets/<slug>.quantized.json
 //
 // The city is spelled as the stores' `city:` in content/stores/*.yml. The
 // box is those stores' extent padded by PAD_KM, widened to the map's 8:5;
 // rerun after adding a store that falls outside it. One Overpass request a
 // run. Streets are drivable roads, motorway to living street: no service
 // roads, paths or tracks. Three weights: freeways (motorway, trunk), main
-// roads (primary, secondary) and the rest, ramps included. Coordinates are
-// rounded to 5 decimals (about 1 m).
+// roads (primary, secondary) and the rest, ramps included. The file is
+// projected and quantized for the map (scripts/quantize.ts).
 // Data © OpenStreetMap contributors, ODbL.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { slugify } from './hardcover.ts'
+import { HEIGHT, quantizedJson, WIDTH } from './quantize.ts'
 
 const PAD_KM = 1.5
 /** The city view's width over height, as <StoreMap>'s viewBox. */
-const ASPECT = 960 / 600
+const ASPECT = WIDTH / HEIGHT
 const FREEWAY = /^(motorway|trunk)$/
 const MAJOR = /^(primary|secondary)$/
 const ROADS =
@@ -89,26 +90,16 @@ const freeway: number[][][] = []
 const major: number[][][] = []
 const minor: number[][][] = []
 for (const el of elements) {
-	const line = el.geometry.map((p) => [r5(p.lon), r5(p.lat)])
+	const line = el.geometry.map((p) => [p.lon, p.lat])
 	const h = el.tags.highway
 	;(FREEWAY.test(h) ? freeway : MAJOR.test(h) ? major : minor).push(line)
 }
 
 const out = 'public/geo/streets'
 mkdirSync(out, { recursive: true })
-const file = `${out}/${slugify(city)}.json`
-writeFileSync(
-	file,
-	JSON.stringify({
-		city,
-		attribution: '© OpenStreetMap contributors, ODbL',
-		/** [west, south, east, north]: the city view shows exactly this. */
-		bbox: [w, s, e, n].map(r5),
-		freeway,
-		major,
-		minor,
-	}),
-)
+const file = `${out}/${slugify(city)}.quantized.json`
+const bbox = [w, s, e, n].map(r5) as [number, number, number, number]
+writeFileSync(file, quantizedJson(city, bbox, { freeway, major, minor }))
 console.log(
 	`${file}: ${freeway.length} freeway, ${major.length} major, ${minor.length} minor streets, ${Math.round(readFileSync(file).length / 1024)} KB`,
 )

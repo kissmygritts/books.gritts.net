@@ -59,7 +59,7 @@ export function readStores(
 		)
 }
 
-/** "San Diego, CA" → "san-diego-ca": public/geo/streets/<slug>.json, as scripts/streets.ts names it. */
+/** "San Diego, CA" → "san-diego-ca": public/geo/streets/<slug>.quantized.json, as scripts/streets.ts names it. */
 export const citySlug = (city: string) =>
 	city
 		.toLowerCase()

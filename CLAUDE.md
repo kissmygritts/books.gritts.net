@@ -139,12 +139,14 @@ no finish date. The home grid and charts leave those out.
   `url`, `city`, `address`, `lat` / `lng` (WGS84, from Nominatim), `trips` of `date` and `books` with `title`, `author`,
   optional `slug`). Books match vault books through `fillTracked()`; a
   book not in the vault is an unread placeholder.
-  `<StoreMap>` shows them in two fixed views: US states, each city a
-  cluster of its books (click to open), then every street of that city
-  with a cluster per store. `npm run streets -- "<city>"` writes
-  `public/geo/streets/<slug>.json` from OpenStreetMap (Overpass, one
-  request): the stores' extent padded 1.5 km, 8:5. Rerun when a new store
-  falls outside the box.
+  `<StoreMap>` shows them in two fixed views: US states, each city a dot
+  (click to open), then every street of that city
+  with a dot per store. `npm run streets -- "<city>"` writes
+  `public/geo/streets/<slug>.quantized.json` from OpenStreetMap (Overpass,
+  one request): the stores' extent padded 1.5 km, 8:5, projected with
+  `app/lib/mercator.ts` and delta-encoded in quarter pixels
+  (`scripts/quantize.ts`), drawn as relative SVG paths. Rerun when a new
+  store falls outside the box.
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
   `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.
@@ -210,6 +212,19 @@ no finish date. The home grid and charts leave those out.
    `#m-legend`, the `.col` aria-labels, the `.hrow` text, and the `*-n` notes.
 4. Compare against the charts on `/` (and Finished on `/books`) for the same
    year. Chart counts are in the chart aria-labels and captions.
+
+## Decisions
+
+- **Street files are quantized JSON (2026-12-01).** Each street is
+  projected (Web Mercator, `app/lib/mercator.ts`) onto the 960×600 map
+  and stored as integer steps of a quarter pixel, `[x0, y0, dx1, dy1, …]`,
+  drawn as a relative SVG path. About half the gzip size of plain
+  longitude / latitude JSON (San Diego 168 → 78 KB), the rounding stays
+  under a pixel at any width the page reaches, and the city view needs no
+  d3. Parquet was considered and rejected: it suits tables, not lines, it
+  needs a reader in the browser, and it wouldn't beat this once
+  compressed. If continuous zoom ever comes back, raise `SCALE` in
+  `scripts/quantize.ts` to 8 (about 10–15% bigger).
 
 ## Open questions for the owner (ask before changing)
 

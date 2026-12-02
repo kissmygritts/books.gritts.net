@@ -1,20 +1,22 @@
 <script setup lang="ts">
 // Where the stores are, in two fixed views. The US: state outlines as
 // faint hairlines, each city with stores a dot; click a city to open it.
-// A city: every street (public/geo/streets/, `npm run streets`), faint,
+// A city: every street (public/geo/streets/<slug>.quantized.json, from
+// `npm run streets`, already projected: see scripts/quantize.ts), faint,
 // main roads and freeways heavier, no labels, each store a dot. A store or
 // city dot is the one mark here that isn't a book: solid, named below.
-// Hover, click or focus opens a <PlaceCard> of its books, as on
-// <PlaceMap>; a click pins a store's card and opens a city. A store without lat / lng is
+// A city dot opens the city. A store dot opens a <PlaceCard> of its books
+// on hover, click or focus, as on <PlaceMap>; a click pins it. A store without lat / lng is
 // left off. Ink is currentColor; data loads after mount, like <PlaceMap>.
 import { onKeyStroke } from '@vueuse/core'
-import { geoAlbersUsa, geoMercator, geoPath } from 'd3-geo'
+import { geoAlbersUsa, geoPath } from 'd3-geo'
 import type { FeatureCollection, Geometry } from 'geojson'
 import { feature } from 'topojson-client'
 import type { Topology } from 'topojson-specification'
 import type { Place } from '@/components/PlaceCard.vue'
 import type { Book } from '@/lib/book'
 import { plural } from '@/lib/format'
+import { type BBox, fitMercator } from '@/lib/mercator'
 import { citySlug, type StoreGroup } from '@/lib/stores'
 
 const props = defineProps<{ stores: StoreGroup[] }>()
@@ -25,10 +27,15 @@ const H = 600
 interface Streets {
 	city: string
 	attribution: string
-	bbox: [number, number, number, number]
-	freeway: number[][][]
-	major: number[][][]
-	minor: number[][][]
+	bbox: BBox
+	width: number
+	height: number
+	/** Steps per pixel: the viewBox is width × height times this. */
+	scale: number
+	/** Each street [x0, y0, dx1, dy1, ...]; see scripts/quantize.ts. */
+	freeway: number[][]
+	major: number[][]
+	minor: number[][]
 }
 
 interface City {
@@ -78,7 +85,9 @@ async function show(city: string | null) {
 	streets.value = null
 	if (!city) return
 	try {
-		streets.value = await $fetch<Streets>(`/geo/streets/${citySlug(city)}.json`)
+		streets.value = await $fetch<Streets>(
+			`/geo/streets/${citySlug(city)}.quantized.json`,
+		)
 	} catch {
 		failed.value = true
 	}
@@ -101,43 +110,24 @@ const model = computed(() => {
 	if (c) {
 		const st = streets.value
 		if (!st) return null
-		const [w, s, e, n] = st.bbox
-		const proj = geoMercator().fitExtent(
-			[
-				[0, 0],
-				[W, H],
-			],
-			{
-				type: 'Polygon',
-				coordinates: [
-					[
-						[w, s],
-						[w, n],
-						[e, n],
-						[e, s],
-						[w, s],
-					],
-				],
-			},
-		)
-		const path = geoPath(proj)
-		const lines = (coordinates: number[][][]) =>
-			path({ type: 'MultiLineString', coordinates }) ?? ''
+		// A relative lineto takes the file's steps as they are.
+		const lines = (ls: number[][]) =>
+			ls.map(([x, y, ...d]) => `M${x} ${y}l${d.join(' ')}`).join('')
+		const proj = fitMercator(st.bbox, st.width, st.height)
 		const marks: Mark[] = c.stores.flatMap((g) => {
-			const p = proj([g.store.lng ?? 0, g.store.lat ?? 0])
-			return p
-				? [
-						{
-							key: g.store.name,
-							label: g.store.name,
-							x: p[0] / W,
-							y: p[1] / H,
-							books: g.books,
-						},
-					]
-				: []
+			const [x, y] = proj(g.store.lng ?? 0, g.store.lat ?? 0)
+			return [
+				{
+					key: g.store.name,
+					label: g.store.name,
+					x: x / st.width,
+					y: y / st.height,
+					books: g.books,
+				},
+			]
 		})
 		return {
+			viewBox: `0 0 ${st.width * st.scale} ${st.height * st.scale}`,
 			freeway: lines(st.freeway),
 			major: lines(st.major),
 			minor: lines(st.minor),
@@ -170,6 +160,7 @@ const model = computed(() => {
 			: []
 	})
 	return {
+		viewBox: `0 0 ${W} ${H}`,
 		freeway: '',
 		major: '',
 		minor: '',
@@ -196,10 +187,11 @@ const place = (m: Mark): Place => ({
 })
 const active = computed(() => card.item.value?.name)
 function on(m: Mark) {
+	const city = m.city
+	if (city) return { click: () => show(city) }
 	const h = card.on(place(m))
 	return {
 		...h,
-		click: (e: MouseEvent) => (m.city ? show(m.city) : h.click(e)),
 		focus: (e: FocusEvent) =>
 			card.show(place(m), e.currentTarget as Element, 0),
 		blur: () => card.hide(),
@@ -231,7 +223,7 @@ onKeyStroke('Escape', () => {
     </nav>
     <div class="relative">
       <svg
-        :viewBox="`0 0 ${W} ${H}`"
+        :viewBox="model?.viewBox ?? `0 0 ${W} ${H}`"
         class="block h-auto w-full"
         role="img"
         :aria-label="label"
