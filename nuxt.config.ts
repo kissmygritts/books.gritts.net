@@ -29,6 +29,12 @@ export default defineNuxtConfig({
 			meta: [{ name: 'color-scheme', content: 'light dark' }],
 			script: [{ innerHTML: PALETTE_BOOT, tagPosition: 'head' }],
 			link: [
+				{
+					rel: 'alternate',
+					type: 'application/atom+xml',
+					title: 'Books finished',
+					href: '/feed.xml',
+				},
 				{ rel: 'preconnect', href: 'https://fonts.googleapis.com' },
 				{
 					rel: 'preconnect',
@@ -60,6 +66,7 @@ export default defineNuxtConfig({
 				'/styleguide',
 				'/llms.txt',
 				'/books.csv',
+				'/feed.xml',
 			],
 		},
 	},

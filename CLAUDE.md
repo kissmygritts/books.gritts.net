@@ -155,6 +155,13 @@ no finish date. The home grid and charts leave those out.
   is the author fields the lenses read (`white_male_author`,
   `author_gender`, `author_poc`, `author_indigenous`, `author_lgbtq`,
   `author_country`, `original_language`); null or an empty list is missing.
+- `server/routes/feed.xml.ts`: `/feed.xml`, an Atom feed of finished books
+  (`read` with a `finished_at`), newest finish first, prerendered. Entries
+  link to `/books` (no book pages yet); ids are `tag:books.gritts.net,2026:<slug>`,
+  so keep them if book pages come. Linked site-wide as `rel="alternate"` in
+  nuxt.config `app.head`. `/books.csv` and `/llms.txt` sit beside it, all
+  reading books through `allBooks()` (`server/utils/books.ts`, with the
+  null-boolean fix).
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
   `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.
