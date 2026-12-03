@@ -1,0 +1,12 @@
+# See verbatim-books.yml for the format.
+name: The Writer's Block
+url: https://www.thewritersblock.org/
+city: Las Vegas, NV
+address: 519 S 6th St, Las Vegas, NV 89101
+lat: 36.16296
+lng: -115.14295
+trips:
+  - date: 2025-11-07
+    books:
+      - { title: Convenience Store Women, author: [Sayaka Murata] }
+      - { title: Pedro Paramo, author: [Juan Rulfo] }
