@@ -14,6 +14,7 @@ started_at: "2025-11-07"
 finished_at: "2025-11-08"
 rating: 5
 audible: false
+copies: null
 places: ["Japan"]
 white_male_author: false
 author_gender: ["woman"]

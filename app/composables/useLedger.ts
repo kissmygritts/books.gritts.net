@@ -51,6 +51,7 @@ const FIELDS = [
 	'rating',
 	'wikipedia',
 	'audible',
+	'copies',
 	'white_male_author',
 	'author_gender',
 	'author_poc',

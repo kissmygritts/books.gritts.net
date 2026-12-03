@@ -14,6 +14,7 @@ started_at: "2026-10-03"
 finished_at: "2026-10-06"
 rating: 5
 audible: true
+copies: null
 places: ["Poland"]
 white_male_author: false
 author_gender: ["woman"]

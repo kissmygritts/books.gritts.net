@@ -14,6 +14,7 @@ started_at: "2026-10-31"
 finished_at: "2026-11-02"
 rating: 5
 audible: true
+copies: null
 places: ["Ghana","Alabama","Maryland","New York","Baltimore, MD","New York City, NY"]
 white_male_author: false
 author_gender: ["woman"]

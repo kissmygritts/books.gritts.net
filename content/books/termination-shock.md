@@ -14,6 +14,7 @@ started_at: null
 finished_at: "2024-09-01"
 rating: 5
 audible: false
+copies: null
 places: ["Texas","Netherlands","India"]
 white_male_author: true
 author_gender: ["man"]

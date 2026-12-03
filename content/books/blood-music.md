@@ -14,6 +14,7 @@ started_at: "2025-06-28"
 finished_at: "2025-06-28"
 rating: 6
 audible: true
+copies: null
 places: ["California"]
 white_male_author: true
 author_gender: ["man"]

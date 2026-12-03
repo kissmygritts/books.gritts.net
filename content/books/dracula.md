@@ -14,6 +14,7 @@ started_at: "2014-05-18"
 finished_at: "2014-05-30"
 rating: 5
 audible: false
+copies: null
 places: null
 white_male_author: true
 author_gender: ["man"]

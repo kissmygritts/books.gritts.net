@@ -14,6 +14,7 @@ started_at: "2026-10-08"
 finished_at: "2026-10-12"
 rating: 7
 audible: true
+copies: null
 places: ["Canada","Maine","Michigan","New Zealand"]
 white_male_author: false
 author_gender: ["woman"]

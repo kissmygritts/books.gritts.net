@@ -14,6 +14,7 @@ started_at: "2026-04-15"
 finished_at: null
 rating: null
 audible: false
+copies: null
 places: ["Idaho"]
 white_male_author: false
 author_gender: null

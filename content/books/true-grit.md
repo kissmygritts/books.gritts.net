@@ -14,6 +14,7 @@ started_at: "2026-04-08"
 finished_at: "2026-04-10"
 rating: 7
 audible: true
+copies: null
 places: ["Arkansas","Oklahoma"]
 white_male_author: true
 author_gender: ["man"]

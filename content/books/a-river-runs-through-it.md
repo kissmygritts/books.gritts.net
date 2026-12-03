@@ -14,6 +14,7 @@ started_at: "2012-03-30"
 finished_at: "2012-04-06"
 rating: 8
 audible: false
+copies: null
 places: ["Montana","Missoula, MT"]
 white_male_author: true
 author_gender: ["man"]

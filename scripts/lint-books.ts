@@ -15,7 +15,8 @@
 //   gaps, in scope only, by tier (see the `book` skill):
 //     required     must be filled on every logged book
 //     best-effort  in (parentheses), --all only; `wikipedia: "none"` records
-//                  "checked, no article" and counts as filled
+//                  "checked, no article" and counts as filled, as does
+//                  `copies: []` (owns none)
 //     user-only    status, dates, rating: only rating on a finished book
 //   and every `City, ST` place needs its state listed too.
 import { readdirSync } from 'node:fs'
@@ -45,10 +46,11 @@ const BEST_EFFORT: Field[] = [
 	'author_lgbtq',
 	'debut',
 	'challenged',
+	'copies',
 ]
 /** Fields only known once the book is read: not flagged for these statuses. */
 const NOT_YET: Record<string, Field[]> = {
-	'to-read': ['audible'],
+	'to-read': ['audible', 'copies'],
 }
 
 const STATES: Record<string, string> = {
@@ -107,6 +109,10 @@ const STATES: Record<string, string> = {
 
 const empty = (v: unknown) =>
 	v == null || v === '' || (Array.isArray(v) && v.length === 0)
+/** Fields where `[]` is an answer ("owns none"), so only null is a gap. */
+const EMPTY_LIST_OK = new Set<Field>(['copies'])
+const gap = (d: BookData, f: Field) =>
+	EMPTY_LIST_OK.has(f) ? d[f] == null : empty(d[f])
 
 function placeIssues(places: unknown): string[] {
 	if (!Array.isArray(places)) return []
@@ -122,11 +128,15 @@ function placeIssues(places: unknown): string[] {
 
 function gaps(d: BookData, all: boolean): string[] {
 	const skip = new Set(NOT_YET[String(d.status)] ?? [])
-	const out: string[] = REQUIRED.filter((f) => !skip.has(f) && empty(d[f]))
+	const out: string[] = REQUIRED.filter((f) => !skip.has(f) && gap(d, f))
 	if (d.finished_at && d.status === 'read' && empty(d.rating))
 		out.push('rating')
 	if (all)
-		out.push(...BEST_EFFORT.filter((f) => empty(d[f])).map((f) => `(${f})`))
+		out.push(
+			...BEST_EFFORT.filter((f) => !skip.has(f) && gap(d, f)).map(
+				(f) => `(${f})`,
+			),
+		)
 	out.push(...placeIssues(d.places))
 	return out
 }

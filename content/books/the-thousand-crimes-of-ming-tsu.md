@@ -14,6 +14,7 @@ started_at: "2026-11-24"
 finished_at: "2026-11-30"
 rating: 5
 audible: true
+copies: null
 places: ["California","Nevada","Utah"]
 white_male_author: false
 author_gender: ["man"]

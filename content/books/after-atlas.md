@@ -14,6 +14,7 @@ started_at: "2025-07-17"
 finished_at: "2025-07-22"
 rating: 4
 audible: true
+copies: null
 places: ["England"]
 white_male_author: false
 author_gender: ["woman"]

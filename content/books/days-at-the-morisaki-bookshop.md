@@ -14,6 +14,7 @@ started_at: "2026-11-05"
 finished_at: "2026-11-11"
 rating: 4
 audible: false
+copies: null
 places: ["Japan","Tokyo"]
 white_male_author: false
 author_gender: ["man"]

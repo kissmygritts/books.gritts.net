@@ -14,6 +14,7 @@ started_at: "2023-07-01"
 finished_at: "2023-07-17"
 rating: 7
 audible: false
+copies: null
 places: ["Alaska"]
 white_male_author: true
 author_gender: ["man"]

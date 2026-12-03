@@ -14,6 +14,7 @@ started_at: "2025-10-05"
 finished_at: "2025-10-15"
 rating: 5
 audible: true
+copies: null
 places: ["Australia"]
 white_male_author: true
 author_gender: ["man"]

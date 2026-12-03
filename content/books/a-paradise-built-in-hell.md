@@ -14,6 +14,7 @@ started_at: "2026-09-13"
 finished_at: "2026-09-20"
 rating: 6
 audible: true
+copies: null
 places: ["California","Louisiana","New York","Mexico","Canada","San Francisco, CA","New Orleans, LA","New York City, NY","Mexico City","Halifax, Canada"]
 white_male_author: false
 author_gender: ["woman"]

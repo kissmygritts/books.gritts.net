@@ -14,6 +14,7 @@ started_at: "2024-04-01"
 finished_at: "2024-04-20"
 rating: 5
 audible: true
+copies: null
 places: ["Iowa","China","Idaho"]
 white_male_author: true
 author_gender: ["man"]

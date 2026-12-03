@@ -14,6 +14,7 @@ started_at: "2025-12-05"
 finished_at: "2025-12-12"
 rating: 6
 audible: true
+copies: null
 places: ["Montana","Wyoming"]
 white_male_author: true
 author_gender: ["man"]

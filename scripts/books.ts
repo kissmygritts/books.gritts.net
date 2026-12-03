@@ -18,6 +18,7 @@ export const FIELDS = [
 	'finished_at',
 	'rating',
 	'audible',
+	'copies',
 	'places',
 	'white_male_author',
 	'author_gender',

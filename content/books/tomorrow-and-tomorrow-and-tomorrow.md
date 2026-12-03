@@ -14,6 +14,7 @@ started_at: "2023-01-20"
 finished_at: "2023-01-24"
 rating: 7
 audible: false
+copies: null
 places: ["California","Massachusetts","Los Angeles, CA","Cambridge, MA"]
 white_male_author: false
 author_gender: ["woman"]

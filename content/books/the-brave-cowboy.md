@@ -14,6 +14,7 @@ started_at: "2025-11-10"
 finished_at: "2025-11-12"
 rating: 5
 audible: true
+copies: null
 places: ["New Mexico"]
 white_male_author: true
 author_gender: ["man"]

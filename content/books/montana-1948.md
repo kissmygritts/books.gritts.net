@@ -14,6 +14,7 @@ started_at: "2025-11-02"
 finished_at: "2025-11-02"
 rating: 7
 audible: false
+copies: null
 places: ["Montana"]
 white_male_author: true
 author_gender: ["man"]

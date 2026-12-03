@@ -14,6 +14,7 @@ started_at: "2021-11-10"
 finished_at: "2021-11-29"
 rating: 5
 audible: false
+copies: null
 places: ["Honduras"]
 white_male_author: true
 author_gender: ["man"]

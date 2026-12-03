@@ -14,6 +14,7 @@ started_at: "2026-09-17"
 finished_at: "2026-09-19"
 rating: 5
 audible: true
+copies: null
 places: ["Kentucky"]
 white_male_author: false
 author_gender: ["woman"]

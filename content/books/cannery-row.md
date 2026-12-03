@@ -14,6 +14,7 @@ started_at: "2025-11-03"
 finished_at: "2025-11-06"
 rating: 5
 audible: false
+copies: null
 places: ["California","Monterey, CA"]
 white_male_author: true
 author_gender: ["man"]

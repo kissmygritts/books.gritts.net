@@ -14,6 +14,7 @@ started_at: "2019-01-01"
 finished_at: "2019-01-06"
 rating: 4
 audible: true
+copies: null
 places: ["Oklahoma","Ohio"]
 white_male_author: true
 author_gender: ["man"]

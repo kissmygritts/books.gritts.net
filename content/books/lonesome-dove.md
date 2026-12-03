@@ -14,6 +14,7 @@ started_at: "2026-05-16"
 finished_at: "2026-05-27"
 rating: 7
 audible: true
+copies: null
 places: ["Texas","Mexico","Oklahoma","Kansas","Nebraska","Wyoming","Montana","Arkansas","Ogallala, NE","Fort Smith, AR"]
 white_male_author: true
 author_gender: ["man"]

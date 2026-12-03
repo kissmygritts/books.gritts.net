@@ -14,6 +14,7 @@ started_at: "2022-12-04"
 finished_at: "2022-12-06"
 rating: 3
 audible: false
+copies: null
 places: ["England"]
 white_male_author: true
 author_gender: ["man"]

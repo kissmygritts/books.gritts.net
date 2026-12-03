@@ -14,6 +14,7 @@ started_at: "2026-09-07"
 finished_at: "2026-09-07"
 rating: 5
 audible: true
+copies: null
 places: ["Idaho","Arizona","Hawaii"]
 white_male_author: false
 author_gender: ["woman"]

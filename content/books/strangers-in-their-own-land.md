@@ -14,6 +14,7 @@ started_at: "2026-09-13"
 finished_at: "2026-09-13"
 rating: 7
 audible: true
+copies: null
 places: ["Louisiana"]
 white_male_author: false
 author_gender: ["woman"]

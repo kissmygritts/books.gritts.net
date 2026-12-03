@@ -28,6 +28,8 @@ export const bookSchema = z.object({
 	hardcover_id: z.string().nullish(),
 	storygraph_id: z.string().nullish(),
 	audible: z.boolean().nullish(),
+	/** Formats the owner owns: physical / ebook / audiobook; empty = none. Not how it was read (`audible`). */
+	copies: z.array(z.enum(['physical', 'ebook', 'audiobook'])).nullish(),
 	series: list,
 	series_number: z.number().nullish(),
 	/** Yearly goal tag. false counts toward the goal; null = untagged. */

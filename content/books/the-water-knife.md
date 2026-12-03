@@ -14,6 +14,7 @@ started_at: "2026-07-27"
 finished_at: "2026-07-31"
 rating: 5
 audible: true
+copies: null
 places: ["Arizona","Nevada"]
 white_male_author: true
 author_gender: ["man"]

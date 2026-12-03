@@ -14,6 +14,7 @@ started_at: null
 finished_at: null
 rating: null
 audible: null
+copies: null
 places: ["California","Oregon","Washington"]
 white_male_author: true
 author_gender: null

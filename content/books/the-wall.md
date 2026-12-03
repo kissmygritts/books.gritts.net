@@ -14,6 +14,7 @@ started_at: "2026-08-11"
 finished_at: "2026-08-14"
 rating: 6
 audible: true
+copies: null
 places: ["Austria"]
 white_male_author: false
 author_gender: ["woman"]

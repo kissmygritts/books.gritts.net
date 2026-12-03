@@ -23,6 +23,8 @@ export interface Book {
 	hardcover_id?: string | null
 	storygraph_id?: string | null
 	audible?: boolean | null
+	/** Formats the owner owns: physical / ebook / audiobook; empty = none. Not how it was read (`audible`). */
+	copies?: ('physical' | 'ebook' | 'audiobook')[] | null
 	series?: string[] | null
 	series_number?: number | null
 	/** Yearly goal tag. false counts toward the goal; null = untagged. */
