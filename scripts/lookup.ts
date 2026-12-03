@@ -142,6 +142,8 @@ async function wikipedia(title: string, author: string): Promise<Result> {
 		const summ = await get(
 			`https://en.wikipedia.org/api/rest_v1/page/summary/${quote(p.key)}`,
 		)
+		// A disambiguation page lists the book (and so names the author) too.
+		if (summ.type === 'disambiguation') continue
 		const text = norm(`${summ.description ?? ''} ${summ.extract ?? ''}`)
 		if (last && !text.includes(last)) continue
 		return [
