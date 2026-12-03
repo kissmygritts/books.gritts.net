@@ -11,7 +11,7 @@ const read = computed(() => all.value.filter((b) => b.status === 'read'))
 const gaps = computed(() => auditGaps(all.value))
 const summary = computed(() => {
 	const n = new Set(gaps.value.flatMap((g) => g.books.map((b) => b.slug))).size
-	return `${plural(n, 'read book')} of ${read.value.length} with a gap in the vault.`
+	return `${plural(n, 'read book')} of ${read.value.length} with a gap.`
 })
 const tagNote = `Diversity tags: ${DIVERSITY_TAGS.map(([, l]) => l).join(', ')}.`
 </script>
