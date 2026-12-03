@@ -136,9 +136,10 @@ as with the book card). US / World persisted under `books-map`.
 
 All panel numbers matched the private ledger for 2018 and 2021–2026 plus
 "All" on 2026-11-21, before the redesign; `ledger.ts` is unchanged since.
-One difference is deliberate: under "All" the Finished list counts 213
-books, against the ledger's 200, because it includes the 13 read books with
-no finish date. The home grid and charts leave those out.
+One difference is deliberate: under "All" the Finished list includes read
+books with no finish date, which the ledger, the home grid and the charts
+leave out. Since the 2026-11-22 backfill there are none (293 read books, all
+dated), so the counts agree.
 
 ## Where things are
 
