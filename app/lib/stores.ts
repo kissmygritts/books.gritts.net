@@ -1,5 +1,5 @@
 // The stores page: independent bookstores (content/stores/*.yml) and the
-// books bought at each, matched to the vault's books.
+// books bought at each, matched to the books.
 import type { Book } from '@/lib/book'
 import { fillTracked } from '@/lib/tracked'
 
@@ -20,7 +20,7 @@ export interface StoreList {
 
 export interface StoreGroup {
 	store: StoreList
-	/** Bought books in purchase order, vault books where they match. */
+	/** Bought books in purchase order, books where they match. */
 	books: Book[]
 	/** The latest trip, ISO. */
 	last: string

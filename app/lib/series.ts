@@ -10,7 +10,7 @@ import { fillTracked } from '@/lib/tracked'
 export const SERIES_MIN_BOOKS = 2
 
 export interface SeriesList {
-	/** The series exactly as the vault's `series` spells it. */
+	/** The series exactly as the books' `series` spells it. */
 	name: string
 	/** The authors of every volume, unless a volume says otherwise. */
 	author?: string[] | null
@@ -29,16 +29,16 @@ export interface SeriesGroup {
 	/** Read books, dated or not, in series order. */
 	read: DerivedBook[]
 	/**
-	 * Tracked series only: every volume in position order, vault books where
+	 * Tracked series only: every volume in position order, books where
 	 * they match, unread placeholders (status `to-read`) where they don't.
-	 * Vault books in the series missing from the list go last.
+	 * Books in the series missing from the list go last.
 	 */
 	all?: Book[]
 	/** Tracked series only: every volume read. */
 	finished?: boolean
 }
 
-/** "Red Rising (series)" → "Red Rising": the vault keeps Wikipedia's suffix. */
+/** "Red Rising (series)" → "Red Rising": the books keep Wikipedia's suffix. */
 export const seriesLabel = (name: string) => name.replace(/\s+\(series\)$/, '')
 
 const LAST = Number.MAX_SAFE_INTEGER
@@ -50,7 +50,7 @@ export const bySeriesOrder = (a: Book, b: Book) =>
 
 const inSeries = (name: string) => (b: Book) => !!b.series?.includes(name)
 
-/** Merge a volume list with the vault's books in that series, any status. */
+/** Merge a volume list with the books in that series, any status. */
 export function fillSeries(list: SeriesList, books: readonly Book[]): Book[] {
 	return fillTracked(
 		list.volumes,

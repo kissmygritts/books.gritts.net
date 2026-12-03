@@ -1,6 +1,6 @@
 ---
 name: stores
-description: Add an independent bookstore, or a new trip to one, on /stores — write content/stores/<slug>.yml with the store's address and coordinates from OpenStreetMap (Nominatim) and the books bought, matched to vault books, then fetch the city's streets with scripts/streets.ts if needed. Use on "/stores", "add a bookstore", "I bought <book> at <store>", "add a trip to <store>", or when fixing an existing content/stores/*.yml.
+description: Add an independent bookstore, or a new trip to one, on /stores — write content/stores/<slug>.yml with the store's address and coordinates from OpenStreetMap (Nominatim) and the books bought, matched to books in content/books/, then fetch the city's streets with scripts/streets.ts if needed. Use on "/stores", "add a bookstore", "I bought <book> at <store>", "add a trip to <store>", or when fixing an existing content/stores/*.yml.
 ---
 
 # stores
@@ -9,7 +9,7 @@ description: Add an independent bookstore, or a new trip to one, on /stores — 
 order bought, unread ones as dotted rings, and `<StoreMap>`: US states with
 a dot per city, then a city's streets with a dot per store. Each store is a
 hand-kept `content/stores/<slug>.yml` (the `stores` collection in
-`content.config.ts`, merged with vault books in `app/lib/stores.ts` through
+`content.config.ts`, merged with the books in `app/lib/stores.ts` through
 `fillTracked` in `app/lib/tracked.ts`). `content/stores/verbatim-books.yml`
 holds the format comment; every other file starts with
 `# See verbatim-books.yml for the format.`
@@ -20,8 +20,8 @@ holds the format comment; every other file starts with
   ask.
 - **Show before writing.** Show the owner the YAML (or the trip being added)
   and where each value came from. Write it only on a yes.
-- **Never touch the vault.** If a title differs from the vault's, add
-  `slug:` to the book; don't rename anything.
+- **Don't edit books from here.** If a title differs from the book's,
+  add `slug:` to the book; don't rename anything.
 - **One Nominatim request per lookup, one Overpass request per streets run.**
   Send a generic User-Agent (`books-site-geocoder`), never the owner's name
   or email.
@@ -33,10 +33,10 @@ holds the format comment; every other file starts with
 1. **Existing store?** `ls content/stores/`. If the store is there, add a
    trip (or add books to a trip with the same date) and skip to step 5.
    Trips go oldest first, newest last.
-2. **Books.** Find each one in the vault:
+2. **Books.** Find each one in `content/books/`:
    `grep -il "<title words>" content/books/*.md | xargs grep -E '^(title|slug|author|status|started_at):'`.
-   Copy `title` and `author` exactly as the vault has them. A book not in
-   the vault is fine: it shows as unread. Don't add `slug:` unless the title
+   Copy `title` and `author` exactly as the book has them. A book not in
+   `content/books/` is fine: it shows as unread. Don't add `slug:` unless the title
    wouldn't match on its own (`fillTracked` ignores case, punctuation and a
    leading "The").
 3. **Date.** Use the purchase date if the owner gives one. If not, ask, or

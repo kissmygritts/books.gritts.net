@@ -1,7 +1,8 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
-// One flat <slug>.md per book, written by the vault's sync-site.ts.
-// Frontmatter only, property names and values as the vault writes them.
+// One flat <slug>.md per book, hand-edited: the canonical book record (the
+// `book` skill, .claude/skills/book/SKILL.md, is the field reference).
+// Frontmatter only, every key present, in FIELDS order (scripts/books.ts).
 // Only title, slug and status are guaranteed; to-read books leave most
 // fields empty, so everything else is nullable and optional.
 const day = z.string().nullish() // ISO yyyy-mm-dd
@@ -10,7 +11,7 @@ const list = z.array(z.string()).nullish()
 export default defineContentConfig({
 	collections: {
 		// Hand-kept bibliographies for authors tracked to completion on /authors.
-		// One <author-slug>.yml each; not from the vault.
+		// One <author-slug>.yml each.
 		authors: defineCollection({
 			type: 'data',
 			source: 'authors/*.yml',
@@ -20,7 +21,7 @@ export default defineContentConfig({
 					z.object({
 						title: z.string(),
 						year: z.number().int(),
-						/** The vault book's slug, when the titles don't match. */
+						/** The book's slug, when the titles don't match. */
 						slug: z.string().nullish(),
 						/** Hardcover book id, from scripts/bibliography.ts. */
 						hardcover: z.number().int().nullish(),
@@ -29,12 +30,12 @@ export default defineContentConfig({
 			}),
 		}),
 		// Hand-kept volume lists for series tracked to completion on /series.
-		// One <series-slug>.yml each; not from the vault.
+		// One <series-slug>.yml each.
 		series: defineCollection({
 			type: 'data',
 			source: 'series/*.yml',
 			schema: z.object({
-				/** The series exactly as the vault's `series` spells it. */
+				/** The series exactly as the books' `series` spells it. */
 				name: z.string(),
 				/** The authors of every volume, unless a volume says otherwise. */
 				author: list,
@@ -44,7 +45,7 @@ export default defineContentConfig({
 						title: z.string(),
 						year: z.number().int(),
 						author: list,
-						/** The vault book's slug, when the titles don't match. */
+						/** The book's slug, when the titles don't match. */
 						slug: z.string().nullish(),
 						/** Hardcover book id, from scripts/series.ts. */
 						hardcover: z.number().int().nullish(),
@@ -53,7 +54,7 @@ export default defineContentConfig({
 			}),
 		}),
 		// Independent bookstores and what I bought at each, on /stores.
-		// One <store-slug>.yml each; hand-kept, not from the vault.
+		// One <store-slug>.yml each; hand-kept.
 		stores: defineCollection({
 			type: 'data',
 			source: 'stores/*.yml',
@@ -72,7 +73,7 @@ export default defineContentConfig({
 							z.object({
 								title: z.string(),
 								author: list,
-								/** The vault book's slug, when the titles don't match. */
+								/** The book's slug, when the titles don't match. */
 								slug: z.string().nullish(),
 							}),
 						),
@@ -80,8 +81,8 @@ export default defineContentConfig({
 				),
 			}),
 		}),
-		// The yearly goal: `<year>: <lens id>`, one file, hand-kept, not from
-		// the vault. The years land in `meta`; app/lib/goals.ts checks them
+		// The yearly goal: `<year>: <lens id>`, one file, hand-kept. The
+		// years land in `meta`; app/lib/goals.ts checks them
 		// against LENSES. A year not listed had no goal.
 		goals: defineCollection({
 			type: 'data',

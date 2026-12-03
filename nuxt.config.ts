@@ -4,7 +4,7 @@ import { PALETTE_BOOT } from './app/lib/palette'
 
 // The year in review (/[year]) is linked from nowhere, so the crawler won't
 // find it: prerender one page per year with a finished book, read from the
-// synced frontmatter at build time.
+// books' frontmatter at build time.
 function reviewRoutes(): string[] {
 	const dir = new URL('./content/books/', import.meta.url)
 	const years = new Set<string>()

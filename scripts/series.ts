@@ -3,7 +3,7 @@
 //   npm run series -- "The Expanse"          print the draft
 //   npm run series -- "The Expanse" --write  write content/series/<slug>.yml
 //
-// Pass the name as the vault's `series` spells it ("Red Rising (series)");
+// Pass the name as the books' `series` spells it ("Red Rising (series)");
 // the lookup drops the "(series)" suffix and tries with and without a
 // leading "The". When Hardcover names it otherwise, add --as="<name>"
 // (repeatable) to try those names too; when several series match and the

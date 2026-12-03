@@ -6,7 +6,7 @@ description: Build or modify books.gritts.net UI — pages, components, charts, 
 # books-ui
 
 books.gritts.net is a **reading ledger**: one person's books read and to read,
-rendered from the frontmatter the vault's `sync-site.ts` writes. The look was
+rendered from the frontmatter of `content/books/`. The look was
 approved as `prototypes/11-dots.html` (2026-11-21): a flat field (forest by default), white
 ink, every book a dot. This is the rulebook; `/styleguide` is the living
 visual reference. **Prefer the styleguide over re-deriving styles.**
@@ -100,7 +100,7 @@ are extralight (200); a book title is 400; emphasis is 500. Never bold.
 
 **Sentence case everywhere**; no uppercase, no tracked eyebrows, no mono.
 Dates read `20 Nov 2026` (`longDate`). Numbers are `tabular-nums`. Book
-titles and author names exactly as the vault spells them.
+titles and author names exactly as `content/books/` spells them.
 
 ## Primitives: use these, don't hand-roll
 

@@ -1,7 +1,6 @@
-// The Reading Ledger's panel math, ported from the vault's
-// .claude/skills/book/ledger/template.html. Pure functions over the synced
-// frontmatter. Each mirrors the ledger's JS so a panel's numbers match the
-// private ledger for the same year; keep them in step with it.
+// The dashboard's panel math, first ported from the private Reading Ledger's
+// JS (now retired; this is the reference). Pure functions over the books'
+// frontmatter.
 import { type AuthorTag, authorTag, type Book } from '@/lib/book'
 import { type DerivedBook, derive, US_STATES } from '@/lib/derive'
 
