@@ -1,8 +1,8 @@
-# Kent Haruf's Plainsong, Eventide and Benediction, in order: the vault's
+# Kent Haruf's Plainsong, Eventide and Benediction, in order: the
 # Holt, CO series. His other Holt novels (The Tie That Binds, Where You
 # Once Belonged, Our Souls at Night) aren't listed.
 # From Wikipedia (Kent Haruf) on 2026-12-01; not drafted from Hardcover.
-# Each title is matched to a vault book in this series, ignoring case,
+# Each title is matched to a book in this series, ignoring case,
 # punctuation and a leading "The"; add `slug:` when they differ.
 name: Holt, CO
 author: [Kent Haruf]

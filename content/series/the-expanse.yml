@@ -2,7 +2,7 @@
 # are commented out, in Wikipedia's reading order; uncomment one to count it.
 # Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
 # on 2026-12-01. No `hardcover` id: not on Hardcover in English.
-# Each title is matched to a vault book in this series, ignoring case,
+# Each title is matched to a book in this series, ignoring case,
 # punctuation and a leading "The"; add `slug:` when they differ.
 name: The Expanse
 author: [James S.A. Corey]

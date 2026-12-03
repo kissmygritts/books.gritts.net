@@ -159,7 +159,7 @@ async function main() {
 		`# by scripts/series.ts (series ${pick.id}: ${pick.primary_books_count ?? '?'} primary`,
 		`# books, ${pick.books_count ?? '?'} in all), then edited by hand. Position order.`,
 		'# Commented entries: fractional positions, no position or no year.',
-		'# Each title is matched to a vault book in this series, ignoring case,',
+		'# Each title is matched to a book in this series, ignoring case,',
 		'# punctuation and a leading "The"; add `slug:` when they differ.',
 		...others
 			.filter((s) => s.primary_books_count !== 0)

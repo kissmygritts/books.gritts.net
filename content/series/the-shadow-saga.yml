@@ -1,8 +1,8 @@
 # The Shadow Saga, in series order. Shadows in Flight (a novella) counts,
-# as the vault numbers it 5; The Last Shadow closes this and the Ender books.
+# as content/books numbers it 5; The Last Shadow closes this and the Ender books.
 # Drafted from Hardcover (scripts/series.ts, --id=1051) and checked against
 # Wikipedia on 2026-12-01.
-# Each title is matched to a vault book in this series, ignoring case,
+# Each title is matched to a book in this series, ignoring case,
 # punctuation and a leading "The"; add `slug:` when they differ.
 name: The Shadow Saga
 author: [Orson Scott Card]

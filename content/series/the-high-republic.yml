@@ -2,8 +2,8 @@
 # publication order, Phases I to III. Middle-grade and children's books,
 # comics, manga and audio dramas aren't listed.
 # Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
-# on 2026-12-01. Authors as the vault spells them.
-# Each title is matched to a vault book in this series, ignoring case,
+# on 2026-12-01. Authors as content/books spells them.
+# Each title is matched to a book in this series, ignoring case,
 # punctuation and a leading "The"; add `slug:` when they differ.
 name: The High Republic
 volumes:

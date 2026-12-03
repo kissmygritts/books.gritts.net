@@ -73,7 +73,7 @@ async function main() {
 		`# ${name}: drafted from Hardcover on ${new Date().toISOString().slice(0, 10)}`,
 		'# by scripts/bibliography.ts, then edited by hand. Publication order.',
 		"# Commented entries are tagged children's or young adult on Hardcover.",
-		'# Each title is matched to a vault book by this author, ignoring case,',
+		'# Each title is matched to a book by this author, ignoring case,',
 		'# punctuation, a subtitle and a leading "The"; add `slug:` when they differ.',
 		`name: ${scalar(name)}`,
 		'books:',

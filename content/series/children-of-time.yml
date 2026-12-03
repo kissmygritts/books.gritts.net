@@ -1,7 +1,7 @@
 # Children of Time, the four novels in series order.
 # Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
 # (Adrian Tchaikovsky) on 2026-12-01.
-# Each title is matched to a vault book in this series, ignoring case,
+# Each title is matched to a book in this series, ignoring case,
 # punctuation and a leading "The"; add `slug:` when they differ.
 name: Children of Time (series)
 author: [Adrian Tchaikovsky]

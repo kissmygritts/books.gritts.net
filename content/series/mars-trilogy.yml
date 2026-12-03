@@ -1,7 +1,7 @@
 # The Mars trilogy in order. The Martians (1999, stories) isn't listed.
 # Drafted from Hardcover (scripts/series.ts) and checked against Wikipedia
 # on 2026-12-01.
-# Each title is matched to a vault book in this series, ignoring case,
+# Each title is matched to a book in this series, ignoring case,
 # punctuation and a leading "The"; add `slug:` when they differ.
 name: Mars Trilogy
 author: [Kim Stanley Robinson]
