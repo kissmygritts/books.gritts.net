@@ -84,3 +84,18 @@ export function readBook(path: string): BookFile {
 export function writeBook(path: string, book: BookFile): void {
 	writeFileSync(path, renderBook(book))
 }
+
+/**
+ * A title's slug, exactly as the vault's sync-site.ts made it (from the note's
+ * filename, which was the title): accents stripped, `&` as "and", every other
+ * run of non-alphanumerics a hyphen.
+ */
+export function slugify(title: string): string {
+	return title
+		.normalize('NFKD')
+		.replace(/[̀-ͯ]/g, '')
+		.toLowerCase()
+		.replace(/&/g, ' and ')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '')
+}

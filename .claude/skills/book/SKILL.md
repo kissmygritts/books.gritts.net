@@ -149,7 +149,8 @@ books. Then commit: `books: log <titles>`.
 | `awards` | list | Major juried prizes won. |
 | `challenged` | boolean | ALA or PEN America lists. |
 
-The schema is `content.config.ts` (the `books` collection).
+The schema is `bookSchema` in `shared/book-schema.ts`, used by the `books`
+collection in `content.config.ts` and by `npm run lint:books`.
 
 **Completeness tiers** (`npm run lint:books`):
 
@@ -277,7 +278,7 @@ writing.
 
 A new book field touches all of these, in one commit:
 
-1. `content.config.ts`: the `books` collection schema (and the `Book`
+1. `shared/book-schema.ts`: the `books` schema (and the `Book`
    interface in `app/lib/book.ts`, kept in step with it).
 2. `FIELDS` in `scripts/books.ts`, then `npm run books:fmt` to add the key
    (as `null`) to every book.

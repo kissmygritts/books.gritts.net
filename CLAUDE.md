@@ -12,7 +12,7 @@ one hand-edited `<slug>.md` per book, the canonical book record (the
 - **Vault:** the Obsidian vault no longer holds book data and nothing here
   reads from it. Reading notes stay there and never enter this repo (it's
   public).
-- **Data contract:** the schema is this repo's: `content.config.ts` plus
+- **Data contract:** the schema is this repo's: `shared/book-schema.ts` plus
   the `book` skill (`.claude/skills/book/SKILL.md`). A new field follows
   the skill's New field checklist.
 - **Deployment and DNS:** out of scope.
