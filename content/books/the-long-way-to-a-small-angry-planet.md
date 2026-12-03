@@ -14,6 +14,7 @@ started_at: "2025-08-07"
 finished_at: "2025-08-08"
 rating: 6
 audible: true
+copies: null
 places: null
 white_male_author: false
 author_gender: ["woman"]

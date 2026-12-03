@@ -72,10 +72,13 @@ text, no notes or review field, nothing copied from a vault note.
 
 3. **Ask, don't look up**, in one batched question for all books in the
    request. **Skip this step entirely for `to-read` books**: ask nothing.
-   Leave `audible` and the user-only fields empty (filled once the owner
+   Leave `audible`, `copies` and the user-only fields empty (filled once the owner
    reads it), and write your recommended `places` without confirmation;
    the owner corrects them after reading. For every other status:
    - `audible` (true / false).
+   - `copies`: which formats the owner owns, any of `physical`, `ebook`,
+     `audiobook`; `[]` if none. The owner's alone: never look it up or
+     infer it (not from `audible` either). Unanswered stays `null`.
    - `places`: **recommend** a list, don't ask open-ended. Draw on what you
      know of the book's setting, cross-checked against the lookup's Open
      Library place suggestions. Follow the `places` rule below. Say when
@@ -136,6 +139,7 @@ books. Then commit: `books: log <titles>`.
 | `hardcover_id` | text | Full URL. |
 | `storygraph_id` | text | Full URL. |
 | `audible` | boolean | Listened to as an audiobook. |
+| `copies` | list | Formats owned: `physical` / `ebook` / `audiobook`; `[]` = none, `null` = unknown. Ask the owner, never look it up; skip for `to-read`. |
 | `places` | list | Region first, optional city (below). |
 | `white_male_author` | boolean | The goal tag (below). |
 | `author_gender` | list | `man` / `woman` / `nonbinary`, one per author. |
@@ -157,8 +161,9 @@ collection in `content.config.ts` and by `npm run lint:books`.
 - *required*: `author`, `genre`, `pages`, `publication_year`, `isbn`,
   `cover_image`, `audible`, `white_male_author`, `status`;
 - *best-effort*: `wikipedia`, `places`, `hardcover_id`, `storygraph_id`,
-  `author_indigenous`, `author_lgbtq`, `debut`, `challenged`
-  (`wikipedia: "none"` records "checked, no article");
+  `author_indigenous`, `author_lgbtq`, `debut`, `challenged`, `copies`
+  (`wikipedia: "none"` records "checked, no article"; `copies: []` means
+  owns none and counts as filled; `copies` isn't flagged on `to-read`);
 - *user-only*: `status`, the dates, `rating`.
 
 ### `places`

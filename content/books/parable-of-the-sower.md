@@ -14,6 +14,7 @@ started_at: "2025-05-16"
 finished_at: "2025-05-17"
 rating: 6
 audible: true
+copies: null
 places: ["California"]
 white_male_author: false
 author_gender: ["woman"]

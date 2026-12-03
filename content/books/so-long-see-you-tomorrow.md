@@ -14,6 +14,7 @@ started_at: "2026-07-04"
 finished_at: "2026-10-18"
 rating: 5
 audible: false
+copies: null
 places: ["Illinois"]
 white_male_author: true
 author_gender: ["man"]

@@ -14,6 +14,7 @@ started_at: "2026-10-07"
 finished_at: "2026-10-08"
 rating: 5
 audible: true
+copies: null
 places: ["Idaho","England","Cambridge, England"]
 white_male_author: false
 author_gender: ["woman"]

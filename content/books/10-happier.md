@@ -14,6 +14,7 @@ started_at: "2020-09-16"
 finished_at: "2020-09-29"
 rating: 4
 audible: false
+copies: null
 places: null
 white_male_author: true
 author_gender: ["man"]

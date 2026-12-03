@@ -14,6 +14,7 @@ started_at: "2026-11-30"
 finished_at: null
 rating: null
 audible: true
+copies: null
 places: ["North Dakota"]
 white_male_author: false
 author_gender: ["woman"]

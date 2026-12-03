@@ -14,6 +14,7 @@ started_at: "2026-09-08"
 finished_at: "2026-09-10"
 rating: 7
 audible: true
+copies: null
 places: ["Chile","Iraq","Poland","Russia","Louisiana","Sri Lanka","New Orleans, LA"]
 white_male_author: false
 author_gender: ["woman"]

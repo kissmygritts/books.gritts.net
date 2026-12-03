@@ -14,6 +14,7 @@ started_at: "2026-10-30"
 finished_at: "2026-10-31"
 rating: 6
 audible: true
+copies: null
 places: ["India"]
 white_male_author: false
 author_gender: ["man"]

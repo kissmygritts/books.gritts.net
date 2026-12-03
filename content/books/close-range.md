@@ -14,6 +14,7 @@ started_at: "2025-04-04"
 finished_at: "2025-05-10"
 rating: 4
 audible: false
+copies: null
 places: ["Wyoming"]
 white_male_author: false
 author_gender: ["woman"]

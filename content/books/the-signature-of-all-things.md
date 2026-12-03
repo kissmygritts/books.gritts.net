@@ -14,6 +14,7 @@ started_at: "2026-10-17"
 finished_at: "2026-10-18"
 rating: 4
 audible: true
+copies: null
 places: ["England","Peru","Pennsylvania","Tahiti","Netherlands","London","Philadelphia, PA","Amsterdam"]
 white_male_author: false
 author_gender: ["woman"]

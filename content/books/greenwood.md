@@ -14,6 +14,7 @@ started_at: "2026-10-18"
 finished_at: "2026-10-20"
 rating: 5
 audible: true
+copies: null
 places: ["Canada"]
 white_male_author: true
 author_gender: ["man"]

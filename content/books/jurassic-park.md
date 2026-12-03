@@ -14,6 +14,7 @@ started_at: "2025-11-05"
 finished_at: "2025-11-07"
 rating: 7
 audible: true
+copies: null
 places: ["Costa Rica"]
 white_male_author: true
 author_gender: ["man"]

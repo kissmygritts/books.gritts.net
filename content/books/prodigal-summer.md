@@ -14,6 +14,7 @@ started_at: "2025-11-21"
 finished_at: "2025-11-26"
 rating: 6
 audible: true
+copies: null
 places: ["Virginia"]
 white_male_author: false
 author_gender: ["woman"]

@@ -14,6 +14,7 @@ started_at: "2026-10-12"
 finished_at: "2026-10-17"
 rating: 5
 audible: true
+copies: null
 places: ["Oregon","California"]
 white_male_author: true
 author_gender: ["man"]

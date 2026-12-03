@@ -14,6 +14,7 @@ started_at: "2022-01-01"
 finished_at: "2022-02-23"
 rating: 3
 audible: false
+copies: null
 places: ["Washington","Seattle, WA"]
 white_male_author: true
 author_gender: ["man"]

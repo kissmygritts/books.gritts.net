@@ -14,6 +14,7 @@ started_at: "2023-01-25"
 finished_at: "2023-01-30"
 rating: 6
 audible: false
+copies: null
 places: ["Greece"]
 white_male_author: false
 author_gender: ["woman"]

@@ -14,6 +14,7 @@ started_at: "2022-01-30"
 finished_at: "2022-02-05"
 rating: 6
 audible: false
+copies: null
 places: ["Poland","Germany"]
 white_male_author: true
 author_gender: ["man"]

@@ -14,6 +14,7 @@ started_at: null
 finished_at: null
 rating: null
 audible: null
+copies: null
 places: null
 white_male_author: true
 author_gender: null

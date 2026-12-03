@@ -14,6 +14,7 @@ started_at: "2026-10-02"
 finished_at: "2026-10-03"
 rating: 5
 audible: true
+copies: null
 places: ["New York","New York City, NY"]
 white_male_author: false
 author_gender: ["woman"]

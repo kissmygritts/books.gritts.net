@@ -14,6 +14,7 @@ started_at: "2026-01-01"
 finished_at: "2026-01-05"
 rating: 5
 audible: true
+copies: null
 places: ["Texas","Mexico"]
 white_male_author: false
 author_gender: ["man"]

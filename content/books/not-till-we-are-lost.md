@@ -14,6 +14,7 @@ started_at: null
 finished_at: "2024-10-15"
 rating: 6
 audible: true
+copies: null
 places: null
 white_male_author: true
 author_gender: ["man"]

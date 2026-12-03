@@ -14,6 +14,7 @@ started_at: "2025-08-25"
 finished_at: "2025-08-30"
 rating: 4
 audible: true
+copies: null
 places: ["Iran","Tehran"]
 white_male_author: true
 author_gender: ["man"]

@@ -14,6 +14,7 @@ started_at: "2016-10-10"
 finished_at: "2016-10-13"
 rating: 4
 audible: true
+copies: null
 places: null
 white_male_author: false
 author_gender: ["woman"]

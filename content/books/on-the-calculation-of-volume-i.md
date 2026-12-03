@@ -14,6 +14,7 @@ started_at: "2026-11-15"
 finished_at: "2026-11-20"
 rating: 6
 audible: false
+copies: null
 places: ["France"]
 white_male_author: false
 author_gender: ["woman"]

@@ -14,6 +14,7 @@ started_at: "2026-08-30"
 finished_at: "2026-09-01"
 rating: 7
 audible: true
+copies: null
 places: ["California","San Francisco, CA"]
 white_male_author: false
 author_gender: ["woman"]

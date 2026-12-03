@@ -14,6 +14,7 @@ started_at: "2025-04-07"
 finished_at: "2025-04-09"
 rating: 6
 audible: false
+copies: null
 places: ["Montana","Idaho"]
 white_male_author: true
 author_gender: ["man"]

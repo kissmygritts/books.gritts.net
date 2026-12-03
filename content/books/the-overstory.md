@@ -14,6 +14,7 @@ started_at: "2025-11-07"
 finished_at: "2025-11-10"
 rating: 7
 audible: true
+copies: null
 places: ["California","Oregon"]
 white_male_author: true
 author_gender: ["man"]

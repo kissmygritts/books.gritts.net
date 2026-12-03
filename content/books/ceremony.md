@@ -14,6 +14,7 @@ started_at: "2026-11-21"
 finished_at: "2026-11-24"
 rating: 6
 audible: true
+copies: null
 places: ["New Mexico"]
 white_male_author: false
 author_gender: ["woman"]

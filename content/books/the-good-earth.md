@@ -14,6 +14,7 @@ started_at: "2026-11-15"
 finished_at: "2026-11-21"
 rating: 5
 audible: true
+copies: null
 places: ["China"]
 white_male_author: false
 author_gender: ["woman"]

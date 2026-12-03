@@ -14,6 +14,7 @@ started_at: "2016-04-10"
 finished_at: "2016-04-16"
 rating: 5
 audible: false
+copies: null
 places: ["California","Los Angeles, CA"]
 white_male_author: true
 author_gender: ["man"]

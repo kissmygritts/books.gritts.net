@@ -14,6 +14,7 @@ started_at: "2022-02-24"
 finished_at: "2022-03-24"
 rating: 4
 audible: false
+copies: null
 places: null
 white_male_author: true
 author_gender: ["man"]

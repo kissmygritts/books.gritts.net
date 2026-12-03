@@ -14,6 +14,7 @@ started_at: null
 finished_at: null
 rating: null
 audible: null
+copies: null
 places: ["Illinois","Louisiana","Nevada","Hawaii","Australia","Iceland","Chicago, IL"]
 white_male_author: false
 author_gender: null

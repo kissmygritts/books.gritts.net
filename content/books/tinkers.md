@@ -14,6 +14,7 @@ started_at: "2025-05-10"
 finished_at: "2025-11-01"
 rating: 6
 audible: false
+copies: null
 places: ["Maine","Massachusetts"]
 white_male_author: true
 author_gender: ["man"]

@@ -14,6 +14,7 @@ started_at: "2021-04-15"
 finished_at: "2021-05-19"
 rating: 8
 audible: false
+copies: null
 places: ["California","Arizona","Colorado","Nevada"]
 white_male_author: true
 author_gender: ["man"]

@@ -14,6 +14,7 @@ started_at: "2025-04-09"
 finished_at: "2025-04-13"
 rating: 6
 audible: false
+copies: null
 places: ["Colorado"]
 white_male_author: true
 author_gender: ["man"]
