@@ -16,7 +16,8 @@
 		"format": "biome format --write .",
 		"check": "biome check --write .",
 		"postinstall": "nuxt prepare",
-		"streets": "node scripts/streets.ts"
+		"streets": "node scripts/streets.ts",
+		"books:fmt": "node scripts/normalize-books.ts"
 	},
 	"dependencies": {
 		"@lucide/vue": "^1.77.0",
