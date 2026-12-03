@@ -1,5 +1,5 @@
 // Hand-kept lists (an author's bibliography, a series' volumes) merged with
-// the vault's books: each entry becomes the vault book it names, or an
+// the books: each entry becomes the book it names, or an
 // unread placeholder when there isn't one.
 import type { Book } from '@/lib/book'
 
@@ -13,7 +13,7 @@ const key = (t: string) =>
 		.replace(/^the\s+/, '')
 		.replace(/[^a-z0-9]/g, '')
 // Title before any subtitle ("Shadow Tag: A Novel"), so a draft's short
-// title matches the vault's.
+// title matches the book's.
 const short = (t: string) => key(t.split(/:\s/)[0])
 
 export interface TrackedEntry {
@@ -22,7 +22,7 @@ export interface TrackedEntry {
 }
 
 /**
- * One book per entry, in the entry order: the vault book with that `slug`
+ * One book per entry, in the entry order: the book with that `slug`
  * (any book), else a candidate with the same title ignoring case,
  * punctuation and a leading "The", else one with the same title before a
  * subtitle when only one candidate has it, else `placeholder(entry)`.

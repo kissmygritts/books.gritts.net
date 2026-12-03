@@ -1,5 +1,5 @@
-// /audit: read books with a gap in their frontmatter, so the vault can be
-// filled in. A diversity tag is any author field a lens reads; an empty
+// /audit: read books with a gap in their frontmatter, so they can be filled
+// in. A diversity tag is any author field a lens reads; an empty
 // list counts as missing, as it does for the lens.
 import type { Book } from '@/lib/book'
 

@@ -1,19 +1,20 @@
 # books.gritts.net
 
-A static reading ledger built from the frontmatter of the Obsidian vault at
-`~/Documents/notes/kissmygritts`. The brief lives at
-`~/Documents/notes/kissmygritts/notes/Build books.gritts.net.md`; read it
-first.
+A static reading ledger built from the frontmatter of `content/books/`,
+one hand-edited `<slug>.md` per book, the canonical book record (the
+`book` skill).
 
 ## Rules
 
 - **UI:** follow `.claude/skills/books-ui/SKILL.md` strictly, and use
   `/styleguide` as the visual reference. A new token goes into `main.css`
   (both themes plus `@theme inline`) and onto `/styleguide` before it is used.
-- **Vault:** never modify the vault or its scripts. `content/books/` is
-  `sync-site.ts` output, committed as-is.
-- **Data contract:** the frontmatter `sync-site.ts` writes. Don't change it;
-  if it needs to change, stop and ask.
+- **Vault:** the Obsidian vault no longer holds book data and nothing here
+  reads from it. Reading notes stay there and never enter this repo (it's
+  public).
+- **Data contract:** the schema is this repo's: `content.config.ts` plus
+  the `book` skill (`.claude/skills/book/SKILL.md`). A new field follows
+  the skill's New field checklist.
 - **Deployment and DNS:** out of scope.
 
 ## Commands
@@ -22,8 +23,15 @@ first.
 - `npm run lint`: Biome. It doesn't catch undefined names in `.vue`
   templates or scripts, so load the page to check.
 - `npm run generate`: static build into `.output/public`
-- Re-sync the data, run from the vault root:
-  `bun .claude/skills/book/scripts/sync-site.ts ~/dev/sandbox/web/books.gritts.net/content/books`
+- `npm run book -- new "Title" "Author"`: creates `content/books/<slug>.md`,
+  every key null, `status: "to-read"`; refuses an existing slug
+- `npm run lookup -- "Title" "Author"` (or `-- --isbn <n>`): suggests
+  sourced metadata from Hardcover, Open Library and Wikipedia; writes
+  nothing
+- `npm run lint:books` (`--all`, `--year YYYY`): gaps by tier, structural
+  checks, near-duplicate author spellings
+- `npm run books:fmt`: rewrites every book in `FIELDS` order
+  (`scripts/books.ts`), every key present
 
 ## State (as of 2026-12-01)
 
@@ -134,23 +142,21 @@ or focus on a shaded region outlines it and opens `<PlaceCard>`: its books
 for the year, newest finish first, scrolling past about ten (click pins it,
 as with the book card). US / World persisted under `books-map`.
 
-All panel numbers matched the private ledger for 2018 and 2021–2026 plus
-"All" on 2026-11-21, before the redesign; `ledger.ts` is unchanged since.
-One difference is deliberate: under "All" the Finished list includes read
-books with no finish date, which the ledger, the home grid and the charts
-leave out. Since the 2026-11-22 backfill there are none (293 read books, all
+Under "All" the Finished list on `/books` includes read books with no
+finish date, which the home grid and the charts leave out. Since the 2026-11-22 backfill there are none (293 read books, all
 dated), so the counts agree.
 
 ## Where things are
 
-- `app/lib/ledger.ts`: the panel math, ported from the ledger's JS
-  (`template.html`). Keep it in step if the ledger changes.
-- `app/lib/derive.ts`: ledger.py's derived fields.
+- `.claude/skills/book/SKILL.md`: the `book` skill. Logging books, the
+  field reference, every tagging rule, and the New field checklist.
+- `app/lib/ledger.ts`: the panel math.
+- `app/lib/derive.ts`: derived fields (place regions, genres, Wikipedia URL).
 - `app/pages/authors.vue`, `app/lib/authors.ts`: `/authors`, one `<DotRows>` row per author
   read `AUTHOR_MIN_BOOKS` (3) times or more, every year, undated reads
   included. Change the minimum there. An author with a hand-kept
   `content/authors/*.yml` bibliography (the `authors` collection) shows all
-  of it in publication order, unread as dotted rings; titles match vault
+  of it in publication order, unread as dotted rings; titles match
   books ignoring case, punctuation and a leading "The", or by `slug:`.
   `npm run bibliography -- "<name>" [--write]` drafts one from Hardcover
   (`HARDCOVER_TOKEN` in `.env`, 2 requests a run, 60 an hour allowed). The
@@ -161,7 +167,7 @@ dated), so the counts agree.
   `parseGoals()` throws on a lens id not in `LENSES`, failing the build.
   2027 shows once it has finished books.
 - `app/lib/tracked.ts`: `fillTracked()`, the matcher both tracked lists
-  share. An entry takes the vault book with its `slug:` (any book), else a
+  share. An entry takes the book with its `slug:` (any book), else a
   candidate with the same title ignoring case, punctuation and a leading
   "The", else one with the same title before a subtitle, only if exactly
   one candidate has it (so "Star Wars: …" titles don't collide). Unmatched
@@ -169,14 +175,14 @@ dated), so the counts agree.
 - `app/pages/series.vue`, `app/lib/series.ts`: `/series`, every series with
   `SERIES_MIN_BOOKS` (2) read books or more, plus every tracked one. Rows
   order books by `series_number`, then publication year, then finish
-  (many High Republic books have no number). Labels drop the vault's
+  (many High Republic books have no number). Labels drop the books'
   " (series)" suffix (`seriesLabel`). A tracked series has a hand-kept
   `content/series/<slug>.yml` (the `series` collection: `name` exactly as
-  the vault's `series:` spells it, optional `author`, `volumes` with
+  the books' `series:` spells it, optional `author`, `volumes` with
   `position`, `title`, `year`, optional per-volume `author`, `slug`,
   `hardcover`). Only whole positions are listed. Novellas at fractional
   positions are kept as comments, and uncommenting one counts it.
-  `npm run series -- "<vault name>" [--as="<Hardcover name>"]... [--id=<n>] [--write]`
+  `npm run series -- "<name>" [--as="<Hardcover name>"]... [--id=<n>] [--write]`
   drafts one (2 requests a run). The `series` skill
   (`.claude/skills/series/SKILL.md`) cleans the draft against Wikipedia
   and shows it before writing. Hardcover is unreliable here: Red Rising
@@ -185,8 +191,8 @@ dated), so the counts agree.
 - `app/pages/stores.vue`, `app/lib/stores.ts`: `/stores`. One hand-kept
   `content/stores/<slug>.yml` per store (the `stores` collection: `name`,
   `url`, `city`, `address`, `lat` / `lng` (WGS84, from Nominatim), `trips` of `date` and `books` with `title`, `author`,
-  optional `slug`). Books match vault books through `fillTracked()`; a
-  book not in the vault is an unread placeholder.
+  optional `slug`). Books match `content/books/` through `fillTracked()`;
+  a book not there is an unread placeholder.
   `<StoreMap>` shows them in two fixed views: US states, each city a dot
   (click to open), then every street of that city
   with a dot per store. `npm run streets -- "<city>"` writes
@@ -220,10 +226,9 @@ dated), so the counts agree.
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
   `bibliography.ts` and `series.ts` share.
 - `app/lib/shape.ts`: bins for length, days to finish and age when read.
-  These aren't in the private ledger, so there's nothing to check them against.
 - `app/composables/useLedger.ts`: fetches the books and restores null
   booleans (see Gotchas). It also reads the build date, which stands in for
-  the ledger's "today".
+  "today".
 - `app/components/ledger/*`: one component per dashboard page, each
   rendering a `<DashPage>`.
 - `app/components/ScrollDots.vue`: home's section dots. It finds
@@ -241,8 +246,7 @@ dated), so the counts agree.
 - `app/composables/useBookCard.ts`: the popup behavior (hover delay, click
   to pin, swap while open) as `usePopupCard<T>()`; `useBookCard()` is it for
   a `Book`. `<BookCardPopover>` and `<PlaceCardPopover>` render it.
-- `public/geo/`: us-atlas@3.0.1 / world-atlas@2.0.2 outlines, copies of the
-  vault's `ledger/geo/`. Biome ignores them.
+- `public/geo/`: us-atlas@3.0.1 / world-atlas@2.0.2 outlines. Biome ignores them.
 - `prototypes/`: the design rounds; 11-dots.html is the approved one. Biome ignores it.
 
 ## Gotchas
@@ -278,17 +282,6 @@ dated), so the counts agree.
 - **Per-viewer state:** the map view (`books-map`) is kept in localStorage
   via `usePersisted` and read after mount, so SSR renders the default.
 
-## Checking numbers against the ledger
-
-1. Build the private ledger into a scratch directory. From the vault, run
-   `uv run .claude/skills/book/scripts/ledger.py <dir>/index.html`, then copy
-   `ledger/geo/` beside it.
-2. Serve that directory and open it.
-3. For each year button, read the panel text: `#stats`, `#verdict`,
-   `#m-legend`, the `.col` aria-labels, the `.hrow` text, and the `*-n` notes.
-4. Compare against the charts on `/` (and Finished on `/books`) for the same
-   year. Chart counts are in the chart aria-labels and captions.
-
 ## Decisions
 
 - **Street files are quantized JSON (2026-12-01).** Each street is
@@ -307,7 +300,7 @@ dated), so the counts agree.
 1. Should `vite.optimizeDeps.include` list the packages Nuxt flags during
    `npm run dev`?
 
-## Next (from the brief, not yet scheduled)
+## Next (not yet scheduled)
 
 - Book card: show `awards`, and small flags for debut, challenged, and
   author died before it was read (any `author_died` year < the

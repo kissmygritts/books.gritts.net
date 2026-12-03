@@ -24,15 +24,15 @@ export interface AuthorGroup {
 	read: DerivedBook[]
 	/**
 	 * Tracked authors only: the whole bibliography in publication order,
-	 * vault books where they match, unread placeholders (status `to-read`)
-	 * where they don't. Vault books missing from the list go last.
+	 * books where they match, unread placeholders (status `to-read`)
+	 * where they don't. Books missing from the list go last.
 	 */
 	all?: Book[]
 }
 
 const isRead = (b: Book) => b.status === 'read'
 
-/** Merge a bibliography with the vault's books by that author, any status. */
+/** Merge a bibliography with the books by that author, any status. */
 export function fillBibliography(
 	bib: Bibliography,
 	books: readonly Book[],

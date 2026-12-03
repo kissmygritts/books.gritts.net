@@ -8,7 +8,7 @@ description: Track an author's whole bibliography on /authors — draft content/
 A tracked author's row on `/authors` shows every book they wrote, in
 publication order, unread ones as dotted rings. The list is a hand-kept
 `content/authors/<slug>.yml` (the `authors` collection in
-`content.config.ts`, merged with vault books in `app/lib/authors.ts`).
+`content.config.ts`, merged with the books in `app/lib/authors.ts`).
 Hardcover drafts it; Wikipedia corrects it; the owner approves it.
 
 ## Rules
@@ -20,14 +20,14 @@ Hardcover drafts it; Wikipedia corrects it; the owner approves it.
   `.env` via `node --env-file`.
 - **Show before writing.** Show the owner the script's raw draft, then the
   cleaned file with a list of every change and why. Write it only on a yes.
-- **Never touch the vault.** If a vault book's title or author spelling
+- **Don't edit books from here.** If a book's title or author spelling
   differs, add `slug:` to the entry; don't rename anything.
 - Don't commit unless asked.
 
 ## Steps
 
 1. **Draft.** `npm run -s bibliography -- "<Author Name>"` (the name exactly
-   as the vault spells it in `author:`; check with
+   as `content/books/` spells it in `author:`; check with
    `grep -rh '^author:' content/books | grep '<Name>'`). Don't pass
    `--write`: you clean the draft first. If Hardcover has no such author,
    say so and stop.
@@ -62,11 +62,11 @@ Hardcover drafts it; Wikipedia corrects it; the owner approves it.
      today); mention them so the owner can add them.
    - Keep the `hardcover:` id of the English edition with the most readers.
    - Order by year, then as the reference lists them.
-4. **Check against the vault.** Every vault book by this author should
+4. **Check against the books.** Every book by this author should
    match an entry: the title before any subtitle, ignoring case,
    punctuation and a leading "The" (`norm` in `app/lib/authors.ts`). A
-   vault book with no match would show at the end of the row; add `slug:`
-   to its entry instead. List the vault books with
+   book with no match would show at the end of the row; add `slug:`
+   to its entry instead. List the books with
    `grep -rl '<Name>' content/books | xargs grep -h '^title:\|^slug:\|^status:'`.
 5. **Show** the raw draft, then the cleaned YAML, then the changes as a
    short list (dropped, merged, year fixed, recovered, uncommented, left
@@ -79,7 +79,7 @@ Hardcover drafts it; Wikipedia corrects it; the owner approves it.
    # aren't listed.
    # Drafted from Hardcover (scripts/bibliography.ts) and checked against
    # Wikipedia on <yyyy-mm-dd>. No `hardcover` id: not on Hardcover in English.
-   # Each title is matched to a vault book by this author, ignoring case,
+   # Each title is matched to a book by this author, ignoring case,
    # punctuation, a subtitle and a leading "The"; add `slug:` when they differ.
    name: <Name>
    books:
@@ -91,6 +91,6 @@ Hardcover drafts it; Wikipedia corrects it; the owner approves it.
 7. **Verify.** With the dev server up (`npm run dev`, port 8008):
    `curl -s localhost:8008/authors | grep -o 'aria-label="<Name>[^"]*"'`
    should read `<Name>: <read> of <total> books read…`, with `<read>`
-   equal to the vault's read books by them. Report that line.
+   equal to the read books by them. Report that line.
 
 `content/authors/louise-erdrich.yml` is the worked example.

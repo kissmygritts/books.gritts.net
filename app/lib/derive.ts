@@ -1,5 +1,5 @@
-// Derived fields, ported from the vault's ledger.py. Pure functions over the
-// synced frontmatter; nothing here changes the data contract.
+// Derived fields, first ported from the retired ledger.py. Pure functions over
+// the books' frontmatter; nothing here changes the data contract.
 import type { Book } from '@/lib/book'
 
 /** Bare non-US city names → region. `City, ST` and `City, Country` need no entry. */

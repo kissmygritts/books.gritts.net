@@ -1,5 +1,4 @@
-// The data contract: frontmatter written by the vault's sync-site.ts.
-// Property names and values are the vault's. Only title, slug and status are
+// The data contract: the frontmatter of content/books/<slug>.md. Only title, slug and status are
 // guaranteed; to-read books leave most fields empty. Mirrors the `books`
 // collection schema in content.config.ts; keep the two in step.
 
