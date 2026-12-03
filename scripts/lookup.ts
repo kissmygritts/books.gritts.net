@@ -144,6 +144,14 @@ async function wikipedia(title: string, author: string): Promise<Result> {
 		)
 		// A disambiguation page lists the book (and so names the author) too.
 		if (summ.type === 'disambiguation') continue
+		// So does an adaptation: skip films, shows, albums and the like.
+		const kind = `${p.title} ${summ.description ?? ''}`
+		if (
+			/\b(film|movie|tv|television|album|song|opera|play|musical|video game)\b/i.test(
+				kind,
+			)
+		)
+			continue
 		const text = norm(`${summ.description ?? ''} ${summ.extract ?? ''}`)
 		if (last && !text.includes(last)) continue
 		return [
