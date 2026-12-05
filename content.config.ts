@@ -48,7 +48,7 @@ export default defineContentConfig({
 				),
 			}),
 		}),
-		// Independent bookstores and what I bought at each, on /stores.
+		// Independent bookstores and what I bought at each, on /bookstores.
 		// One <store-slug>.yml each; hand-kept.
 		stores: defineCollection({
 			type: 'data',

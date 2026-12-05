@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// Stores: the independent bookstores I buy from, one row of dots each, in
+// Bookstores: the independent bookstores I buy from, one row of dots each, in
 // the order bought. Books not yet read are dotted rings.
 import type { DotRow } from '@/components/DotRows.vue'
 import { plural } from '@/lib/format'
 import { readStores, type StoreGroup, type StoreList } from '@/lib/stores'
 import { isStarted } from '@/lib/tracked'
 
-useHead({ title: 'Stores' })
+useHead({ title: 'Bookstores' })
 
 const { all } = await useLedger()
 const { data: lists } = await useAsyncData('stores', () =>
@@ -38,18 +38,18 @@ const summary = computed(
 	() =>
 		`${plural(bought.value, 'book')} bought from ${plural(groups.value.length, 'independent bookstore')}. Most recent visit first, books in the order bought.`,
 )
-usePageMeta({ title: 'Stores', description: summary, path: '/stores' })
+usePageMeta({ title: 'Bookstores', description: summary, path: '/bookstores' })
 </script>
 
 <template>
   <div class="mx-auto max-w-ledger px-4 pt-30 pb-24 sm:px-8 lg:px-14">
-    <h1 class="font-extralight text-title tracking-display">Stores</h1>
+    <h1 class="font-extralight text-title tracking-display">Bookstores</h1>
     <p class="mt-3.5 text-sm tabular-nums">{{ summary }}</p>
     <template v-if="rows.length">
       <StoreMap :stores="groups" class="mt-12" />
       <DotLegend class="mt-24" unread />
       <DotRows :rows="rows" class="mt-8" />
     </template>
-    <EmptyState v-else title="No stores yet" class="mt-10" />
+    <EmptyState v-else title="No bookstores yet" class="mt-10" />
   </div>
 </template>

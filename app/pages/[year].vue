@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The year in review (unlinked, like /stores): one year's finished books,
+// The year in review (unlinked, like /bookstores): one year's finished books,
 // by the year's goal lens. The top rated, the longest, the fastest
 // finishes, the goal split, new authors, and the tracked series finished.
 // Any year with a finished book; anything else is a 404.

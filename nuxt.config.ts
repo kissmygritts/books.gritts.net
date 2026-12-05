@@ -79,7 +79,7 @@ export default defineNuxtConfig({
 				'/books',
 				'/authors',
 				'/series',
-				'/stores',
+				'/bookstores',
 				'/styleguide',
 				'/llms.txt',
 				'/books.csv',

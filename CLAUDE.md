@@ -122,10 +122,10 @@ The year filter on `/` and on `/books` opens on the current year
   Dune, Holt CO (Plainsong, Eventide, Benediction only). A series that
   reaches 2 read books shows under Not fully tracked until it gets a list
   (the `series` skill).
-- `/stores` (2026-12-01, work in progress, not in `<SiteNav>`): independent bookstores only, one `<DotRows>` row
+- `/bookstores` (2026-12-01, done 2026-12-04, not in `<SiteNav>`): independent bookstores only, one `<DotRows>` row
   per store, books in the order bought, unread as dotted rings; most recent
   visit first. Price isn't tracked.
-- `/[year]` (2026-12-02, unlinked like `/stores`): the year in review,
+- `/[year]` (2026-12-02, unlinked like `/bookstores`): the year in review,
   `/2011` to `/2026`, on the page surface. Any year with a finished book;
   anything else (not four digits, or no finished book) is a 404. Every dot
   on it reads the year's goal lens (White men when the year has none, and
@@ -139,7 +139,7 @@ The year filter on `/` and on `/books` opens on the current year
   or `<DotRows>`. Nothing links to it, so `nuxt.config.ts`
   (`reviewRoutes()`) adds one prerender route per year with a finished book,
   read from `content/books/` at build time.
-- `/audit` (2026-12-02, hidden like `/stores`: not in `<SiteNav>`,
+- `/audit` (2026-12-02, hidden like `/bookstores`: not in `<SiteNav>`,
   `noindex`): read books with a gap, one section per gap with its count:
   no rating, missing diversity tags (each book's missing ones as badges),
   no finish date. On 2026-12-02 only 6 books lacked a tag (`author_lgbtq`).
@@ -198,7 +198,7 @@ dated), so the counts agree.
   and shows it before writing. Hardcover is unreliable here: Red Rising
   is only the first trilogy, and The High Republic mixes in comics and
   middle-grade books.
-- `app/pages/stores.vue`, `app/lib/stores.ts`: `/stores`. One hand-kept
+- `app/pages/bookstores.vue`, `app/lib/stores.ts`: `/bookstores`. One hand-kept
   `content/stores/<slug>.yml` per store (the `stores` collection: `name`,
   `url`, `city`, `address`, `lat` / `lng` (WGS84, from Nominatim), `trips` of `date` and `books` with `title`, `author`,
   optional `slug`). Books match `content/books/` through `fillTracked()`;

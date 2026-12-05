@@ -1,11 +1,11 @@
 ---
 name: stores
-description: Add an independent bookstore, or a new trip to one, on /stores — write content/stores/<slug>.yml with the store's address and coordinates from OpenStreetMap (Nominatim) and the books bought, matched to books in content/books/, then fetch the city's streets with scripts/streets.ts if needed. Use on "/stores", "add a bookstore", "I bought <book> at <store>", "add a trip to <store>", or when fixing an existing content/stores/*.yml.
+description: Add an independent bookstore, or a new trip to one, on /bookstores — write content/stores/<slug>.yml with the store's address and coordinates from OpenStreetMap (Nominatim) and the books bought, matched to books in content/books/, then fetch the city's streets with scripts/streets.ts if needed. Use on "/stores", "add a bookstore", "I bought <book> at <store>", "add a trip to <store>", or when fixing an existing content/stores/*.yml.
 ---
 
 # stores
 
-`/stores` shows one `<DotRows>` row per independent bookstore, books in the
+`/bookstores` shows one `<DotRows>` row per independent bookstore, books in the
 order bought, unread ones as dotted rings, and `<StoreMap>`: US states with
 a dot per city, then a city's streets with a dot per store. Each store is a
 hand-kept `content/stores/<slug>.yml` (the `stores` collection in
@@ -58,7 +58,7 @@ holds the format comment; every other file starts with
    the box from every store in the city. Overpass often refuses (403,
    502/504). Retry up to three times, then stop and tell the owner.
 6. **Check.** With the dev server running (`npm run dev`, port 8008),
-   `curl -s localhost:8008/stores | grep -o "<store name>[^<]\{0,40\}"`
+   `curl -s localhost:8008/bookstores | grep -o "<store name>[^<]\{0,40\}"`
    should show the store and its book count. Read books should be solid. If
    one shows as a ring, the title didn't match: add `slug:`.
 
