@@ -128,11 +128,19 @@ owner can't see files or run anything. A push to `main` deploys the site
 1. **Do everything in the session:** create or edit the file, look up,
    tag, `npm run books:fmt`, `npm run lint:books`, `npm run generate`.
    Don't commit yet.
-2. **Reply phone-sized:** one line per filled field, `field: value
-   (source)`, then a short "Unsure" list (conflicts, guesses avoided,
-   fields left `null` and why). No tables, no file dumps.
-3. **Wait** for "ok" or corrections; apply corrections and repeat 2.
-4. **After "ok":**
+2. **Decide, then recommend.** Pick one value for every field you can
+   source: when sources disagree, choose (first publication over a later
+   edition's year, the most common edition's ISBN and pages, the setting
+   over subject-tag noise) and say why in a few words. Don't ask the
+   owner to choose between sources, and don't stop to ask for status or
+   dates: a bare "add X" is `to-read`. A source that fails (e.g.
+   Wikipedia rate-limiting the sandbox) leaves its field `null`, not
+   `"none"`; mention it once.
+3. **Reply phone-sized:** the recommendation as `field: value (source)`,
+   one per line, then at most a few "Check" lines for the calls most
+   likely wrong. No tables, no file dumps.
+4. **Wait** for "ok" or corrections; apply them and repeat 3.
+5. **After "ok":**
    - **New book:** commit `books: log <title>` on `book/<slug>`, push, and
      open a PR against `main`. Reply with the PR link.
    - **Status-only change** (started, finished, rating on an existing
