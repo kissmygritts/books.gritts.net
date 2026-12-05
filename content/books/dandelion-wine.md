@@ -1,7 +1,7 @@
 ---
 title: "Dandelion Wine"
 slug: "dandelion-wine"
-status: "to-read"
+status: "reading"
 author: ["Ray Bradbury"]
 series: null
 series_number: null
@@ -10,17 +10,17 @@ pages: 281
 publication_year: 1957
 isbn: 9780380977260
 cover_image: "https://covers.openlibrary.org/b/isbn/9780380977260-L.jpg"
-started_at: null
+started_at: "2026-12-01"
 finished_at: null
 rating: null
-audible: null
-copies: null
+audible: false
+copies: ["physical"]
 places: ["Illinois"]
 white_male_author: true
-author_gender: null
-author_poc: null
-author_country: null
-original_language: null
+author_gender: ["man"]
+author_poc: false
+author_country: ["United States"]
+original_language: "English"
 author_indigenous: false
 author_lgbtq: false
 author_died: [2012]
