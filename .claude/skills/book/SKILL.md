@@ -121,9 +121,10 @@ books. Then commit: `books: log <titles>`.
 ## Remote (cloud session, usually from the phone)
 
 In a Claude Code cloud session (the `books` environment on claude.ai/code,
-`HARDCOVER_TOKEN=injected` with the real token as a network secret), the
+`HARDCOVER_TOKEN=injected` with the real token as a network secret, and
+`NODE_USE_ENV_PROXY=1`), the
 owner can't see files or run anything. A push to `main` deploys the site
-(Cloudflare Pages), so nothing lands without an explicit "ok".
+(Cloudflare Workers Builds), so nothing lands without an explicit "ok".
 
 1. **Do everything in the session:** create or edit the file, look up,
    tag, `npm run books:fmt`, `npm run lint:books`, `npm run generate`.

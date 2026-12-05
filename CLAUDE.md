@@ -15,13 +15,17 @@ one hand-edited `<slug>.md` per book, the canonical book record (the
 - **Data contract:** the schema is this repo's: `shared/book-schema.ts` plus
   the `book` skill (`.claude/skills/book/SKILL.md`). A new field follows
   the skill's New field checklist.
-- **Deployment:** Cloudflare Pages builds and deploys every push to
-  `main`. DNS is out of scope.
+- **Deployment:** Cloudflare Workers Builds (`wrangler.jsonc`, static
+  assets from `.output/public`) builds and deploys every push to `main`.
+  Keep non-production branch builds off: `wrangler preview` would need a
+  `previews` block. DNS is out of scope.
 - **Cloud sessions:** the `books` environment on claude.ai/code
   (`npm ci` setup, allowlisted lookup hosts, `HARDCOVER_TOKEN=injected`
   with the token as a network secret for `api.hardcover.app`, so
-  `hc()` sends no header). Book logging there follows the `book`
-  skill's Remote section.
+  `hc()` sends no header, and `NODE_USE_ENV_PROXY=1`, without which
+  Node's `fetch` bypasses the proxy that adds the secret). Wikipedia
+  rate-limits the sandbox (429), so `wikipedia` may stay `null` there.
+  Book logging there follows the `book` skill's Remote section.
 
 ## Commands
 
