@@ -7,8 +7,8 @@ import { byFinishDesc } from '@/lib/derive'
 import { finishBuckets, inYear } from '@/lib/ledger'
 
 useHead({
-	// Proximity on a phone, where a section can be taller than the screen.
-	htmlAttrs: { class: 'snap-y snap-proximity sm:snap-mandatory' },
+	// Snaps from sm up only; a phone scrolls freely.
+	htmlAttrs: { class: 'sm:snap-y sm:snap-mandatory' },
 	bodyAttrs: { class: 'bg-field text-field-foreground' },
 })
 

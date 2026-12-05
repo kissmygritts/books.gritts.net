@@ -103,8 +103,8 @@ The year filter on `/` and on `/books` opens on the current year
   goal, by month (by year under "All"), by rating, by length (pages), by
   reading time (days to finish), by decade, by book age (when read), by genre, by author, by
   location (the map). The page snaps section to section (`snap-always`;
-  mandatory from `sm`, proximity on a phone where a section can be taller
-  than the screen; set on <html> by the page), with one dot per section on
+  mandatory from `sm`; a phone scrolls freely, no snap; set on <html> by
+  the page), with one dot per section on
   the right edge (`<ScrollDots>`, the grid first, hidden below `sm`), the current one full
   ink and larger, the rest faded; clicking one scrolls to it. An up
   chevron above the dots and a down chevron below step to the previous or
