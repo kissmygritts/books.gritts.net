@@ -47,11 +47,13 @@ one hand-edited `<slug>.md` per book, the canonical book record (the
 
 Phases 1 to 3 are done, and the redesign approved as
 `prototypes/11-dots.html` is in: a flat field (forest by default; the prototype was blue), white ink, every book a
-dot. Four pages, `/`, `/books`, `/authors` and `/series`, linked from
-`<SiteNav>` (upper right: "Home", "Books", "Authors", "Series", the current
-one medium weight, then the search button on `/` and `/books` only, then
-the palette button; at the top of every page, not fixed, since fixed it
-covered content on small screens).
+dot. Five pages, `/`, `/books`, `/authors`, `/series` and `/bookstores`,
+linked from `<SiteNav>` (2026-12-04, upper right: "Home" as a plain link,
+then the search button on `/` and `/books` only, then a hamburger menu, a
+reka-ui dropdown on `bg-field-card`, holding Books, Authors, Series and
+Bookstores, the current one medium weight, and "Cycle theme" with the
+palette icon, which steps the palette and keeps the menu open; at the top
+of every page, not fixed, since fixed it covered content on small screens).
 Search (2026-12-02): the nav's search button or the `/` key (when not
 typing in a field) opens `<SiteSearch>` under the nav; Escape closes it
 and clears everything. It matches title, author and series, every word,
@@ -122,10 +124,10 @@ The year filter on `/` and on `/books` opens on the current year
   Dune, Holt CO (Plainsong, Eventide, Benediction only). A series that
   reaches 2 read books shows under Not fully tracked until it gets a list
   (the `series` skill).
-- `/bookstores` (2026-12-01, done 2026-12-04, not in `<SiteNav>`): independent bookstores only, one `<DotRows>` row
+- `/bookstores` (2026-12-01, done 2026-12-04, in `<SiteNav>`'s menu): independent bookstores only, one `<DotRows>` row
   per store, books in the order bought, unread as dotted rings; most recent
   visit first. Price isn't tracked.
-- `/[year]` (2026-12-02, unlinked like `/bookstores`): the year in review,
+- `/[year]` (2026-12-02, unlinked like `/audit`): the year in review,
   `/2011` to `/2026`, on the page surface. Any year with a finished book;
   anything else (not four digits, or no finished book) is a 404. Every dot
   on it reads the year's goal lens (White men when the year has none, and
@@ -139,7 +141,7 @@ The year filter on `/` and on `/books` opens on the current year
   or `<DotRows>`. Nothing links to it, so `nuxt.config.ts`
   (`reviewRoutes()`) adds one prerender route per year with a finished book,
   read from `content/books/` at build time.
-- `/audit` (2026-12-02, hidden like `/bookstores`: not in `<SiteNav>`,
+- `/audit` (2026-12-02, hidden: not in `<SiteNav>`,
   `noindex`): read books with a gap, one section per gap with its count:
   no rating, missing diversity tags (each book's missing ones as badges),
   no finish date. On 2026-12-02 only 6 books lacked a tag (`author_lgbtq`).
@@ -279,7 +281,7 @@ dated), so the counts agree.
   existed won't serve it; restart it.
 - **Field palette:** `--field` reads `--field-light` / `--field-dark`, which
   `[data-palette]` on <html> swaps (ids in `app/lib/palette.ts`, cycled by
-  the nav's palette button, kept in localStorage as `books-palette`; the
+  the nav menu's "Cycle theme", kept in localStorage as `books-palette`; the
   default, `DEFAULT_PALETTE`, is forest and has no attribute). An
   inline head script (`PALETTE_BOOT`, nuxt.config) sets it before paint.
   The page surface follows: every page token is `oklch(from --field-* …)`

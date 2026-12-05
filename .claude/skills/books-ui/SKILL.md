@@ -106,7 +106,7 @@ titles and author names exactly as `content/books/` spells them.
 
 | Need | Use |
 |---|---|
-| Page links | `<SiteNav>` (in the layout; Home, Books, Authors, Series, search on `/` and `/books`, palette) |
+| Page links | `<SiteNav>` (in the layout; Home, search on `/` and `/books`, then a menu: Books, Authors, Series, Bookstores, Cycle theme) |
 | Search | `<SiteSearch>` (opened by `<SiteNav>` or `/`; state in `useSearch()`; non-matching home dots get `faded`) |
 | A book as a mark | `<BookDot :value="white_male_author" size>` (`grid`, `md`, `sm`), or `:tag` from a lens |
 | The home grid | `<DotGrid :books>` |
@@ -170,8 +170,10 @@ live in the aria-label. No other tooltips.
 - **Dithered covers.** Two inks, the page's foreground and background
   (`filter-dither`, following the palette), or white over the card color
   on the field (`ink="field"`).
-- **Plain header links**, no arrows or icons; the current page is medium
-  weight. The only icons are the search and palette buttons after them.
+- **A quiet header.** Home is the one plain link outside; the search
+  button and the hamburger menu follow, the only icons there. In the menu,
+  page links are plain words (current page medium weight), then "Cycle
+  theme", the only item with an icon.
 
 ## Charts
 
