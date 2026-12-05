@@ -1,6 +1,9 @@
 // Shared by scripts/bibliography.ts and scripts/series.ts: Hardcover's
 // GraphQL API and the YAML helpers for their drafts. Needs HARDCOVER_TOKEN
-// in .env (never print it); Hardcover allows 60 requests an hour.
+// in .env (never print it); Hardcover allows 60 requests an hour. In a
+// Claude Code cloud environment, set HARDCOVER_TOKEN=injected and add the
+// token as a network secret for api.hardcover.app: no header is sent, and
+// the sandbox's proxy adds it.
 
 const API = 'https://api.hardcover.app/v1/graphql'
 
@@ -10,14 +13,22 @@ export async function hc<T>(query: string, variables: object): Promise<T> {
 	const res = await fetch(API, {
 		method: 'POST',
 		headers: {
-			authorization: token.startsWith('Bearer') ? token : `Bearer ${token}`,
+			...(token === 'injected'
+				? {}
+				: {
+						authorization: token.startsWith('Bearer')
+							? token
+							: `Bearer ${token}`,
+					}),
 			'content-type': 'application/json',
 			'user-agent': 'books-bibliography-script',
 		},
 		body: JSON.stringify({ query, variables }),
 	})
-	const json = await res.json()
-	if (json.errors) throw new Error(JSON.stringify(json.errors))
+	const json = await res.json().catch(() => null)
+	if (json?.errors) throw new Error(JSON.stringify(json.errors))
+	if (!res.ok || !json?.data)
+		throw new Error(`Hardcover ${res.status}: ${JSON.stringify(json)}`)
 	return json.data as T
 }
 

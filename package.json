@@ -10,8 +10,8 @@
 		"dev": "nuxt dev",
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
-		"bibliography": "node --env-file=.env scripts/bibliography.ts",
-		"series": "node --env-file=.env scripts/series.ts",
+		"bibliography": "node --env-file-if-exists=.env scripts/bibliography.ts",
+		"series": "node --env-file-if-exists=.env scripts/series.ts",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write .",
@@ -19,7 +19,7 @@
 		"streets": "node scripts/streets.ts",
 		"books:fmt": "node scripts/normalize-books.ts",
 		"book": "node scripts/book.ts",
-		"lookup": "node --env-file=.env scripts/lookup.ts",
+		"lookup": "node --env-file-if-exists=.env scripts/lookup.ts",
 		"lint:books": "node scripts/lint-books.ts"
 	},
 	"dependencies": {
