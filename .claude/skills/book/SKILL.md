@@ -118,6 +118,27 @@ Run `npm run lint:books` (`--year YYYY` for one year, `--all` for every
 book) and include any remaining gaps in the reply: not a total, just these
 books. Then commit: `books: log <titles>`.
 
+## Remote (cloud session, usually from the phone)
+
+In a Claude Code cloud session (the `books` environment on claude.ai/code,
+`HARDCOVER_TOKEN=injected` with the real token as a network secret), the
+owner can't see files or run anything. A push to `main` deploys the site
+(Cloudflare Pages), so nothing lands without an explicit "ok".
+
+1. **Do everything in the session:** create or edit the file, look up,
+   tag, `npm run books:fmt`, `npm run lint:books`, `npm run generate`.
+   Don't commit yet.
+2. **Reply phone-sized:** one line per filled field, `field: value
+   (source)`, then a short "Unsure" list (conflicts, guesses avoided,
+   fields left `null` and why). No tables, no file dumps.
+3. **Wait** for "ok" or corrections; apply corrections and repeat 2.
+4. **After "ok":**
+   - **New book:** commit `books: log <title>` on `book/<slug>`, push, and
+     open a PR against `main`. Reply with the PR link.
+   - **Status-only change** (started, finished, rating on an existing
+     book): show the diff, and on "ok" commit `books: log <title>` to
+     `main` and push.
+
 ## Field reference
 
 | Field | Type | Notes |

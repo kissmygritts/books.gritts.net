@@ -15,7 +15,13 @@ one hand-edited `<slug>.md` per book, the canonical book record (the
 - **Data contract:** the schema is this repo's: `shared/book-schema.ts` plus
   the `book` skill (`.claude/skills/book/SKILL.md`). A new field follows
   the skill's New field checklist.
-- **Deployment and DNS:** out of scope.
+- **Deployment:** Cloudflare Pages builds and deploys every push to
+  `main`. DNS is out of scope.
+- **Cloud sessions:** the `books` environment on claude.ai/code
+  (`npm ci` setup, allowlisted lookup hosts, `HARDCOVER_TOKEN=injected`
+  with the token as a network secret for `api.hardcover.app`, so
+  `hc()` sends no header). Book logging there follows the `book`
+  skill's Remote section.
 
 ## Commands
 
@@ -307,7 +313,6 @@ dated), so the counts agree.
   `finished_at` year). The fields are loaded (`useLedger` FIELDS) but not
   shown yet.
 
-- Choose a host and deploy. Out of scope until the owner picks a host.
 - In `~/dev/sandbox/web/gritts.dev`, replace `/books` with a link or redirect
   to books.gritts.net and delete its `content/books/`. This is a separate
   change.
