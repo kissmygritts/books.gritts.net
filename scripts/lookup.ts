@@ -133,6 +133,7 @@ async function wikipedia(title: string, author: string): Promise<Result> {
 	const s = await get(
 		`https://en.wikipedia.org/w/rest.php/v1/search/title?${new URLSearchParams({ q: title, limit: '8' })}`,
 	)
+	if (s._error) return [{}, `search failed: ${s._error}`]
 	const last = author ? norm(author.trim().split(/\s+/).pop()) : ''
 	for (const p of (s.pages ?? []) as Json[]) {
 		// Only an article whose title is the book's (optionally "(novel)" etc.)
@@ -142,6 +143,7 @@ async function wikipedia(title: string, author: string): Promise<Result> {
 		const summ = await get(
 			`https://en.wikipedia.org/api/rest_v1/page/summary/${quote(p.key)}`,
 		)
+		if (summ._error) return [{}, `summary failed: ${summ._error}`]
 		// A disambiguation page lists the book (and so names the author) too.
 		if (summ.type === 'disambiguation') continue
 		// So does an adaptation: skip films, shows, albums and the like.
