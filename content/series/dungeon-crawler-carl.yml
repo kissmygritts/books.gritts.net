@@ -1,0 +1,17 @@
+# Dungeon Crawler Carl, the 8 novels in series order. Novellas and short
+# stories are commented out; uncomment one to count it.
+# Drafted from Hardcover (scripts/series.ts) and checked against
+# Wikipedia on 2026-12-08.
+# Each title is matched to a book in this series, ignoring case,
+# punctuation and a leading "The"; add `slug:` when they differ.
+name: Dungeon Crawler Carl (series)
+author: [Matt Dinniman]
+volumes:
+  - { position: 1, title: Dungeon Crawler Carl, year: 2020, hardcover: 446681 }
+  - { position: 2, title: Carl's Doomsday Scenario, year: 2021, hardcover: 446680 }
+  - { position: 3, title: The Dungeon Anarchist's Cookbook, year: 2021, hardcover: 446730 }
+  - { position: 4, title: The Gate of the Feral Gods, year: 2021, hardcover: 446722 }
+  - { position: 5, title: The Butcher's Masquerade, year: 2022, hardcover: 637867 }
+  - { position: 6, title: The Eye of the Bedlam Bride, year: 2023, hardcover: 818989 }
+  - { position: 7, title: This Inevitable Ruin, year: 2024, hardcover: 1464466 }
+  - { position: 8, title: A Parade of Horribles, year: 2026, hardcover: 1817542 }
