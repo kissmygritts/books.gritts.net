@@ -1,7 +1,7 @@
 ---
 title: "The Dungeon Anarchist's Cookbook"
 slug: "the-dungeon-anarchist-s-cookbook"
-status: "reading"
+status: "read"
 author: ["Matt Dinniman"]
 series: ["Dungeon Crawler Carl (series)"]
 series_number: 3
@@ -11,8 +11,8 @@ publication_year: 2021
 isbn: 9780241816257
 cover_image: "https://assets.hardcover.app/edition/30407849/4b70ed0d-fb89-4d2c-9e33-23def79d50a4.jpg"
 started_at: "2026-12-06"
-finished_at: null
-rating: null
+finished_at: "2026-12-08"
+rating: 5
 audible: true
 copies: ["audiobook"]
 places: []
