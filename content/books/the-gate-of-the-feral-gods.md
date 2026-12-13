@@ -1,7 +1,7 @@
 ---
 title: "The Gate of the Feral Gods"
 slug: "the-gate-of-the-feral-gods"
-status: "reading"
+status: "read"
 author: ["Matt Dinniman"]
 series: ["Dungeon Crawler Carl (series)"]
 series_number: 4
@@ -11,8 +11,8 @@ publication_year: 2021
 isbn: 9798217287192
 cover_image: "https://assets.hardcover.app/edition/31943704/04d5cb18-1725-4b03-9303-b6e9ee14942d.jpg"
 started_at: "2026-12-08"
-finished_at: null
-rating: null
+finished_at: "2026-12-10"
+rating: 5
 audible: true
 copies: ["audiobook"]
 places: []
