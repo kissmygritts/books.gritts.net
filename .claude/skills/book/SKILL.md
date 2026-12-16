@@ -6,11 +6,18 @@ argument-hint: "[title: dates/rating, ...]"
 
 # book
 
-Every book is one `content/books/<slug>.md`: frontmatter only, every key
+Every book is one `content/books/<slug>.md`: frontmatter, every key
 present (an empty key is `null`, and the empty key is what makes a gap
 visible), in `FIELDS` order (`scripts/books.ts`). This repo is public.
-**Reading notes live in the Obsidian vault and never come here**: no body
-text, no notes or review field, nothing copied from a vault note.
+**Reading notes live in the Obsidian vault and never come here**: nothing
+copied from a vault note.
+
+The markdown under the frontmatter is the owner's **review**, shown on
+`/books/<slug>`. Most books have none. Only the owner's own words, written
+to be public: never draft, pad or edit one unasked, and don't report a
+missing one as a gap. A prompt ("What stuck") is a `##`
+heading, which the page sets above its text. A book
+mentioned that is in `content/books/` links to `/books/<slug>`.
 
 ## Rules
 
@@ -24,7 +31,7 @@ text, no notes or review field, nothing copied from a vault note.
   (`slug:` in `content/authors`, `content/series`, `content/stores`) and so
   does the feed id. Changing a title edits `title:` only.
 - Only the keys in `FIELDS`. No `tags`, `category`, `type`, notes or
-  review.
+  review key (a review is the body).
 - Commit as `books: log <titles>`, one commit per request.
 
 ## Per book
@@ -325,3 +332,6 @@ A new book field touches all of these, in one commit:
    Nuxt Content's null-to-`false` (CLAUDE.md, Gotchas).
 7. If a diversity field (an author field a lens reads): `DIVERSITY_TAGS`
    in `app/lib/audit.ts`, so `/audit` lists the gaps.
+8. The book's page: `traits()` in `app/lib/kin.ts` if other books can
+   share it. The details there are a fixed, short list: add a row only if
+   the owner asks.

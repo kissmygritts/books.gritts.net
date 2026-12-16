@@ -1,6 +1,6 @@
 // /feed.xml: an Atom feed of finished books (status read with a finish date),
-// newest finish first. There are no book pages yet, so every entry links to
-// /books; ids are tag URIs on the slug, so they stay put if pages come later.
+// newest finish first. Entries link to the book's page; ids are tag URIs on
+// the slug, from before the pages existed, so keep them.
 import type { Book } from '~/lib/book'
 import { RATING_MAX } from '~/lib/book'
 
@@ -37,7 +37,7 @@ function entry(b: Book): string {
 <title>${esc(b.title)}</title>
 ${authors}
 <updated>${stamp(b.finished_at as string)}</updated>
-<link rel="alternate" type="text/html" href="${SITE}/books"/>
+<link rel="alternate" type="text/html" href="${SITE}/books/${esc(b.slug)}"/>
 <summary>${esc(summary(b))}</summary>
 </entry>`
 }

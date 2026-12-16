@@ -85,8 +85,9 @@ export default defineContentConfig({
 			schema: z.object({}),
 		}),
 		// One flat <slug>.md per book; the schema is in shared/book-schema.ts.
+		// `page`, so the markdown under the frontmatter (the review) is parsed.
 		books: defineCollection({
-			type: 'data',
+			type: 'page',
 			source: 'books/*.md',
 			schema: bookSchema,
 		}),

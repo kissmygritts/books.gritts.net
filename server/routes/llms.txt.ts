@@ -46,5 +46,6 @@ Otherwise, empty cells mean unknown or not recorded, not false. Books not yet re
 
 - [Home](/): every finished book as a dot, then charts by year below it: goal, month, rating, length, genre, author, location.
 - [Books](/books): the tables by status.
+- \`/books/<slug>\`: one page per book, every field, and a review when there is one.
 `
 })

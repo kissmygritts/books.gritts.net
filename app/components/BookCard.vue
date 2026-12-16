@@ -6,8 +6,8 @@
 // edge. On the field palette: the field's other shade (`field-card`), white
 // text and cover ink. Hierarchy by color and weight, not size:
 // title in ink, everything else muted. Data only: the rating as circles,
-// the finish date bare.
-import type { Book } from '@/lib/book'
+// the finish date bare. The title links to the book's page.
+import { type Book, bookPath } from '@/lib/book'
 import { authorList, longDate } from '@/lib/format'
 
 const props = defineProps<{ book: Book }>()
@@ -15,6 +15,7 @@ const props = defineProps<{ book: Book }>()
 // ("Essentialism: The Disciplined Pursuit of Less" → "Essentialism"), then
 // truncated. The full title is on hover and in the popover's aria-label.
 const short = computed(() => props.book.title.split(/:\s/)[0])
+const path = computed(() => bookPath(props.book))
 const when = computed(() => {
 	const b = props.book
 	if (b.finished_at) return longDate(b.finished_at)
@@ -33,7 +34,10 @@ const when = computed(() => {
   <div class="flex w-max max-w-88 items-center gap-4 rounded-full bg-field-card p-3 pr-8 text-field-foreground">
     <BookCover :src="book.cover_image" :title="book.title" decorative size="lg" ink="field" />
     <div class="grid min-w-0">
-      <p class="truncate font-normal text-heading" :title="book.title">{{ short }}</p>
+      <p class="truncate font-normal text-heading" :title="book.title">
+        <NuxtLink v-if="path" :to="path" class="underline-offset-4 hover:underline" prefetch-on="interaction">{{ short }}</NuxtLink>
+        <template v-else>{{ short }}</template>
+      </p>
       <p class="truncate text-meta text-field-foreground/75">{{ authorList(book.author) }}</p>
       <p class="mt-2.5 flex items-center gap-3 text-meta text-field-foreground/75 tabular-nums">
         <RatingBadge v-if="book.status !== 'reading'" :rating="book.rating" bare />

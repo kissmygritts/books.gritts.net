@@ -18,6 +18,14 @@ function reviewRoutes(): string[] {
 	return [...years].sort().map((y) => `/${y}`)
 }
 
+// One page per book (/books/<slug>). The crawler only sees the tab and year
+// /books opens on, so list them all. The slug is the filename.
+function bookRoutes(): string[] {
+	return readdirSync(new URL('./content/books/', import.meta.url))
+		.filter((f) => f.endsWith('.md'))
+		.map((f) => `/books/${f.slice(0, -3)}`)
+}
+
 export default defineNuxtConfig({
 	modules: ['@nuxt/content', 'shadcn-nuxt'],
 	devtools: { enabled: true },
@@ -84,8 +92,10 @@ export default defineNuxtConfig({
 				'/llms.txt',
 				'/books.csv',
 				'/feed.xml',
+				'/shelf.json',
 				'/og.png',
 				...reviewRoutes(),
+				...bookRoutes(),
 			],
 		},
 	},

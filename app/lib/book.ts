@@ -76,6 +76,18 @@ export const AUTHOR_TAG_SINGLE: Record<AuthorTag, string> = {
 	untagged: 'Untagged',
 }
 
+export const STATUS_LABEL: Record<BookStatus, string> = {
+	read: 'Finished',
+	reading: 'Reading',
+	'to-read': 'Up next',
+	abandoned: 'Abandoned',
+}
+
+/** The book's page. Null for an unread placeholder in a tracked list
+ * (slug `unread:…` or `bought:…`), which has none. */
+export const bookPath = (b: Pick<Book, 'slug'>): string | null =>
+	b.slug.includes(':') ? null : `/books/${b.slug}`
+
 export type Form = 'fiction' | 'non-fiction'
 
 export const FORM_LABEL: Record<Form, string> = {

@@ -274,12 +274,29 @@ const columns = computed(() =>
       <div class="flex flex-wrap items-center gap-5">
         <BookCover :src="tableBooks[0]?.cover_image" :title="tableBooks[0]?.title ?? ''" />
         <BookCover title="No Cover Here" />
+        <BookCover :src="tableBooks[0]?.cover_image" :title="tableBooks[0]?.title ?? ''" size="xl" />
         <RatingBadge :rating="6" />
         <RatingBadge :rating="null" />
         <AuthorTag :value="false" />
         <Badge>Audiobook</Badge>
       </div>
       <EmptyState title="No books here">Pick another year or list above.</EmptyState>
+    </StyleguideThemePair>
+
+    <StyleguideThemePair title="Book details and review" field>
+      <BookFacts
+        :facts="[
+          { label: 'Written in', value: 'English' },
+          { label: 'Length', value: '310 pages' },
+          { label: 'Set in', value: null },
+        ]"
+      />
+      <div class="review">
+        <p>A review is markdown under a book's frontmatter, styled by <strong>review</strong>, with <a href="/books">links</a> underlined.</p>
+        <h2>A heading</h2>
+        <blockquote><p>A quote from the book.</p></blockquote>
+        <ul><li>A list item</li><li>Another</li></ul>
+      </div>
     </StyleguideThemePair>
   </div>
 </template>

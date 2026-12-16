@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // The books on /books, one row each: cover, title and author, a date,
 // pages, rating, genre (fiction or non-fiction). Finished books sort by finish, rating or
-// pages; the other lists keep the order they are given.
+// pages; the other lists keep the order they are given. A title links to
+// the book's page.
 import { ArrowDown, ArrowUp } from '@lucide/vue'
 import { type Book, type BookStatus, bookForm, FORM_LABEL } from '@/lib/book'
 import { byFinishDesc } from '@/lib/derive'
@@ -120,7 +121,9 @@ function dateOf(b: Book): string {
       >
         <BookCover :src="b.cover_image" :title="b.title" decorative class="@max-4xl:row-span-5 @max-4xl:self-start" />
         <div class="min-w-0 @max-4xl:col-span-2">
-          <p class="font-normal text-heading">{{ b.title }}</p>
+          <p class="font-normal text-heading">
+            <NuxtLink :to="`/books/${b.slug}`" class="underline-offset-4 hover:underline" prefetch-on="interaction">{{ b.title }}</NuxtLink>
+          </p>
           <p class="text-meta">{{ authorList(b.author) }}</p>
         </div>
         <span class="text-sm tabular-nums @max-4xl:col-span-2">

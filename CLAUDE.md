@@ -11,7 +11,8 @@ one hand-edited `<slug>.md` per book, the canonical book record (the
   (both themes plus `@theme inline`) and onto `/styleguide` before it is used.
 - **Vault:** the Obsidian vault no longer holds book data and nothing here
   reads from it. Reading notes stay there and never enter this repo (it's
-  public).
+  public). A review is different: the owner writes it for the site, under
+  a book's frontmatter.
 - **Data contract:** the schema is this repo's: `shared/book-schema.ts` plus
   the `book` skill (`.claude/skills/book/SKILL.md`). A new field follows
   the skill's New field checklist.
@@ -116,6 +117,22 @@ The year filter on `/` and on `/books` opens on the current year
 - `/books`: the table of books by status (Finished, Reading, Up next,
   Abandoned). Finished follows the year filter and sorts; Up next carries
   the goal projection.
+- `/books/<slug>` (2026-12-16): one book, on the field. First its related
+  books: a sentence, "4 other books [set in Texas]", whose end is a
+  dropdown (`<FactSelect>`, home's lens picker at the sentence's size) of
+  the facts finished books share with it (rating, month, genre, places,
+  awards, author tags), each with a count. The pick lights those books among every
+  finished book's dot; a dot's card links to its book, and the arrow keys
+  step through the lit ones (Enter opens it). It opens on the
+  rarest fact with 3 or more books (`openingFact`). Then the details, only the eight the
+  owner chose (rating, published, length, genre, set in, debut, written in,
+  author's country; don't add more unasked), a gap as "Not recorded", full width, or a left column with the review on
+  its right when the file has text under its frontmatter (below `lg` the
+  review comes first); and links to the books finished before and after it
+  (none for an unfinished book, whose dot comes first as an unread ring).
+  The dots keep the white-men tag, no lens picker. Titles on `/books`, in
+  the book card and in the place card link here. A title over 40 characters
+  is set in `text-verdict`.
 - `/series` (2026-12-01): one `<DotRows>` row per series, grouped under
   Finished (tracked, every volume read), Reading (tracked, not all read)
   and Not fully tracked; most read first in each. All 28 are tracked
@@ -219,8 +236,8 @@ dated), so the counts agree.
   `author_country`, `original_language`); null or an empty list is missing.
 - `server/routes/feed.xml.ts`: `/feed.xml`, an Atom feed of finished books
   (`read` with a `finished_at`), newest finish first, prerendered. Entries
-  link to `/books` (no book pages yet); ids are `tag:books.gritts.net,2026:<slug>`,
-  so keep them if book pages come. Linked site-wide as `rel="alternate"` in
+  link to the book's page; ids are `tag:books.gritts.net,2026:<slug>`, from
+  before the pages existed, so keep them. Linked site-wide as `rel="alternate"` in
   nuxt.config `app.head`. `/books.csv` and `/llms.txt` sit beside it, all
   reading books through `allBooks()` (`server/utils/books.ts`, with the
   null-boolean fix).
@@ -233,6 +250,18 @@ dated), so the counts agree.
   first `--field-light` in `main.css` (oklch converted to sRGB hex), white
   dots by the White men lens, drawn as SVG and rasterised with
   `@resvg/resvg-js`. No text in it, so no fonts.
+- `app/pages/books/[slug].vue`, `app/composables/useBook.ts`,
+  `app/components/BookKin.vue`, `FactSelect.vue`, `BookFacts.vue` (the
+  details), `app/lib/kin.ts` (which facts, their wording, which books share
+  them): the book page. `useBook()` works from every book but returns only
+  one page's worth, so payloads stay small; the cards over the dots come
+  from `/shelf.json` (`server/routes/shelf.json.ts`), fetched once after
+  mount. Both order the dots with `shelf()`, so indexes match. A new shareable
+  field gets an entry in `traits()`. The `books` collection is type `page`,
+  which parses the review into `body`. `bookRoutes()` in `nuxt.config.ts`
+  prerenders every book, since the crawler sees only the tab and year
+  `/books` opens on. `/books` itself is `app/pages/books/index.vue`.
+  `app/lib/review.ts` is the year in review, not book reviews.
 - `app/pages/[year].vue`, `app/lib/review.ts`, `app/components/ReviewBooks.vue`:
   the year in review. The rules for each section are in `review.ts`.
 - `scripts/hardcover.ts`: the Hardcover client and YAML helpers that
@@ -267,7 +296,8 @@ dated), so the counts agree.
   `Boolean(v)`, so null or missing `white_male_author` / `audible` /
   `author_poc` / `author_indigenous` / `author_lgbtq` / `debut` /
   `challenged` come back
-  as `false`. `useLedger` fixes this. Don't query the collection anywhere
+  as `false`. `useLedger` (`fetchBooks`, which `useBook` uses too) and
+  `server/utils/books.ts` fix this. Don't query the collection anywhere
   else without the same fix.
 - **Field pages set the body class:** `/` paints the field
   with `useHead({ bodyAttrs: ... })`, so overscroll stays on the field.

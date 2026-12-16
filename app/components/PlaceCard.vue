@@ -3,7 +3,8 @@
 // newest finish first. The body of <PlaceCardPopover>; the same surface as
 // <BookCard> (field-card, white ink, no border), rounded rather than a pill
 // since it grows with the list, which scrolls past about ten books.
-import type { Book } from '@/lib/book'
+// Titles link to the book pages.
+import { type Book, bookPath } from '@/lib/book'
 import { byFinishDesc } from '@/lib/derive'
 import { authorList, plural } from '@/lib/format'
 import { isStarted } from '@/lib/tracked'
@@ -29,7 +30,10 @@ const books = computed(() => [...props.place.books].sort(byFinishDesc))
       <li v-for="b in books" :key="b.slug" class="flex items-center gap-3">
         <BookDot :value="b.white_male_author" :unread="place.unread && !isStarted(b)" size="sm" />
         <span class="grid min-w-0">
-          <span class="truncate" :title="b.title">{{ b.title.split(/:\s/)[0] }}</span>
+          <span class="truncate" :title="b.title">
+            <NuxtLink v-if="bookPath(b)" :to="bookPath(b)!" class="underline-offset-4 hover:underline" prefetch-on="interaction">{{ b.title.split(/:\s/)[0] }}</NuxtLink>
+            <template v-else>{{ b.title.split(/:\s/)[0] }}</template>
+          </span>
           <span class="truncate text-meta text-field-foreground/75">{{ authorList(b.author) }}</span>
         </span>
       </li>

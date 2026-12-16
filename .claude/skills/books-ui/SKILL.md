@@ -29,8 +29,8 @@ visual reference. **Prefer the styleguide over re-deriving styles.**
    rating chart's column labels, bare `1` to `8`, because its caption states
    the scale. Every figure in prose carries
    its unit (`310 pages`, `23 books`). Every frontmatter field is public,
-   including `white_male_author`, to-read and abandoned; note bodies never
-   are.
+   including `white_male_author`, to-read and abandoned, and so is a book's
+   review (the markdown under its frontmatter). Vault notes never are.
 
 If a choice fights an anchor, raise it in chat before building.
 
@@ -40,7 +40,7 @@ Two, and a page uses one:
 
 | Surface | Where | How |
 |---|---|---|
-| **Field** | `/` | `useHead({ bodyAttrs: { class: 'bg-field text-field-foreground' } })`. White ink; every line, dot and focus ring is `currentColor`. |
+| **Field** | `/`, `/books/<slug>` | `useHead({ bodyAttrs: { class: 'bg-field text-field-foreground' } })`. White ink; every line, dot and focus ring is `currentColor`. |
 | **Page** | `/books`, `/styleguide` | The body default: `bg-background text-foreground`. A pale tint of the field with ink in the same hue, desaturated, so it blends with the ground. Derived from `--field-light` / `--field-dark`, so it follows the palette. |
 
 Components draw in `currentColor` (`border-current`, `bg-current`) so they
@@ -74,7 +74,7 @@ column, `--per-row` wide), `dot-delay` + `animate-dot-in` (the home
 entrance), `faded` (a home dot search leaves out, `--faded` 20%), `animate-reading` (the entrance, then a 3s opacity pulse, for a
 book being read on the home grid; always `motion-safe:`), `grid-cols-book` (a book row, columns from a 56rem
 container),
-`filter-dither` (covers). A new color or size is **promoted in `main.css`
+`filter-dither` (covers), `review` (a review's rendered markdown). A new color or size is **promoted in `main.css`
 first** (`:root`, both dark blocks, `@theme inline`), added to
 `/styleguide`, then used. A page color is derived from the field
 (`oklch(from var(--field-light) L calc(c * k) h)`), never a fixed hue, so it
@@ -102,6 +102,19 @@ are extralight (200); a book title is 400; emphasis is 500. Never bold.
 Dates read `20 Nov 2026` (`longDate`). Numbers are `tabular-nums`. Book
 titles and author names exactly as `content/books/` spells them.
 
+## Spacing
+
+The book page (`/books/<slug>`) uses one doubling scale, so a gap says how
+related two things are. Use only these steps there; other pages predate it.
+
+| Gap | Between |
+|---|---|
+| 4px (`1`) | A label and its value. |
+| 8px (`2`) | Lines of one thing: title, byline, dates; a review prompt and its text. |
+| 16px (`4`) | A heading and its content; paragraphs; rows of a list. |
+| 32px (`8`) | Parts of a section (sentence, dots, key; review prompts), columns, a rule and what follows it. |
+| 64px (`16`) | Sections, and the page's top and bottom. |
+
 ## Primitives: use these, don't hand-roll
 
 | Need | Use |
@@ -123,7 +136,10 @@ titles and author names exactly as `content/books/` spells them.
 | Year scope | `<YearFilter v-model :years>` (`surface="page"` on the page surface) |
 | Tabs, a sort switch | `<SegmentedControl v-model :options label>` |
 | A list of books | `<BookTable :books :status>` |
-| Cover | `<BookCover :src :title>` (circle, dithered, initials fallback) |
+| Cover | `<BookCover :src :title size>` (circle, dithered, initials fallback; `md` row, `lg` card, `xl` book page) |
+| A book's related books over the dots | `<BookKin :page>` (picked with `<FactSelect>`, facts from `app/lib/kin.ts`; fixed white-men key, no lens picker) |
+| A book's details | `<BookFacts :facts>` (small label over value, in columns, on the field; `column` for one narrow column beside a review; null reads "Not recorded") |
+| A link to a book's page | `bookPath(book)` (null for an unread placeholder), `prefetch-on="interaction"` in lists |
 | Rating | `<RatingBadge :rating>` (eight circles + `6/8`) |
 | Author tag | `<AuthorTag :value>` (dot + words) |
 | Chip | `<Badge>` (one weight: hairline pill) |

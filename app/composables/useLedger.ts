@@ -68,7 +68,7 @@ const FIELDS = [
 	'series_number',
 ] as const
 
-async function fetchBooks(): Promise<Book[]> {
+export async function fetchBooks(): Promise<Book[]> {
 	const [books, ...nulls] = await Promise.all([
 		queryCollection('books')
 			.select(...FIELDS)

@@ -1,4 +1,4 @@
-// content/books/<slug>.md: one book per file, frontmatter only. Each line is
+// content/books/<slug>.md: one book per file, frontmatter then an optional review. Each line is
 // `key: <JSON>` (YAML is a superset of JSON), keys in FIELDS order.
 import { readFileSync, writeFileSync } from 'node:fs'
 
