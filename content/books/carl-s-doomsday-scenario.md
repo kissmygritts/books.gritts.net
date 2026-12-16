@@ -12,7 +12,7 @@ isbn: 9798217287178
 cover_image: "https://assets.hardcover.app/editions/31544885/72ed6606-0392-4666-a23e-a331365814a2.jpg"
 started_at: "2026-12-06"
 finished_at: "2026-12-06"
-rating: 6
+rating: 5
 audible: true
 copies: ["audiobook"]
 places: []

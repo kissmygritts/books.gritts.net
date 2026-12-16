@@ -12,7 +12,7 @@ isbn: 9798418566102
 cover_image: "https://assets.hardcover.app/editions/32004303/0e11e113-fd6c-4363-9a68-da8999b886f5.jpeg"
 started_at: "2026-12-10"
 finished_at: "2026-12-12"
-rating: 6
+rating: 5
 audible: true
 copies: ["audiobook"]
 places: []

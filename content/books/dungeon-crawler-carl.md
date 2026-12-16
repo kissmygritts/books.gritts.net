@@ -12,7 +12,7 @@ isbn: 9798688591507
 cover_image: "https://assets.hardcover.app/edition/31601422/3a01ea07-01f4-45a2-9940-6fc7e00e0d08.jpeg"
 started_at: "2026-12-05"
 finished_at: "2026-12-06"
-rating: 6
+rating: 5
 audible: true
 copies: ["audiobook"]
 places: ["Washington","Seattle, WA"]
