@@ -12,7 +12,7 @@ isbn: 9798217287192
 cover_image: "https://assets.hardcover.app/edition/31943704/04d5cb18-1725-4b03-9303-b6e9ee14942d.jpg"
 started_at: "2026-12-08"
 finished_at: "2026-12-10"
-rating: 5
+rating: 4
 audible: true
 copies: ["audiobook"]
 places: []
