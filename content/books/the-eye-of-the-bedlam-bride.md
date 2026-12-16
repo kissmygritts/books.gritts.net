@@ -1,7 +1,7 @@
 ---
 title: "The Eye of the Bedlam Bride"
 slug: "the-eye-of-the-bedlam-bride"
-status: "reading"
+status: "read"
 author: ["Matt Dinniman"]
 series: ["Dungeon Crawler Carl (series)"]
 series_number: 6
@@ -11,8 +11,8 @@ publication_year: 2023
 isbn: 9798396866379
 cover_image: "https://assets.hardcover.app/editions/30829594/3f43c2b5-94bd-4d1b-9e64-35daa4e94b42.jpg"
 started_at: "2026-12-13"
-finished_at: null
-rating: null
+finished_at: "2026-12-16"
+rating: 5
 audible: true
 copies: ["audiobook"]
 places: []
