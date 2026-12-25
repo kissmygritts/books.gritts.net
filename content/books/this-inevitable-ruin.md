@@ -1,7 +1,7 @@
 ---
 title: "This Inevitable Ruin"
 slug: "this-inevitable-ruin"
-status: "reading"
+status: "read"
 author: ["Matt Dinniman"]
 series: ["Dungeon Crawler Carl (series)"]
 series_number: 7
@@ -11,8 +11,8 @@ publication_year: 2024
 isbn: 9798217190041
 cover_image: "https://assets.hardcover.app/edition/32042174/54ee7e48-38e1-4303-824a-7da6156f5bfe.png"
 started_at: "2026-12-19"
-finished_at: null
-rating: null
+finished_at: "2026-12-21"
+rating: 5
 audible: true
 copies: ["audiobook"]
 places: []
