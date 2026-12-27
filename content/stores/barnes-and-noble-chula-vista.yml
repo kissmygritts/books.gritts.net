@@ -1,0 +1,16 @@
+# See verbatim-books.yml for the format.
+name: Barnes & Noble
+url: https://www.barnesandnoble.com/
+city: Chula Vista, CA
+address: 2015 Birch Rd, Suite 700, Chula Vista, CA 91915
+lat: 32.62432
+lng: -116.96618
+trips:
+  - date: 2026-12-26
+    books:
+      - { title: Football, author: [Chuck Klosterman] }
+      - { title: Foster, author: [Claire Keegan] }
+      - { title: The Things We Never Say, author: [Elizabeth Strout] }
+      - { title: "Is a River Alive?", author: [Robert Macfarlane] }
+      - { title: Paradiso 17, author: [Hannah Lillith Assadi] }
+      - { title: Good Things, author: [Samin Nosrat] }
