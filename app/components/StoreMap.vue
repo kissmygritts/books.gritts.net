@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Where the stores are, in two fixed views. The US: state outlines as
-// faint hairlines, each city with stores a dot; click a city to open it.
+// faint hairlines, each city with stores a dot (nearby cities share one,
+// see lib/metro.ts); click a city to open it.
 // A city: every street (public/geo/streets/<slug>.quantized.json, from
 // `npm run streets`, already projected: see scripts/quantize.ts), faint,
 // main roads and freeways heavier, no labels, each store a dot. A store or
@@ -17,6 +18,7 @@ import type { Place } from '@/components/PlaceCard.vue'
 import type { Book } from '@/lib/book'
 import { plural } from '@/lib/format'
 import { type BBox, fitMercator } from '@/lib/mercator'
+import { groupMetros } from '@/lib/metro'
 import { citySlug, type StoreGroup } from '@/lib/stores'
 
 const props = defineProps<{ stores: StoreGroup[] }>()
@@ -46,21 +48,19 @@ interface City {
 	books: Book[]
 }
 
-const cities = computed<City[]>(() => {
-	const by = new Map<string, StoreGroup[]>()
-	for (const g of props.stores) {
-		const { city, lat, lng } = g.store
-		if (!city || lat == null || lng == null) continue
-		by.set(city, [...(by.get(city) ?? []), g])
-	}
-	return [...by].map(([name, stores]) => ({
-		name,
-		lng: stores.reduce((s, g) => s + (g.store.lng ?? 0), 0) / stores.length,
-		lat: stores.reduce((s, g) => s + (g.store.lat ?? 0), 0) / stores.length,
-		stores,
-		books: stores.flatMap((g) => g.books),
-	}))
-})
+const cities = computed<City[]>(() =>
+	groupMetros(
+		props.stores.flatMap((group) => {
+			const { city, lat, lng } = group.store
+			return city && lat != null && lng != null
+				? [{ city, lat, lng, group }]
+				: []
+		}),
+	).map((m) => {
+		const stores = m.stores.map((s) => s.group)
+		return { ...m, stores, books: stores.flatMap((g) => g.books) }
+	}),
+)
 
 const states = shallowRef<FeatureCollection<Geometry> | null>(null)
 const streets = shallowRef<Streets | null>(null)
@@ -116,6 +116,8 @@ const model = computed(() => {
 		const proj = fitMercator(st.bbox, st.width, st.height)
 		const marks: Mark[] = c.stores.flatMap((g) => {
 			const [x, y] = proj(g.store.lng ?? 0, g.store.lat ?? 0)
+			// Outside the streets file's box: it needs `npm run streets` again.
+			if (x < 0 || y < 0 || x > st.width || y > st.height) return []
 			return [
 				{
 					key: g.store.name,
