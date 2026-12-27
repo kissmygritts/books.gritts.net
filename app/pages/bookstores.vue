@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Bookstores: the independent bookstores I buy from, one row of dots each, in
+// Bookstores: the bookstores I buy from, one row of dots each, in
 // the order bought. Books not yet read are dotted rings.
 import type { DotRow } from '@/components/DotRows.vue'
 import { plural } from '@/lib/format'
@@ -36,7 +36,7 @@ const bought = computed(() =>
 )
 const summary = computed(
 	() =>
-		`${plural(bought.value, 'book')} bought from ${plural(groups.value.length, 'independent bookstore')}. Most recent visit first, books in the order bought.`,
+		`${plural(bought.value, 'book')} bought from ${plural(groups.value.length, 'bookstore')}. Most recent visit first, books in the order bought.`,
 )
 usePageMeta({ title: 'Bookstores', description: summary, path: '/bookstores' })
 </script>

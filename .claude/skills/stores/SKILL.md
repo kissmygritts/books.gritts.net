@@ -52,7 +52,9 @@ holds the format comment; every other file starts with
    store isn't in OSM, geocode the site's street address instead and tell
    the owner. The slug is the kebab-cased name ("the-writers-block").
 5. **Streets.** `<StoreMap>` needs `public/geo/streets/<city-slug>.quantized.json`
-   for each city. Run `npm run streets -- "<city>"` when the city has no file,
+   for each city dot. Cities within 40 km share one, named for the city with
+   the most stores (`app/lib/metro.ts`): Chula Vista is on San Diego's map.
+   Either name works in the command. Run `npm run streets -- "<city>"` when the city has no file,
    or when a new store in that city falls outside the existing box (the
    stores' extent padded 1.5 km). If you're not sure, rerun it: it rebuilds
    the box from every store in the city. Overpass often refuses (403,

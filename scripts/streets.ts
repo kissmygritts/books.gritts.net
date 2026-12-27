@@ -4,7 +4,8 @@
 //   npm run streets -- "San Diego, CA"   write public/geo/streets/<slug>.quantized.json
 //
 // The city is spelled as the stores' `city:` in content/stores/*.yml. The
-// box is those stores' extent padded by PAD_KM, widened to the map's 8:5;
+// box is those stores' extent, with any nearby city's that shares its dot
+// (app/lib/metro.ts; either name works), padded by PAD_KM, widened to the map's 8:5;
 // rerun after adding a store that falls outside it. One Overpass request a
 // run. Streets are drivable roads, motorway to living street: no service
 // roads, paths or tracks. Three weights: freeways (motorway, trunk), main
@@ -12,6 +13,7 @@
 // projected and quantized for the map (scripts/quantize.ts).
 // Data © OpenStreetMap contributors, ODbL.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { groupMetros } from '../app/lib/metro.ts'
 import { slugify } from './hardcover.ts'
 import { HEIGHT, quantizedJson, WIDTH } from './quantize.ts'
 
@@ -23,8 +25,8 @@ const MAJOR = /^(primary|secondary)$/
 const ROADS =
 	'^(motorway|trunk|primary|secondary|tertiary)(_link)?$|^(unclassified|residential|living_street)$'
 
-const city = process.argv[2]
-if (!city) {
+const asked = process.argv[2]
+if (!asked) {
 	console.error('Usage: npm run streets -- "<city as the stores spell it>"')
 	process.exit(1)
 }
@@ -33,16 +35,24 @@ if (!city) {
 const field = (yml: string, k: string) =>
 	yml.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm'))?.[1]
 const dir = 'content/stores'
-const points = readdirSync(dir)
+const stores = readdirSync(dir)
 	.filter((f) => f.endsWith('.yml'))
 	.map((f) => readFileSync(`${dir}/${f}`, 'utf8'))
-	.filter((y) => field(y, 'city') === city)
-	.map((y) => [Number(field(y, 'lng')), Number(field(y, 'lat'))])
-	.filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y))
-if (!points.length) {
-	console.error(`No store with city: ${city} and lat / lng.`)
+	.map((y) => ({
+		city: field(y, 'city') ?? '',
+		lng: Number(field(y, 'lng')),
+		lat: Number(field(y, 'lat')),
+	}))
+	.filter((s) => s.city && Number.isFinite(s.lng) && Number.isFinite(s.lat))
+const metro = groupMetros(stores).find((m) =>
+	m.stores.some((s) => s.city === asked),
+)
+if (!metro) {
+	console.error(`No store with city: ${asked} and lat / lng.`)
 	process.exit(1)
 }
+const city = metro.name
+const points = metro.stores.map((s) => [s.lng, s.lat])
 
 // Pad in km, then widen the short side to ASPECT (km either way, so the
 // box is ASPECT on a Mercator map at this latitude).

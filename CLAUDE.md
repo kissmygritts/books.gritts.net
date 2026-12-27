@@ -223,7 +223,8 @@ dated), so the counts agree.
   optional `slug`). Books match `content/books/` through `fillTracked()`;
   a book not there is an unread placeholder.
   `<StoreMap>` shows them in two fixed views: US states, each city a dot
-  (click to open), then every street of that city
+  (click to open; cities within 40 km share the dot and street map of the
+  one with the most stores, `app/lib/metro.ts`), then every street of that city
   with a dot per store. `npm run streets -- "<city>"` writes
   `public/geo/streets/<slug>.quantized.json` from OpenStreetMap (Overpass,
   one request): the stores' extent padded 1.5 km, 8:5, projected with
